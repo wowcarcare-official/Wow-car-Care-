@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WOW CAR CARE - Doorstep Car Service</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+<style>
+  body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  .logo-img { max-height: 120px; width: auto; object-fit: contain; }
+</style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+<!-- Top Brand Header -->
+<header class="bg-green-950 text-white p-4 shadow-md flex items-center justify-between">
+  <div>
+    <h1 class="text-xl font-bold tracking-wide">WOW CAR CARE</h1>
+    <p class="text-xs text-green-300">Doorstep Car Care Service</p>
+  </div>
+  <div id="brandLogoContainer" class="p-1.5 rounded-lg border border-green-700/50 bg-gray-900/50">
+    <!-- Owner Logo displays here -->
+  </div>
+</header>
+
+<!-- Main Container -->
+<main class="max-w-md mx-auto p-4 space-y-6">
+  <!-- Portal Switcher (For Testing & Demo Visibility) -->
+  <div class="flex bg-gray-200 p-1 rounded-lg text-sm font-medium">
+    <button onclick="switchPortal('customer')" id="btn-customer" class="flex-1 py-2 rounded-md bg-white shadow-sm text-green-800 font-bold">Customer</button>
+    <button onclick="switchPortal('owner')" id="btn-owner" class="flex-1 py-2 rounded-md text-gray-700">Owner (Secret)</button>
+    <button onclick="switchPortal('partner')" id="btn-partner" class="flex-1 py-2 rounded-md text-gray-700">Partner/Manager</button>
+  </div>
+
+  <!-- 1. CUSTOMER PORTAL -->
+  <section id="portal-customer" class="space-y-4">
+    <div class="p-5 bg-white rounded-xl shadow-sm border border-gray-100 space-y-4">
+      <h2 class="text-lg font-bold text-green-900">Book Your Car Service</h2>
+      
+      <!-- Car Brand Dropdown -->
+      <div>
+        <label class="block text-xs font-semibold text-gray-600 mb-1">CAR BRAND *</label>
+        <select id="carBrand" onchange="populateModels()" class="w-full p-2.5 border rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-green-600">
+          <option value="">Select a Brand</option>
+        </select>
+      </div>
+
+      <!-- Car Model Dropdown -->
+      <div>
+        <label class="block text-xs font-semibold text-gray-600 mb-1">CAR MODEL *</label>
+        <select id="carModel" onchange="calculatePriceAndAddons()" class="w-full p-2.5 border rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-green-600">
+          <option value="">Select Model</option>
+        </select>
+      </div>
+
+      <!-- Service Type Radio -->
+      <div class="grid grid-cols-2 gap-3">
+        <label class="p-3 border rounded-lg cursor-pointer bg-green-50/50 border-green-500">
+          <input type="radio" name="serviceType" value="normal" checked onchange="calculatePriceAndAddons()" class="mr-1.5 accent-green-600">
+          <span class="font-bold text-green-900">Normal Wash</span>
+        </label>
+        <label class="p-3 border rounded-lg cursor-pointer bg-white">
+          <input type="radio" name="serviceType" value="premium" onchange="calculatePriceAndAddons()" class="mr-1.5 accent-green-600">
+          <span class="font-bold text-gray-800">Premium Wash</span>
+        </label>
+      </div>
+
+      <!-- Normal Wash Add-on Selector (Only shows on Normal) -->
+      <div id="normalAddonBox" class="p-3 bg-gray-50 rounded-lg border border-gray-200">
+        <label class="block text-xs font-semibold text-gray-700 mb-2">CHOOSE ADD-ON (SELECT ANY ONE):</label>
+        <select id="normalAddon" class="w-full p-2 border rounded bg-white">
+          <option value="Tyre Polishing">Tyre Dressing / Polishing</option>
+          <option value="Glass Cleaning">Glass Cleaning</option>
+          <option value="Dashboard Polish">Dashboard Polish</option>
+        </select>
+      </div>
+
+      <!-- Price Display -->
+      <div class="p-3 bg-green-50 rounded-lg flex items-center justify-between">
+        <span class="text-xs text-green-700 font-semibold">ESTIMATED PRICE:</span>
+        <span id="priceDisplay" class="text-xl font-bold text-green-950">₹299</span>
+      </div>
+
+      <!-- Name & Mobile -->
+      <div class="space-y-3">
+        <input type="text" id="custName" placeholder="Full Name *" class="w-full p-2.5 border rounded-lg text-sm bg-gray-50">
+        <input type="tel" id="custPhone" placeholder="Mobile Number *" class="w-full p-2.5 border rounded-lg text-sm bg-gray-50">
+      </div>
+
+      <!-- Address + Auto-Fill GPS Section -->
+      <div class="space-y-2">
+        <textarea id="custAddress" placeholder="Full Address *" rows="2" class="w-full p-2.5 border rounded-lg text-sm bg-gray-50"></textarea>
+        <button type="button" onclick="autoFillAddress()" 
+          class="w-full py-2.5 px-4 bg-green-600 hover:bg-green-700 text-white rounded-lg font-semibold text-sm transition-all shadow-sm flex flex-col items-center justify-center">
+          <span>📍 Auto-Fill Address</span>
+          <span class="text-[11px] text-green-100 font-normal mt-0.5">इस पर Tap करके अपना एड्रेस ऑटो-फिल करें</span>
+        </button>
+      </div>
+
+      <!-- Water & Electricity Check -->
+      <div class="p-3 bg-yellow-50 rounded-lg border border-yellow-200">
+        <label class="block text-xs font-semibold text-yellow-900 mb-1">IS RUNNING WATER & ELECTRICITY AVAILABLE AT YOUR LOCATION? *</label>
+        <select id="waterElectricityAvailable" class="w-full p-2 border rounded bg-white text-sm">
+          <option value="Yes">Yes, available</option>
+          <option value="No">No, not available</option>
+        </select>
+      </div>
+
+      <!-- Date & Clock Time -->
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-semibold text-gray-600 mb-1">DATE *</label>
+          <input type="date" id="bookingDate" class="w-full p-2.5 border rounded-lg text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-600 mb-1">TIME *</label>
+          <input type="time" id="bookingTime" class="w-full p-2.5 border rounded-lg text-sm">
+        </div>
+      </div>
+
+      <button id="submitBtn" onclick="submitCustomerBooking()" class="w-full py-3 bg-green-900 hover:bg-green-950 text-white rounded-lg font-bold text-sm shadow-md transition-all">
+        SUBMIT BOOKING
+      </button>
+    </div>
+
+    <!-- Booking Confirmation & Live Chat Box -->
+    <div id="bookingConfirmationBox" class="p-5 bg-white rounded-xl shadow-sm border border-gray-100 space-y-4">
+      <div class="flex items-center justify-between border-b pb-2">
+        <span class="text-xs font-bold text-gray-500">BOOKING ID: <span id="displayBookId" class="text-green-800">None</span></span>
+      </div>
+      
+      <div id="activeCustomerChat" class="h-64 border rounded-lg p-3 bg-gray-50 flex flex-col justify-between">
+        <div id="chatMessages" class="overflow-y-auto space-y-2 text-sm flex-1">
+          <div class="text-center text-xs text-gray-400 py-10">Select date and time and submit booking to chat</div>
+        </div>
+        <div class="pt-2 border-t space-y-1.5">
+          <div class="flex gap-1.5 text-[11px] overflow-x-auto pb-1">
+            <span onclick="sendQuickMsg('📅 री-शेड्यूल करें')" class="bg-white border px-2 py-1 rounded text-green-700 font-medium cursor-pointer hover:bg-gray-100 shrink-0">📅 री-शेड्यूल करें</span>
+            <span onclick="sendQuickMsg('📍 पता बदलें')" class="bg-white border px-2 py-1 rounded text-green-700 font-medium cursor-pointer hover:bg-gray-100 shrink-0">📍 पता बदलें</span>
+            <span onclick="sendQuickMsg('✖ कैंसिल रिक्वेस्ट')" class="bg-white border px-2 py-1 rounded text-red-600 font-medium cursor-pointer hover:bg-gray-100 shrink-0">✖ कैंसिल रिक्वेस्ट</span>
+          </div>
+          <div class="flex gap-1.5">
+            <input type="text" id="custChatInput" placeholder="Type a message..." class="flex-1 p-2 border rounded-lg text-sm bg-white">
+            <button onclick="sendCustomerChat()" class="px-3 py-2 bg-green-700 text-white rounded-lg text-sm"><i class="fa fa-paper-plane"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. OWNER DASHBOARD PORTAL (/WCCCT18F) -->
+  <section id="portal-owner" class="hidden space-y-4">
+    <div class="p-5 bg-white rounded-xl shadow-sm border border-gray-100 space-y-4">
+      <div class="flex items-center justify-between border-b pb-3">
+        <h2 class="text-lg font-bold text-green-900">Owner Dashboard (/WCCCT18F)</h2>
+        <span class="px-2.5 py-1 bg-green-100 text-green-800 rounded text-xs font-bold">RUTURAJ</span>
+      </div>
+
+      <div class="p-3 bg-gray-50 rounded-lg flex items-center justify-between border">
+        <div>
+          <span class="text-xs font-bold block text-gray-700">RUTURAJ ASSIGN AVAILABILITY</span>
+          <span class="text-[11px] text-gray-500">Toggle ON to appear in team assignment list</span>
+        </div>
+        <button id="ruturajToggleBtn" onclick="toggleRuturajAvailability()" class="px-3.5 py-1.5 rounded-full font-bold text-xs bg-green-600 text-white">ON</button>
+      </div>
+
+      <div class="p-3 bg-gray-50 rounded-lg border space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-gray-700">OWNER SECRET MPIN</span>
+          <span id="maskedOwnerMpin" class="font-mono font-bold text-gray-600 tracking-widest bg-gray-200 px-2.5 py-0.5 rounded">••••</span>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <h3 class="text-sm font-bold text-gray-800">Customer Bookings & Crew Assign</h3>
+        <div id="ownerBookingsList" class="space-y-2"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. PARTNER / MANAGER PORTAL -->
+  <section id="portal-partner" class="hidden space-y-4">
+    <div class="p-5 bg-white rounded-xl shadow-sm border border-gray-100 space-y-4">
+      <h2 class="text-lg font-bold text-green-900">Partner / Manager Panel</h2>
+      
+      <div id="partnerLoginBox" class="space-y-3 p-3 bg-gray-50 rounded-lg border">
+        <input type="tel" id="partnerMobile" placeholder="Registered Mobile Number" class="w-full p-2 border rounded bg-white text-sm">
+        <input type="password" id="partnerMpin" placeholder="MPIN" class="w-full p-2 border rounded bg-white text-sm">
+        <button onclick="loginPartner()" class="w-full py-2 bg-green-700 text-white rounded font-bold text-sm">Login Partner</button>
+      </div>
+
+      <div id="partnerWorkspaceBox" class="hidden space-y-4">
+        <div class="flex items-center justify-between border-b pb-2">
+          <span class="text-xs font-bold text-gray-600">INBOX & ASSIGNMENTS</span>
+          <button onclick="logoutPartner()" class="text-xs text-red-600 font-medium">Logout</button>
+        </div>
+        <div id="partnerInboxList" class="space-y-2"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const BACKEND_URL = "https://script.google.com/macros/s/AKfycbzQfxDHwKhDafXQ9d5jAuJC_-4R4CuKRleL-JJZGciy9c1k6Fhgu7iLyQzy0TzHrdX25w/exec";
+
+let state = {
+  activePortal: 'customer',
+  ruturajAvailable: true,
+  currentMpin: '1234',
+  carBrands: {
+    "Maruti Suzuki": ["Swift", "Baleno", "Brezza", "Ertiga"],
+    "Hyundai": ["i20", "Creta", "Venue", "Verna"],
+    "Tata": ["Nexon", "Punch", "Harrier", "Safari"],
+    "Mahindra": ["Thar", "Scorpio-N", "XUV700", "Bolero"],
+    "Kia": ["Seltos", "Sonet", "Carens", "EV6"],
+    "Toyota": ["Innova Hycross", "Fortuner", "Glanza", "Camry"],
+    "Honda": ["City", "Amaze", "Elevate", "Civic"],
+    "Volkswagen": ["Polo", "Taigun", "Virtus", "Tiguan"],
+    "Skoda": ["Kushaq", "Slavia", "Octavia", "Superb"],
+    "Renault": ["Kiger", "Triber", "Duster", "Kwid"],
+    "Nissan": ["Magnite", "Kicks", "GT-R", "Sunny"],
+    "MG": ["Hector", "Astor", "Gloster", "ZS EV"],
+    "Ford": ["Endeavor", "Ecosport", "Mustang", "Figo"],
+    "Audi": ["A4", "Q5", "A6", "e-tron"],
+    "BMW": ["3 Series", "X5", "X7", "i4"],
+    "Mercedes-Benz": ["C-Class", "E-Class", "GLE", "S-Class"]
+  },
+  bookings: []
+};
+
+window.onload = function() {
+  populateBrands();
+};
+
+function populateBrands() {
+  const brandSelect = document.getElementById('carBrand');
+  brandSelect.innerHTML = '<option value="">Select a Brand</option>';
+  Object.keys(state.carBrands).forEach(brand => {
+    brandSelect.innerHTML += `<option value="${brand}">${brand}</option>`;
+  });
+}
+
+function populateModels() {
+  const brand = document.getElementById('carBrand').value;
+  const modelSelect = document.getElementById('carModel');
+  modelSelect.innerHTML = '<option value="">Select Model</option>';
+  if (brand && state.carBrands[brand]) {
+    state.carBrands[brand].forEach(model => {
+      modelSelect.innerHTML += `<option value="${model}">${model}</option>`;
+    });
+  }
+  calculatePriceAndAddons();
+}
+
+function calculatePriceAndAddons() {
+  const serviceType = document.querySelector('input[name="serviceType"]:checked')?.value;
+  const normalAddonBox = document.getElementById('normalAddonBox');
+  const priceDisplay = document.getElementById('priceDisplay');
+
+  if (serviceType === 'normal') {
+    normalAddonBox.style.display = 'block';
+    priceDisplay.innerText = '₹299';
+  } else {
+    normalAddonBox.style.display = 'none';
+    priceDisplay.innerText = '₹999 - ₹1199';
+  }
+}
+
+function autoFillAddress() {
+  if (!navigator.geolocation) {
+    alert("Geolocation is not supported by your browser.");
+    return;
+  }
+  navigator.geolocation.getCurrentPosition(position => {
+    const lat = position.coords.latitude;
+    const lng = position.coords.longitude;
+    document.getElementById('custAddress').value = `Geo-Location Point (${lat.toFixed(4)},${lng.toFixed(4)}) - Verifying nearest landmark...`;
+  }, err => {
+    alert("Unable to retrieve location. Please check your GPS settings or enter address manually.");
+  }, { enableHighAccuracy: true, timeout: 5000, maximumAge: 0 });
+}
+
+function switchPortal(portalId) {
+  state.activePortal = portalId;
+  document.getElementById('portal-customer').classList.add('hidden');
+  document.getElementById('portal-owner').classList.add('hidden');
+  document.getElementById('portal-partner').classList.add('hidden');
+
+  document.getElementById('btn-customer').className = "flex-1 py-2 rounded-md text-gray-700";
+  document.getElementById('btn-owner').className = "flex-1 py-2 rounded-md text-gray-700";
+  document.getElementById('btn-partner').className = "flex-1 py-2 rounded-md text-gray-700";
+
+  if (portalId === 'customer') {
+    document.getElementById('portal-customer').classList.remove('hidden');
+    document.getElementById('btn-customer').className = "flex-1 py-2 rounded-md bg-white shadow-sm text-green-800 font-bold";
+  } else if (portalId === 'owner') {
+    document.getElementById('portal-owner').classList.remove('hidden');
+    document.getElementById('btn-owner').className = "flex-1 py-2 rounded-md bg-white shadow-sm text-green-800 font-bold";
+    renderOwnerBookings();
+  } else if (portalId === 'partner') {
+    document.getElementById('portal-partner').classList.remove('hidden');
+    document.getElementById('btn-partner').className = "flex-1 py-2 rounded-md bg-white shadow-sm text-green-800 font-bold";
+    renderPartnerInbox();
+  }
+}
+
+async function submitCustomerBooking() {
+  const brand = document.getElementById('carBrand').value;
+  const model = document.getElementById('carModel').value;
+  const serviceType = document.querySelector('input[name="serviceType"]:checked')?.value;
+  const name = document.getElementById('custName').value.trim();
+  const phone = document.getElementById('custPhone').value.trim();
+  const address = document.getElementById('custAddress').value.trim();
+  const waterElectricity = document.getElementById('waterElectricityAvailable').value;
+  const date = document.getElementById('bookingDate').value;
+  const time = document.getElementById('bookingTime').value;
+
+  if (!brand || !model || !name || !phone || !address || !date || !time) {
+    alert("कृपया सभी ज़रूरी fields भरें।");
+    return;
+  }
+
+  const submitBtn = document.getElementById('submitBtn');
+  submitBtn.disabled = true;
+  submitBtn.innerText = "SUBMITTING...";
+
+  const bookId = "WCC-BK-" + Math.floor(100 + Math.random() * 900);
+  const addOn = serviceType === 'normal' ? document.getElementById('normalAddon').value : 'Premium Deep Care';
+  const price = serviceType === 'normal' ? '₹299' : '₹999';
+  const timestamp = new Date().toLocaleString();
+
+  const newBooking = {
+    id: bookId,
+    timestamp,
+    brand,
+    model,
+    serviceType,
+    addOn,
+    price,
+    name,
+    phone,
+    address,
+    waterElectricity,
+    date,
+    time,
+    status: 'Pending',
+    assignedTeam: null,
+    messages: [
+      { sender: 'System', text: 'आपकी बुकिंग दर्ज़ हो गई है। हमारी टीम जल्द ही आपसे संपर्क करेगी।' }
+    ]
+  };
+
+  try {
+    await fetch(BACKEND_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: 'submitBooking',
+        id: bookId,
+        timestamp,
+        brand,
+        model,
+        serviceType,
+        addOn,
+        price,
+        name,
+        phone,
+        address,
+        date,
+        time,
+        waterElectricity
+      })
+    });
+
+    state.bookings.unshift(newBooking);
+    document.getElementById('displayBookId').innerText = bookId;
+    renderCustomerMessages(newBooking);
+    alert("Booking Submitted! Booking ID: " + bookId);
+  } catch (err) {
+    alert("Network issue aaya, par local entry save kar li hai: " + bookId);
+    state.bookings.unshift(newBooking);
+    document.getElementById('displayBookId').innerText = bookId;
+    renderCustomerMessages(newBooking);
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.innerText = "SUBMIT BOOKING";
+  }
+}
+
+function renderCustomerMessages(booking) {
+  const container = document.getElementById('chatMessages');
+  container.innerHTML = '';
+  booking.messages.forEach(msg => {
+    container.innerHTML += `
+      <div class="p-2 rounded bg-white border text-xs">
+        <span class="font-bold text-green-900 block">${msg.sender}</span>
+        <span>${msg.text}</span>
+      </div>
+    `;
+  });
+}
+
+function sendQuickMsg(reqType) {
+  const booking = state.bookings[0];
+  if (!booking) return;
+
+  booking.messages.push({ sender: booking.name, text: reqType });
+  renderCustomerMessages(booking);
+  renderOwnerBookings();
+}
+
+function sendCustomerChat() {
+  const input = document.getElementById('custChatInput');
+  const text = input.value.trim();
+  if (!text) return;
+  const booking = state.bookings[0];
+  if (!booking) return;
+
+  booking.messages.push({ sender: booking.name, text: text });
+  input.value = '';
+  renderCustomerMessages(booking);
+}
+
+function toggleRuturajAvailability() {
+  state.ruturajAvailable = !state.ruturajAvailable;
+  const btn = document.getElementById('ruturajToggleBtn');
+  btn.innerText = state.ruturajAvailable ? 'ON' : 'OFF';
+  btn.className = state.ruturajAvailable ? "px-3.5 py-1.5 rounded-full font-bold text-xs bg-green-600 text-white" : "px-3.5 py-1.5 rounded-full font-bold text-xs bg-gray-400 text-white";
+}
+
+function renderOwnerBookings() {
+  const list = document.getElementById('ownerBookingsList');
+  list.innerHTML = '';
+
+  if (state.bookings.length === 0) {
+    list.innerHTML = '<p class="text-xs text-gray-500">कोई बुकिंग अभी मौजूद नहीं है।</p>';
+    return;
+  }
+
+  state.bookings.forEach(b => {
+    list.innerHTML += `
+      <div class="p-3 bg-gray-50 rounded-lg border flex flex-col justify-between space-y-2">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-bold text-green-900">${b.id}</span>
+          <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold">${b.status}</span>
+        </div>
+        <p class="text-xs text-gray-700">${b.name} (${b.phone}) - ${b.brand}${b.model}</p>
+        <div class="flex gap-2">
+          <button onclick="ownerAssignCrew('${b.id}')" class="flex-1 py-1.5 bg-green-600 text-white rounded text-xs font-bold">Assign Crew</button>
+        </div>
+      </div>
+    `;
+  });
+}
+
+function ownerAssignCrew(bookId) {
+  const b = state.bookings.find(x => x.id === bookId);
+  if (b) {
+    const crewMember = state.ruturajAvailable ? 'Ruturaj (Owner)' : 'Assigned Partner';
+    b.assignedTeam = crewMember;
+    b.status = 'Confirmed';
+    b.messages.push({ sender: 'Owner', text: `आपकी बुकिंग कन्फर्म हो गई है। टीम मेंबर: ${crewMember}` });
+    renderOwnerBookings();
+    if (state.activePortal === 'partner') renderPartnerInbox();
+  }
+}
+
+function loginPartner() {
+  const phone = document.getElementById('partnerMobile').value.trim();
+  const mpin = document.getElementById('partnerMpin').value.trim();
+  if (!phone || !mpin) {
+    alert("कृपया Registered Mobile Number और MPIN दर्ज करें।");
+    return;
+  }
+  document.getElementById('partnerLoginBox').classList.add('hidden');
+  document.getElementById('partnerWorkspaceBox').classList.remove('hidden');
+  renderPartnerInbox();
+}
+
+function logoutPartner() {
+  document.getElementById('partnerLoginBox').classList.remove('hidden');
+  document.getElementById('partnerWorkspaceBox').classList.add('hidden');
+}
+
+  function renderPartnerInbox() {
+  const inbox = document.getElementById('partnerInboxList');
+  inbox.innerHTML = '';
+
+  state.bookings.forEach(b => {
+    inbox.innerHTML += `
+      <div class="p-3 bg-gray-50 rounded-lg border space-y-1">
+        <div class="flex justify-between text-xs">
+          <span class="font-bold text-green-900">${b.id}</span>
+          <span>${b.date} | ${b.time}</span>
+        </div>
+        <p class="text-xs text-gray-700">${b.name} - ${b.brand} ${b.model} (${b.price})</p>
+        <p class="text-[11px] text-gray-500">${b.address}</p>
+        <button onclick="updateJobStatus('${b.id}', 'Completed')" class="mt-1 w-full py-1 bg-green-700 text-white rounded text-xs font-semibold">Mark Completed</button>
+      </div>
+    `;
+  });
+}
+
+function updateJobStatus(bookId, status) {
+  const b = state.bookings.find(x => x.id === bookId);
+  if (b) {
+    b.status = status;
+    b.messages.push({ sender: 'System', text: `Job status updated to ${status}.` });
+    renderPartnerInbox();
+  }
+}
+</script>
+</body>
+</html>
