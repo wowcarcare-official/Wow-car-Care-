@@ -6,17 +6,17 @@
   <title>WOW CAR CARE — Doorstep Car Wash & Care</title>
   <style>
     :root {
-      --bg: #eef5f0;
+      --bg: #e9f3ec;
       --surface: #ffffff;
-      --mint-soft: #e6f5ec;
-      --lime-soft: #dff4c7;
-      --forest: #0d4b2a;
-      --forest-dark: #08331c;
-      --lime-btn: #8ce02c;
-      --lime-text: #0b2e13;
-      --text: #132219;
-      --muted: #586b60;
-      --border: #cde0d5;
+      --mint-soft: #e3f4ea;
+      --lime-soft: #dcf3c2;
+      --forest: #0b4a29;
+      --forest-dark: #07311b;
+      --lime-btn: #88df26;
+      --lime-text: #092b11;
+      --text: #112117;
+      --muted: #54685c;
+      --border: #c7ddd0;
       --warn-bg: #fff4db;
       --warn-text: #8a5300;
       --ok-bg: #dcfce7;
@@ -25,38 +25,29 @@
       --err-text: #991b1b;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 12px; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 10px; }
     .app-wrap { max-width: 540px; margin: 0 auto; }
 
     .topbar {
       background: var(--forest-dark);
       color: #fff;
       border-radius: 16px 16px 0 0;
-      padding: 12px 14px;
-    }
-    .topbar-row1 {
+      padding: 11px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
     }
-    .live-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; }
+    .live-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; }
     .dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; }
-    .route-pill {
-      background: rgba(255,255,255,0.12);
-      border-radius: 999px;
-      padding: 3px 9px;
-      font-size: 11px;
-      color: #d1fae5;
-    }
     .reset-btn {
-      background: rgba(255,255,255,0.1);
-      color: #e2e8f0;
-      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.12);
+      color: #ecfdf5;
+      border: 1px solid rgba(255,255,255,0.2);
       border-radius: 8px;
-      padding: 4px 9px;
+      padding: 4px 10px;
       font-size: 11px;
+      font-weight: 700;
       cursor: pointer;
     }
 
@@ -66,30 +57,37 @@
       border-top: none;
       border-radius: 0 0 18px 18px;
       padding: 14px;
-      box-shadow: 0 8px 24px rgba(13, 75, 42, 0.08);
+      box-shadow: 0 10px 26px rgba(11, 74, 41, 0.09);
     }
 
     .hero-banner {
       background: linear-gradient(135deg, var(--forest), var(--forest-dark));
       color: #fff;
-      border-radius: 14px;
+      border-radius: 15px;
       padding: 14px;
       margin-bottom: 14px;
     }
     .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .logo-box {
-      width: 44px; height: 44px; border-radius: 12px;
-      background: var(--lime-btn); color: var(--forest-dark);
+      width: 46px; height: 46px; border-radius: 12px;
+      background: var(--lime-btn); color: var(--lime-text);
       display: flex; align-items: center; justify-content: center;
       font-weight: 900; font-size: 13px; flex-shrink: 0; overflow: hidden;
     }
     .logo-box img { width: 100%; height: 100%; object-fit: cover; }
-    .hero-title { font-size: 17px; font-weight: 800; letter-spacing: 0.4px; }
+    .member-avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--mint-soft); color: var(--forest);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 12px; flex-shrink: 0; overflow: hidden; border: 1px solid var(--border);
+    }
+    .member-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-title { font-size: 17px; font-weight: 800; letter-spacing: 0.3px; }
     .hero-sub { font-size: 11px; color: #bbf7d0; margin-top: 2px; }
     .hero-btn {
-      background: rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.15);
       color: #fff;
-      border: 1px solid rgba(255,255,255,0.25);
+      border: 1px solid rgba(255,255,255,0.28);
       border-radius: 9px;
       padding: 7px 10px;
       font-size: 11px;
@@ -97,8 +95,8 @@
       cursor: pointer;
     }
     .helpline-bar {
-      margin-top: 12px;
-      padding-top: 10px;
+      margin-top: 11px;
+      padding-top: 9px;
       border-top: 1px solid rgba(255,255,255,0.14);
       font-size: 12px;
       color: #dcfce7;
@@ -190,7 +188,7 @@
       margin-bottom: 12px;
     }
     .addon-head {
-      display: flex; justify-content: space-between; align-items: center;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
       margin-bottom: 8px; font-size: 12px; font-weight: 800;
     }
     .addon-option {
@@ -269,18 +267,31 @@
       font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
     }
 
-    .chat-box {
-      background: #f1f5f9; border: 1px solid var(--border);
-      border-radius: 10px; padding: 10px; margin-top: 8px;
-      max-height: 200px; overflow-y: auto;
-    }
-    .chat-box.fullscreen-chat {
-      position: fixed; inset: 12px; z-index: 999;
-      max-height: none; height: calc(100vh - 24px);
-      background: #ffffff; box-shadow: 0 12px 32px rgba(0,0,0,0.28);
+    .chat-overlay {
+      position: fixed; inset: 0; z-index: 1200;
+      background: var(--bg); padding: 12px;
       display: flex; flex-direction: column;
     }
-    .chat-msg { background: #fff; border-radius: 8px; padding: 7px 9px; margin-bottom: 6px; font-size: 12px; border: 1px solid #e2e8f0; }
+    .chat-panel {
+      max-width: 540px; width: 100%; margin: 0 auto;
+      background: #fff; border: 1px solid var(--border); border-radius: 16px;
+      display: flex; flex-direction: column; height: 100%; overflow: hidden;
+    }
+    .chat-header {
+      background: var(--forest-dark); color: #fff; padding: 12px 14px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .chat-messages {
+      flex: 1; padding: 12px; overflow-y: auto; background: #f3f8f4;
+    }
+    .chat-msg {
+      background: #fff; border-radius: 10px; padding: 8px 10px;
+      margin-bottom: 8px; font-size: 12px; border: 1px solid var(--border);
+    }
+    .chat-footer {
+      padding: 10px 12px; border-top: 1px solid var(--border);
+      background: #fff; display: flex; gap: 8px;
+    }
 
     .modal-box {
       background: #f8fafc; border: 1px solid var(--border);
@@ -297,11 +308,8 @@
 <body>
   <div class="app-wrap">
     <div class="topbar" id="appTopbar">
-      <div class="topbar-row1">
-        <div class="live-pill"><span class="dot"></span><span>WOW CAR CARE</span></div>
-        <span class="route-pill" id="routePill">Public Link: /</span>
-        <button type="button" class="reset-btn" onclick="resetDemoView()">Reset</button>
-      </div>
+      <div class="live-pill"><span class="dot"></span><span>WOW CAR CARE</span></div>
+      <button type="button" class="reset-btn" onclick="resetDemoView()">Reset</button>
     </div>
 
     <div class="sheet">
@@ -316,10 +324,10 @@
                 <div class="hero-sub">Doorstep Car Wash • 20 KM Service Area</div>
               </div>
             </div>
-            <button type="button" class="hero-btn" onclick="openCustomerTracker()">My Bookings & Chat</button>
+            <button type="button" class="hero-btn" onclick="openCustomerChatModal()">My Bookings & Chat</button>
           </div>
-          <div class="helpline-bar">
-            <span>Helpline: +91 98350 00000</span>
+          <div class="helpline-bar" id="customerHelplineBar">
+            <span id="customerHelplineText">Helpline: +91 98350 00000</span>
             <span>20 KM Zone</span>
           </div>
         </div>
@@ -436,16 +444,6 @@
           <button type="submit" class="btn-primary btn-lime" id="cSubmitBtn">CONFIRM BOOKING</button>
         </form>
         <div id="cBookingOutput"></div>
-
-        <!-- Opens when customer clicks My Bookings & Chat or submits booking -->
-        <div id="customerTrackerSection" class="hidden" style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
-          <div style="font-size:15px; font-weight:800; margin-bottom:8px;">My Bookings & Customer Chat</div>
-          <div style="display:flex; gap:8px; margin-bottom:10px;">
-            <input type="text" id="trackInput" placeholder="Verified Mobile Number (10 digits) ya Booking ID" />
-            <button type="button" class="btn-outline" onclick="searchCustomerBookings()">Open Chat</button>
-          </div>
-          <div id="customerTrackerList"></div>
-        </div>
       </div>
 
       <!-- ================= OWNER VIEW (/WCCCT18F) ================= -->
@@ -454,7 +452,7 @@
           <div class="hero-banner">
             <span class="tag-chip" style="margin-bottom:6px;">/WCCCT18F</span>
             <div class="hero-title">WOW CAR CARE — Owner Login</div>
-            <div class="hero-sub">Enter Owner MPIN & Gmail to access Dashboard</div>
+            <div class="hero-sub">Enter Owner Gmail & MPIN to access Dashboard</div>
           </div>
           <form id="ownerLoginForm">
             <div class="field">
@@ -544,8 +542,8 @@
                   <input type="text" id="tmMpin" required pattern="[0-9]{4,6}" maxlength="6" placeholder="Set MPIN for this member" />
                 </div>
                 <div class="field">
-                  <label>SECURITY QUESTION ANSWER (PET NAME) *</label>
-                  <input type="text" id="tmPetName" required placeholder="Pet name for MPIN recovery/change" />
+                  <label>SECURITY ANSWER (PET / TEACHER NAME) *</label>
+                  <input type="text" id="tmPetName" required placeholder="For MPIN change verification" />
                 </div>
                 <div class="field">
                   <label>ROLE *</label>
@@ -555,13 +553,13 @@
                   </select>
                 </div>
                 <div class="field">
-                  <label>PROFILE PERMISSIONS (CUSTOM FOR EACH MEMBER)</label>
+                  <label>PERMISSIONS FOR THIS MEMBER</label>
                   <div class="crew-row">
                     <label class="crew-check"><input type="checkbox" id="permAssign" checked /><span>Assign Crew</span></label>
                     <label class="crew-check"><input type="checkbox" id="permStatus" checked /><span>Update Status</span></label>
                     <label class="crew-check"><input type="checkbox" id="permChat" checked /><span>Customer Chat</span></label>
                     <label class="crew-check"><input type="checkbox" id="permHistory" checked /><span>Old Chat History</span></label>
-                    <label class="crew-check"><input type="checkbox" id="permDispatchAll" /><span>Full Dispatch Access</span></label>
+                    <label class="crew-check"><input type="checkbox" id="permDispatchAll" /><span>Full Dispatch</span></label>
                   </div>
                 </div>
                 <button type="submit" class="btn-primary btn-lime">CREATE PERSONAL LINK</button>
@@ -574,18 +572,31 @@
 
           <div id="ownerSubSettings" class="hidden">
             <div class="booking-card">
-              <div style="font-size:14px; font-weight:800; margin-bottom:6px;">Google Spreadsheet Sync (All Tabs)</div>
+              <div style="font-size:14px; font-weight:800; margin-bottom:6px;">Customer Helpline Number & Visibility</div>
+              <div class="field">
+                <label>HELPLINE NUMBER</label>
+                <input type="text" id="helplineNumberInp" value="+91 98350 00000" />
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn-outline" onclick="saveHelplineSettings(true)">Enable / Show on Customer Page</button>
+                <button type="button" class="btn-outline" onclick="saveHelplineSettings(false)">Hide on Customer Page</button>
+              </div>
+              <div id="helplineMsg"></div>
+            </div>
+
+            <div class="booking-card">
+              <div style="font-size:14px; font-weight:800; margin-bottom:6px;">Google Spreadsheet Sync (All 8 Tabs)</div>
               <div style="font-size:12px; color:var(--muted); margin-bottom:8px;">
-                Syncs 8 tabs: Bookings_Pending, Bookings_Completed, Team_MPINs, Team_Invites, Booking_Chat, Permissions, Settings, ActivityLog.
+                Bookings_Pending, Bookings_Completed, Team_MPINs, Team_Invites, Booking_Chat, Permissions, Settings, ActivityLog.
               </div>
               <button type="button" class="btn-primary" onclick="syncSpreadsheetNow()">SYNC ALL TABS NOW</button>
               <div id="syncStatusMsg"></div>
             </div>
 
             <div class="booking-card">
-              <div style="font-size:14px; font-weight:800; margin-bottom:8px;">Brand Logo & Profile Picture</div>
+              <div style="font-size:14px; font-weight:800; margin-bottom:8px;">Brand Logo & Profile Picture (DP)</div>
               <div class="field">
-                <label>UPLOAD BRAND LOGO / PROFILE PHOTO</label>
+                <label>UPLOAD IMAGE (APPLIES TO CUSTOMER, OWNER & STAFF)</label>
                 <input type="file" id="brandPhotoInput" accept="image/*" onchange="handleBrandPhotoUpload(event)" />
               </div>
               <div id="photoUploadMsg"></div>
@@ -612,8 +623,8 @@
                 </div>
               </div>
               <div class="field">
-                <label>CUSTOM AUDIO FILE (MP3 / WAV / OGG)</label>
-                <input type="file" id="customSoundInput" accept="audio/mpeg,audio/wav,audio/ogg,audio/*" onchange="handleCustomSoundUpload(event)" />
+                <label>AUDIO FILE (MP3 / WAV / OGG)</label>
+                <input type="file" id="customSoundInput" accept="audio/*" onchange="handleCustomSoundUpload(event)" />
               </div>
               <div style="display:flex; gap:8px;">
                 <button type="button" class="btn-outline" onclick="playAlertSound('customer')">Test Customer Sound</button>
@@ -625,14 +636,14 @@
               <div style="font-size:14px; font-weight:800; margin-bottom:8px;">Change Owner MPIN (Security Question Required)</div>
               <form id="changeOwnerPinForm">
                 <div class="field">
-                  <label>SECURITY QUESTION: WHAT IS YOUR PET NAME? *</label>
-                  <input type="text" id="ownerPetAnswer" required placeholder="Enter your pet name" />
+                  <label>SECURITY QUESTION: PET NAME / TEACHER NAME *</label>
+                  <input type="text" id="ownerPetAnswer" required placeholder="Enter security answer (e.g. Tommy)" />
                 </div>
                 <div class="field">
                   <label>NEW OWNER MPIN (4-6 DIGITS) *</label>
                   <input type="password" id="newOwnerMpin" required pattern="[0-9]{4,6}" maxlength="6" placeholder="New Owner MPIN" />
                 </div>
-                <button type="submit" class="btn-primary">VERIFY PET NAME & UPDATE MPIN</button>
+                <button type="submit" class="btn-primary">VERIFY & UPDATE OWNER MPIN</button>
               </form>
               <div id="ownerPinMsg"></div>
             </div>
@@ -732,8 +743,8 @@
             <div style="font-size:14px; font-weight:800; margin-bottom:8px;">Change My MPIN (Security Question Required)</div>
             <form id="selfPinForm">
               <div class="field">
-                <label>SECURITY QUESTION: WHAT IS YOUR PET NAME? *</label>
-                <input type="text" id="selfPetAnswer" required placeholder="Enter your pet name" />
+                <label>SECURITY QUESTION: PET NAME / TEACHER NAME *</label>
+                <input type="text" id="selfPetAnswer" required placeholder="Enter security answer" />
               </div>
               <div class="field">
                 <label>NEW MPIN (4-6 DIGITS) *</label>
@@ -748,9 +759,41 @@
     </div>
   </div>
 
+  <!-- ================= SEPARATE FULL-SCREEN CHAT OVERLAY ================= -->
+  <div class="chat-overlay hidden" id="chatOverlay">
+    <div class="chat-panel">
+      <div class="chat-header">
+        <div>
+          <div style="font-size:14px; font-weight:800;" id="chatOverlayTitle">WOW CAR CARE Chat</div>
+          <div style="font-size:11px; color:#bbf7d0;" id="chatOverlaySub">Private Booking Conversation</div>
+        </div>
+        <button type="button" class="hero-btn" onclick="closeChatModal()">✕ Close</button>
+      </div>
+      <div id="chatVerifyBar" style="padding:10px 12px; border-bottom:1px solid var(--border); background:#fff;">
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="chatLookupInp" placeholder="Verified Mobile (10 digits) ya Booking ID" style="padding:8px 10px; font-size:13px;" />
+          <button type="button" class="btn-outline" onclick="loadVerifiedChatSession()">Open</button>
+        </div>
+        <div id="chatBookingActions"></div>
+      </div>
+      <div class="chat-messages" id="chatMessagesList"></div>
+      <div class="chat-footer">
+        <input type="text" id="chatSendInput" placeholder="Type message..." style="padding:9px 11px; font-size:13px;" onkeydown="if(event.key==='Enter') submitOverlayChat()" />
+        <button type="button" class="btn-primary btn-lime" style="width:auto; padding:9px 16px;" onclick="submitOverlayChat()">Send</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzQfxDHwKhDafXQ9d5jAuJC_-4R4CuKRleL-JJZGciy9c1k6Fhgu7iLyQzy0TzHrdX25w/exec';
     const OWNER_SLUG = 'WCCCT18F';
+    const ALL_PERMS = [
+      'Assign Crew',
+      'Update Booking Status',
+      'Customer Chat Access',
+      'View Old Chat History',
+      'Full Dispatch'
+    ];
 
     const CAR_DATA = {
       "Force Motors": { "Force Gurkha (3-Door)": 1199, "Force Gurkha (5-Door)": 1199, "Force One": 1199, "Force Trax Cruiser": 1199, "Force Citiline": 1199 },
@@ -778,11 +821,42 @@
     let ownerStatusFilter = 'All';
     let ownerBookings = [];
     let ownerTeam = [];
+    let memberPhotos = {};
+    let pendingDeleteId = '';
     let partnerSession = null;
     let partnerTab = 'DISPATCH';
     let partnerBellOn = true;
     let activeInviteToken = '';
     let customAudioUrl = '';
+    let chatContext = { bookingId: '', sender: 'Customer', showMap: false };
+    let localChatCache = {};
+
+    function loadSavedVisualPrefs() {
+      try {
+        const dp = localStorage.getItem('wcc_brand_dp');
+        if (dp) applyBrandPhoto(dp);
+        const mp = JSON.parse(localStorage.getItem('wcc_member_photos') || '{}');
+        memberPhotos = mp;
+        const hl = localStorage.getItem('wcc_helpline_num');
+        const hlShow = localStorage.getItem('wcc_helpline_show');
+        if (hl) {
+          document.getElementById('helplineNumberInp').value = hl;
+          document.getElementById('customerHelplineText').textContent = 'Helpline: ' + hl;
+        }
+        if (hlShow === 'false') {
+          document.getElementById('customerHelplineBar').classList.add('hidden');
+        }
+      } catch (_) {}
+    }
+
+    function saveHelplineSettings(show) {
+      const num = document.getElementById('helplineNumberInp').value.trim() || '+91 98350 00000';
+      localStorage.setItem('wcc_helpline_num', num);
+      localStorage.setItem('wcc_helpline_show', String(show));
+      document.getElementById('customerHelplineText').textContent = 'Helpline: ' + num;
+      document.getElementById('customerHelplineBar').classList.toggle('hidden', !show);
+      document.getElementById('helplineMsg').innerHTML = `<div class="alert alert-ok">Helpline ${show ? 'shown' : 'hidden'} on Customer page.</div>`;
+    }
 
     function setMinTodayDate() {
       const today = new Date().toISOString().split('T')[0];
@@ -818,8 +892,9 @@
       if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
+        try { localStorage.setItem('wcc_brand_dp', reader.result); } catch (_) {}
         applyBrandPhoto(reader.result);
-        document.getElementById('photoUploadMsg').innerHTML = `<div class="alert alert-ok">Logo / Profile photo updated.</div>`;
+        document.getElementById('photoUploadMsg').innerHTML = `<div class="alert alert-ok">DP / Brand photo updated everywhere.</div>`;
       };
       reader.readAsDataURL(file);
     }
@@ -829,6 +904,18 @@
         const el = document.getElementById(id);
         if (el) el.innerHTML = `<img src="${dataUrl}" alt="WCC" />`;
       });
+    }
+
+    function handleMemberPhotoUpload(ev, memberId) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        memberPhotos[memberId] = reader.result;
+        try { localStorage.setItem('wcc_member_photos', JSON.stringify(memberPhotos)); } catch (_) {}
+        renderOwnerTeam();
+      };
+      reader.readAsDataURL(file);
     }
 
     function handleCustomSoundUpload(ev) {
@@ -921,20 +1008,16 @@
 
       if (mode === 'CUSTOMER') {
         document.getElementById('viewCustomer').classList.remove('hidden');
-        document.getElementById('routePill').textContent = 'Public Link: /';
       } else if (mode === 'OWNER') {
         document.getElementById('viewOwner').classList.remove('hidden');
-        document.getElementById('routePill').textContent = 'Owner Path: /WCCCT18F';
       } else {
         document.getElementById('viewPartner').classList.remove('hidden');
-        document.getElementById('routePill').textContent = 'Staff Portal: /partner';
       }
     }
 
     function resetDemoView() {
       document.getElementById('customerBookingForm').reset();
       setMinTodayDate();
-      document.getElementById('customerTrackerSection').classList.add('hidden');
       onBrandChange();
       choosePackage('NORMAL');
       switchMode('CUSTOMER');
@@ -1022,13 +1105,11 @@
           playAlertSound('customer');
           const mob = document.getElementById('cMobile').value.trim();
           out.innerHTML = `<div class="alert alert-ok"><strong>Booking Confirmed!</strong><br/>Booking ID: <strong>${res.bookingId}</strong> • Amount: <strong>₹${res.amount}</strong></div>`;
-          document.getElementById('trackInput').value = mob;
-          openCustomerTracker();
-          searchCustomerBookings();
           document.getElementById('customerBookingForm').reset();
           setMinTodayDate();
           onBrandChange();
           choosePackage('NORMAL');
+          openCustomerChatModal(mob, res.bookingId);
         } else {
           out.innerHTML = `<div class="alert alert-err">${res.error || 'Failed to save booking.'}</div>`;
         }
@@ -1040,17 +1121,43 @@
       }
     });
 
-    function openCustomerTracker() {
-      const sec = document.getElementById('customerTrackerSection');
-      sec.classList.remove('hidden');
-      sec.scrollIntoView({ behavior: 'smooth' });
+    /* ================= ISOLATED FULL-SCREEN CHAT ================= */
+    function openCustomerChatModal(prefillLookup = '', autoBookingId = '') {
+      chatContext = { bookingId: autoBookingId, sender: 'Customer', showMap: false };
+      document.getElementById('chatOverlayTitle').textContent = 'WOW CAR CARE Chat';
+      document.getElementById('chatOverlaySub').textContent = 'Verify Mobile Number to open your private chat';
+      document.getElementById('chatVerifyBar').classList.remove('hidden');
+      document.getElementById('chatBookingActions').innerHTML = '';
+      document.getElementById('chatMessagesList').innerHTML = '';
+      document.getElementById('chatOverlay').classList.remove('hidden');
+      if (prefillLookup) {
+        document.getElementById('chatLookupInp').value = prefillLookup;
+        loadVerifiedChatSession();
+      }
     }
 
-    async function searchCustomerBookings() {
-      const q = document.getElementById('trackInput').value.trim();
-      const listEl = document.getElementById('customerTrackerList');
+    function openStaffBookingChat(bookingId, senderName, address, showMap) {
+      chatContext = { bookingId, sender: senderName, showMap: Boolean(showMap) };
+      document.getElementById('chatOverlayTitle').textContent = `${bookingId} — Chat`;
+      document.getElementById('chatOverlaySub').textContent = `Chatting as ${senderName}`;
+      document.getElementById('chatVerifyBar').classList.add('hidden');
+      document.getElementById('chatOverlay').classList.remove('hidden');
+      renderChatMessagesList(bookingId);
+      getApi({ action: 'getChat', bookingId }).then(res => {
+        if (res.ok) {
+          localChatCache[bookingId] = res.messages || [];
+          renderChatMessagesList(bookingId);
+        }
+      });
+    }
+
+    function closeChatModal() {
+      document.getElementById('chatOverlay').classList.add('hidden');
+    }
+
+    async function loadVerifiedChatSession() {
+      const q = document.getElementById('chatLookupInp').value.trim();
       if (!q) return;
-      listEl.innerHTML = `<div class="alert alert-warn">Verifying & loading chat...</div>`;
       const isId = q.toUpperCase().startsWith('WCC-');
       const res = await getApi({
         action: 'trackBooking',
@@ -1058,75 +1165,96 @@
         mobile: isId ? '' : q
       });
       if (!res.ok) {
-        listEl.innerHTML = `<div class="alert alert-err">${res.error}</div>`;
+        document.getElementById('chatBookingActions').innerHTML = `<div class="alert alert-err">${res.error}</div>`;
         return;
       }
       const b = res.booking;
+      chatContext = { bookingId: b.bookingId, sender: 'Customer', showMap: false };
+      document.getElementById('chatOverlayTitle').textContent = `${b.bookingId} (${b.bookingStatus})`;
+      document.getElementById('chatOverlaySub').textContent = `${b.customerName} • ${b.carBrand} ${b.carModel} • ${b.bookingDate} @ ${b.bookingTime}`;
+
       const today = new Date().toISOString().split('T')[0];
-      const cancelNote = b.bookingStatus === 'Cancelled' && b.notes
-        ? `<div class="alert alert-err" style="margin-top:6px;">कारण: ${b.notes}</div>`
-        : '';
-
-      listEl.innerHTML = `
-        <div class="booking-card">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <strong>${b.bookingId}</strong>
-            <span class="tag-chip" style="margin:0;">${b.bookingStatus}</span>
+      document.getElementById('chatBookingActions').innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;">
+          <button type="button" class="btn-outline" onclick="startRescheduleFlow('${b.bookingId}', '${b.bookingDate}', '${b.bookingTime}', '${today}')">Reschedule</button>
+          <button type="button" class="btn-outline" onclick="toggleAddressBox('${b.bookingId}')">Change Address</button>
+          <button type="button" class="btn-danger" onclick="toggleCancelBox('${b.bookingId}')">Cancel Booking</button>
+        </div>
+        <div class="modal-box hidden" id="reschedBox_${b.bookingId}">
+          <div style="font-size:12px; font-weight:800; margin-bottom:6px;">पहले कैलेंडर (Date) चुनें, फिर घड़ी (Time) खुलेगी</div>
+          <div class="grid-2">
+            <input type="date" id="resDate_${b.bookingId}" min="${today}" value="${b.bookingDate >= today ? b.bookingDate : today}" onchange="openClockAfterDate('${b.bookingId}')" />
+            <input type="time" id="resTime_${b.bookingId}" value="${b.bookingTime}" />
           </div>
-          <div style="font-size:12px; color:var(--muted); margin-top:6px;">
-            ${b.customerName} (${b.mobile}) • ${b.carBrand} ${b.carModel}<br/>
-            ${b.serviceType} • ₹${b.amount} • ${b.bookingDate} @ ${b.bookingTime}<br/>
-            ${b.address}
-          </div>
-          <a class="map-link" href="${mapsUrlForAddress(b.address)}" target="_blank" rel="noopener">Open in Google Maps ↗</a>
-          ${cancelNote}
-
-          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;">
-            <button type="button" class="btn-outline" onclick="startRescheduleFlow('${b.bookingId}', '${b.bookingDate}', '${b.bookingTime}', '${today}')">Reschedule</button>
-            <button type="button" class="btn-outline" onclick="toggleAddressBox('${b.bookingId}')">Change Address</button>
-            <button type="button" class="btn-danger" onclick="toggleCancelBox('${b.bookingId}')">Cancel Booking</button>
-            <button type="button" class="btn-outline" onclick="toggleChatFullscreen('custChatBox_${b.bookingId}')">Full Screen Chat</button>
-          </div>
-
-          <div class="modal-box hidden" id="reschedBox_${b.bookingId}">
-            <div style="font-size:12px; font-weight:800; margin-bottom:6px;">पहले कैलेंडर (Date) चुनें, फिर घड़ी (Time) खुलेगी</div>
-            <div class="grid-2">
-              <input type="date" id="resDate_${b.bookingId}" min="${today}" value="${b.bookingDate >= today ? b.bookingDate : today}" onchange="openClockAfterDate('${b.bookingId}')" />
-              <input type="time" id="resTime_${b.bookingId}" value="${b.bookingTime}" />
-            </div>
-            <button type="button" class="btn-primary btn-lime" style="margin-top:8px;" onclick="submitReschedule('${b.bookingId}', '${today}')">Save New Date & Time</button>
-          </div>
-
-          <div class="modal-box hidden" id="addrBox_${b.bookingId}">
-            <div style="font-size:12px; font-weight:800; margin-bottom:6px;">नया पता (Address) दर्ज करें</div>
-            <input type="text" id="newAddrInp_${b.bookingId}" value="${b.address}" />
-            <button type="button" class="btn-primary" style="margin-top:8px;" onclick="submitAddressChange('${b.bookingId}')">Update Address</button>
-          </div>
-
-          <div class="modal-box hidden" id="cancelBox_${b.bookingId}">
-            <div style="font-size:12px; font-weight:800; margin-bottom:6px;">बुकिंग रद्द करने का कारण (शुद्ध हिंदी में)</div>
-            <select id="cancelReasonSel_${b.bookingId}" style="margin-bottom:6px;">
-              <option value="आकस्मिक कार्यवश मैं निर्धारित समय पर उपलब्ध नहीं हूँ।">आकस्मिक कार्यवश मैं निर्धारित समय पर उपलब्ध नहीं हूँ।</option>
-              <option value="वाहन सेवा की आवश्यकता फिलहाल स्थगित कर दी गई है।">वाहन सेवा की आवश्यकता फिलहाल स्थगित कर दी गई है।</option>
-              <option value="अन्य कारण">अन्य कारण</option>
-            </select>
-            <input type="text" id="cancelReasonTxt_${b.bookingId}" placeholder="यदि अन्य कारण हो तो यहाँ शुद्ध हिंदी में लिखें..." />
-            <button type="button" class="btn-danger" style="width:100%; margin-top:8px;" onclick="submitCancelBooking('${b.bookingId}')">बुकिंग रद्द करें</button>
-          </div>
-
-          <div class="chat-box" id="custChatBox_${b.bookingId}"></div>
-          <div style="margin-top:8px; display:flex; gap:6px;">
-            <input type="text" id="custChatInput_${b.bookingId}" placeholder="Message team / owner..." style="padding:7px 9px; font-size:12px;" />
-            <button type="button" class="btn-outline" onclick="sendChatMsg('${b.bookingId}', 'Customer', 'custChatInput_${b.bookingId}', 'custChatBox_${b.bookingId}')">Send</button>
-          </div>
+          <button type="button" class="btn-primary btn-lime" style="margin-top:8px;" onclick="submitReschedule('${b.bookingId}', '${today}')">Save New Date & Time</button>
+        </div>
+        <div class="modal-box hidden" id="addrBox_${b.bookingId}">
+          <div style="font-size:12px; font-weight:800; margin-bottom:6px;">नया पता (Address) दर्ज करें</div>
+          <input type="text" id="newAddrInp_${b.bookingId}" value="${b.address}" />
+          <button type="button" class="btn-primary" style="margin-top:8px;" onclick="submitAddressChange('${b.bookingId}')">Update Address</button>
+        </div>
+        <div class="modal-box hidden" id="cancelBox_${b.bookingId}">
+          <div style="font-size:12px; font-weight:800; margin-bottom:6px;">बुकिंग रद्द करने का कारण (शुद्ध हिंदी में)</div>
+          <select id="cancelReasonSel_${b.bookingId}" style="margin-bottom:6px;">
+            <option value="आकस्मिक कार्यवश मैं निर्धारित समय पर उपलब्ध नहीं हूँ।">आकस्मिक कार्यवश मैं निर्धारित समय पर उपलब्ध नहीं हूँ।</option>
+            <option value="वाहन सेवा की आवश्यकता फिलहाल स्थगित कर दी गई है।">वाहन सेवा की आवश्यकता फिलहाल स्थगित कर दी गई है।</option>
+            <option value="अन्य कारण">अन्य कारण</option>
+          </select>
+          <input type="text" id="cancelReasonTxt_${b.bookingId}" placeholder="यदि अन्य कारण हो तो यहाँ शुद्ध हिंदी में लिखें..." />
+          <button type="button" class="btn-danger" style="width:100%; margin-top:8px;" onclick="submitCancelBooking('${b.bookingId}')">बुकिंग रद्द करें</button>
         </div>
       `;
-      loadChatMessages(b.bookingId, `custChatBox_${b.bookingId}`);
+
+      renderChatMessagesList(b.bookingId);
+      const chatRes = await getApi({ action: 'getChat', bookingId: b.bookingId });
+      if (chatRes.ok) {
+        localChatCache[b.bookingId] = chatRes.messages || [];
+        renderChatMessagesList(b.bookingId);
+      }
     }
 
-    function toggleChatFullscreen(boxId) {
-      const box = document.getElementById(boxId);
-      if (box) box.classList.toggle('fullscreen-chat');
+    function renderChatMessagesList(bookingId) {
+      const listEl = document.getElementById('chatMessagesList');
+      const msgs = localChatCache[bookingId] || [];
+      if (!msgs.length) {
+        listEl.innerHTML = `<div style="font-size:12px; color:var(--muted);">No messages in this booking yet.</div>`;
+        return;
+      }
+      listEl.innerHTML = msgs.map(m =>
+        `<div class="chat-msg"><strong>${m.sender}:</strong> ${m.message} <span style="float:right; color:var(--muted); font-size:10px;">${m.time || 'Now'}</span></div>`
+      ).join('');
+      listEl.scrollTop = listEl.scrollHeight;
+    }
+
+    async function submitOverlayChat() {
+      const inp = document.getElementById('chatSendInput');
+      const txt = inp.value.trim();
+      const bId = chatContext.bookingId;
+      if (!txt || !bId) return;
+      inp.value = '';
+
+      if (!localChatCache[bId]) localChatCache[bId] = [];
+      const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      localChatCache[bId].push({ sender: chatContext.sender, message: txt, time: nowTime });
+
+      if (chatContext.sender === 'Customer' && /^(hi|hii|hello|hey|नमस्ते|हाय)$/i.test(txt)) {
+        localChatCache[bId].push({
+          sender: 'WOW CAR CARE',
+          message: 'नमस्ते! WOW CAR CARE में आपका स्वागत है। आपकी बुकिंग से जुड़ी हर मदद के लिए हम तैयार हैं।',
+          time: nowTime
+        });
+      }
+      renderChatMessagesList(bId);
+
+      await postApi({ action: 'sendChat', bookingId: bId, sender: chatContext.sender, message: txt });
+      if (chatContext.sender === 'Customer' && /^(hi|hii|hello|hey|नमस्ते|हाय)$/i.test(txt)) {
+        await postApi({
+          action: 'sendChat',
+          bookingId: bId,
+          sender: 'WOW CAR CARE',
+          message: 'नमस्ते! WOW CAR CARE में आपका स्वागत है। आपकी बुकिंग से जुड़ी हर मदद के लिए हम तैयार हैं।'
+        });
+      }
     }
 
     function startRescheduleFlow(bookingId, curDate, curTime, minToday) {
@@ -1153,7 +1281,7 @@
       const bookingTime = document.getElementById('resTime_' + bookingId).value;
       if (!bookingDate || bookingDate < minToday || !bookingTime) return;
       await postApi({ action: 'rescheduleBooking', bookingId, bookingDate, bookingTime });
-      searchCustomerBookings();
+      loadVerifiedChatSession();
     }
 
     function toggleAddressBox(bookingId) {
@@ -1164,7 +1292,7 @@
       const address = document.getElementById('newAddrInp_' + bookingId).value.trim();
       if (!address) return;
       await postApi({ action: 'updateAddress', bookingId, address });
-      searchCustomerBookings();
+      loadVerifiedChatSession();
     }
 
     function toggleCancelBox(bookingId) {
@@ -1176,38 +1304,7 @@
       const custom = document.getElementById('cancelReasonTxt_' + bookingId).value.trim();
       const reason = custom || sel;
       await postApi({ action: 'cancelBooking', bookingId, cancelReason: reason });
-      searchCustomerBookings();
-    }
-
-    async function sendChatMsg(bookingId, sender, inputId, boxId) {
-      const inp = document.getElementById(inputId);
-      const txt = inp.value.trim();
-      if (!txt) return;
-      inp.value = '';
-      await postApi({ action: 'sendChat', bookingId, sender, message: txt });
-
-      if (sender === 'Customer' && /^(hi|hii|hello|hey|नमस्ते|हाय)$/i.test(txt)) {
-        await postApi({
-          action: 'sendChat',
-          bookingId,
-          sender: 'WOW CAR CARE',
-          message: 'नमस्ते! WOW CAR CARE में आपका स्वागत है। आपकी बुकिंग से जुड़ी हर मदद के लिए हम तैयार हैं।'
-        });
-      }
-      loadChatMessages(bookingId, boxId);
-    }
-
-    async function loadChatMessages(bookingId, boxId) {
-      const box = document.getElementById(boxId);
-      if (!box) return;
-      const res = await getApi({ action: 'getChat', bookingId });
-      if (!res.ok || !res.messages.length) {
-        box.innerHTML = `<div style="font-size:11px; color:var(--muted);">No messages yet.</div>`;
-        return;
-      }
-      box.innerHTML = res.messages.map(m =>
-        `<div class="chat-msg"><strong>${m.sender}:</strong> ${m.message} <span style="float:right; color:var(--muted); font-size:10px;">${m.time}</span></div>`
-      ).join('');
+      loadVerifiedChatSession();
     }
 
     /* ================= OWNER LOGIC ================= */
@@ -1245,6 +1342,7 @@
     function applyOwnerPayload(res) {
       ownerBookings = res.bookings || [];
       ownerTeam = res.team || [];
+      pendingDeleteId = '';
       updateOwnerKpis();
       renderOwnerBookings();
       renderOwnerTeam();
@@ -1289,7 +1387,7 @@
       });
 
       if (!filtered.length) {
-        wrap.innerHTML = `<div class="alert alert-warn">No bookings yet.</div>`;
+        wrap.innerHTML = `<div class="alert alert-warn">No bookings found.</div>`;
         return;
       }
 
@@ -1334,25 +1432,27 @@
 
             <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;">
               <button type="button" class="btn-outline" style="background:var(--forest); color:#fff;" onclick="autoMarkCompleted('${b.bookingId}')">✓ Mark Completed</button>
-              <button type="button" class="btn-outline" onclick="toggleChatDrawer('${b.bookingId}', 'oChat_${b.bookingId}')">Customer Chat</button>
-            </div>
-            <div class="hidden" id="oChat_${b.bookingId}">
-              <div style="display:flex; gap:6px; margin-top:8px;">
-                <input type="text" id="oChatInp_${b.bookingId}" placeholder="Reply to customer..." style="padding:7px 9px; font-size:12px;" />
-                <button type="button" class="btn-outline" onclick="sendChatMsg('${b.bookingId}', 'Owner', 'oChatInp_${b.bookingId}', 'oChatFeed_${b.bookingId}')">Send</button>
-              </div>
-              <div class="chat-box" id="oChatFeed_${b.bookingId}"></div>
+              <button type="button" class="btn-outline" onclick="openStaffBookingChat('${b.bookingId}', 'Owner', '${b.address}', true)">Customer Chat</button>
+              <button type="button" class="btn-danger" id="delBtn_${b.bookingId}" onclick="confirmDeleteBooking('${b.bookingId}')">Remove Demo</button>
             </div>
           </div>
         `;
       }).join('');
     }
 
-    function toggleChatDrawer(bookingId, drawerId) {
-      const el = document.getElementById(drawerId);
-      el.classList.toggle('hidden');
-      if (!el.classList.contains('hidden')) {
-        loadChatMessages(bookingId, drawerId.replace('oChat_', 'oChatFeed_'));
+    async function confirmDeleteBooking(bookingId) {
+      const btn = document.getElementById('delBtn_' + bookingId);
+      if (pendingDeleteId !== bookingId) {
+        pendingDeleteId = bookingId;
+        if (btn) btn.textContent = 'Tap Again to Remove';
+        return;
+      }
+      pendingDeleteId = '';
+      const res = await postApi({ action: 'deleteBooking', mpin: ownerMpin, bookingId });
+      if (res.ok) {
+        ownerBookings = res.bookings || [];
+        updateOwnerKpis();
+        renderOwnerBookings();
       }
     }
 
@@ -1402,7 +1502,7 @@
       if (document.getElementById('permStatus').checked) perms.push('Update Booking Status');
       if (document.getElementById('permChat').checked) perms.push('Customer Chat Access');
       if (document.getElementById('permHistory').checked) perms.push('View Old Chat History');
-      if (document.getElementById('permDispatchAll').checked) perms.push('Full Dispatch Access');
+      if (document.getElementById('permDispatchAll').checked) perms.push('Full Dispatch');
 
       const box = document.getElementById('inviteLinkBox');
       const res = await postApi({
@@ -1423,7 +1523,7 @@
       const personalUrl = `${baseUrl}?invite=${encodeURIComponent(res.token)}`;
       box.innerHTML = `
         <div class="alert alert-ok">
-          <strong>Personal Link Created (${res.role})</strong><br/>
+          <strong>Personal Link Ready (${res.role})</strong><br/>
           Mobile: <strong>${res.mobile}</strong> • MPIN: <strong>${mpin}</strong><br/>
           Link: <span style="word-break:break-all;">${personalUrl}</span><br/>
           <button type="button" class="btn-outline" style="margin-top:6px;" onclick="navigator.clipboard.writeText('${personalUrl}')">Copy Link</button>
@@ -1441,20 +1541,67 @@
         wrap.innerHTML = `<div class="alert alert-warn">No Manager or Partner added yet.</div>`;
         return;
       }
-      wrap.innerHTML = ownerTeam.map(tm => `
-        <div class="booking-card">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <strong>${tm.name} (${tm.role})</strong>
-            <button type="button" class="btn-danger" onclick="deleteTeamMember('${tm.memberId}')">Delete</button>
+      wrap.innerHTML = ownerTeam.map(tm => {
+        const dp = memberPhotos[tm.memberId];
+        const ini = (tm.name || 'TM').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+        const curPerms = String(tm.permissions || '');
+        return `
+          <div class="booking-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <div style="display:flex; align-items:center; gap:10px;">
+                <div class="member-avatar">${dp ? `<img src="${dp}" alt="${tm.name}" />` : ini}</div>
+                <div>
+                  <strong>${tm.name} (${tm.role})</strong>
+                  <div style="font-size:12px; color:var(--muted);">Mobile: <strong>${tm.mobile}</strong></div>
+                </div>
+              </div>
+              <button type="button" class="btn-danger" id="delTm_${tm.memberId}" onclick="confirmDeleteMember('${tm.memberId}')">Delete</button>
+            </div>
+
+            <div style="margin-top:10px; font-size:11px; font-weight:800; color:var(--muted);">UPDATE PERMISSIONS ANYTIME:</div>
+            <div class="crew-row" id="editPermBox_${tm.memberId}">
+              ${ALL_PERMS.map(p => {
+                const chk = curPerms.includes(p) ? 'checked' : '';
+                return `<label class="crew-check"><input type="checkbox" value="${p}" ${chk} /><span>${p}</span></label>`;
+              }).join('')}
+            </div>
+            <button type="button" class="btn-outline" onclick="saveMemberPermissions('${tm.memberId}')">Update Permissions</button>
+            <span id="permSaveStatus_${tm.memberId}" style="margin-left:8px; font-size:11px; color:var(--ok-text); font-weight:700;"></span>
+
+            <div class="field" style="margin-top:10px; margin-bottom:0;">
+              <label style="font-size:10px;">MEMBER PROFILE IMAGE</label>
+              <input type="file" accept="image/*" onchange="handleMemberPhotoUpload(event, '${tm.memberId}')" style="padding:6px; font-size:12px;" />
+            </div>
           </div>
-          <div style="font-size:12px; color:var(--muted); margin-top:4px;">
-            Mobile: <strong>${tm.mobile}</strong> • Permissions: ${tm.permissions || 'Standard'}
-          </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
-    async function deleteTeamMember(memberId) {
+    async function saveMemberPermissions(memberId) {
+      const checked = Array.from(document.querySelectorAll(`#editPermBox_${memberId} input[type="checkbox"]:checked`))
+        .map(cb => cb.value);
+      const permsStr = checked.join(', ');
+      const res = await postApi({
+        action: 'updateMemberPermissions',
+        mpin: ownerMpin,
+        memberId,
+        permissions: permsStr
+      });
+      if (res.ok) {
+        ownerTeam = res.team || ownerTeam.map(m => m.memberId === memberId ? { ...m, permissions: permsStr } : m);
+        const st = document.getElementById('permSaveStatus_' + memberId);
+        if (st) st.textContent = '✓ Saved';
+      }
+    }
+
+    async function confirmDeleteMember(memberId) {
+      const btn = document.getElementById('delTm_' + memberId);
+      if (pendingDeleteId !== 'TM_' + memberId) {
+        pendingDeleteId = 'TM_' + memberId;
+        if (btn) btn.textContent = 'Tap Again to Delete';
+        return;
+      }
+      pendingDeleteId = '';
       const res = await postApi({ action: 'deleteTeamMember', mpin: ownerMpin, memberId });
       if (res.ok) {
         ownerTeam = res.team || [];
@@ -1476,7 +1623,7 @@
 
     async function syncSpreadsheetNow() {
       const msg = document.getElementById('syncStatusMsg');
-      msg.innerHTML = `<div class="alert alert-warn">Syncing all tabs...</div>`;
+      msg.innerHTML = `<div class="alert alert-warn">Syncing all 8 tabs...</div>`;
       const res = await postApi({ action: 'syncAllTabs', mpin: ownerMpin });
       if (res.ok) {
         msg.innerHTML = `<div class="alert alert-ok">Synced: ${res.tabs.join(', ')}</div>`;
@@ -1566,16 +1713,18 @@
     function enterPartnerPortal(member, bookings) {
       partnerSession = { member, bookings };
       document.getElementById('partnerActiveBox').classList.remove('hidden');
+      const dp = memberPhotos[member.memberId];
       const initials = (member.name || 'PM').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
-      document.getElementById('pAvatar').textContent = initials;
+      document.getElementById('pAvatar').innerHTML = dp ? `<img src="${dp}" alt="${member.name}" />` : initials;
       document.getElementById('pRoleChip').textContent = member.role;
       document.getElementById('pNameTitle').textContent = member.name;
       document.getElementById('pMetaSub').textContent = `${member.mobile} • ${member.role}`;
 
-      const perms = String(member.permissions || 'Assign Crew, Update Booking Status, Customer Chat Access, View Old Chat History')
+      const perms = String(member.permissions || '')
         .split(',').map(s => s.trim()).filter(Boolean);
-      document.getElementById('partnerPermPills').innerHTML =
-        perms.map(p => `<span class="perm-pill">${p}</span>`).join('');
+      document.getElementById('partnerPermPills').innerHTML = perms.length
+        ? perms.map(p => `<span class="perm-pill">${p}</span>`).join('')
+        : `<span class="perm-pill">Limited View</span>`;
 
       const inboxCount = bookings.filter(b => String(b.assignedMemberName || '').includes(member.name) && b.bookingStatus !== 'Completed').length;
       document.getElementById('pInboxCount').textContent = inboxCount;
@@ -1617,12 +1766,16 @@
       });
       if (!res.ok) return msg.innerHTML = `<div class="alert alert-err">${res.error}</div>`;
       document.getElementById('selfPinForm').reset();
-      msg.innerHTML = `<div class="alert alert-ok">Pet name verified & your MPIN is updated.</div>`;
+      msg.innerHTML = `<div class="alert alert-ok">Security answer verified & your MPIN is updated.</div>`;
     });
 
     function renderPartnerBookings() {
       if (!partnerSession) return;
       const wrap = document.getElementById('partnerBookingsFeed');
+      const perms = String(partnerSession.member.permissions || '');
+      const canChat = perms.includes('Customer Chat Access');
+      const canStatus = perms.includes('Update Booking Status');
+
       const list = partnerTab === 'INBOX'
         ? partnerSession.bookings.filter(b => String(b.assignedMemberName || '').includes(partnerSession.member.name))
         : partnerSession.bookings;
@@ -1653,16 +1806,9 @@
             Assigned: ${b.assignedMemberName || 'Unassigned'}
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;">
-            <button type="button" class="btn-outline" style="background:var(--lime-btn); color:var(--lime-text); border:none;" onclick="quickPartnerStatus('${b.bookingId}', 'Assigned')">✓ Accept Job</button>
-            <button type="button" class="btn-outline" style="background:var(--forest); color:#fff;" onclick="quickPartnerStatus('${b.bookingId}', 'Completed')">✓ Mark Completed</button>
-            <button type="button" class="btn-outline" onclick="toggleChatDrawer('${b.bookingId}', 'pChat_${b.bookingId}')">Customer Chat</button>
-          </div>
-          <div class="hidden" id="pChat_${b.bookingId}">
-            <div class="chat-box" id="pChatFeed_${b.bookingId}"></div>
-            <div style="display:flex; gap:6px; margin-top:8px;">
-              <input type="text" id="pChatInp_${b.bookingId}" placeholder="Send message..." style="padding:7px 9px; font-size:12px;" />
-              <button type="button" class="btn-outline" onclick="sendChatMsg('${b.bookingId}', '${partnerSession.member.name}', 'pChatInp_${b.bookingId}', 'pChatFeed_${b.bookingId}')">Send</button>
-            </div>
+            ${canStatus ? `<button type="button" class="btn-outline" style="background:var(--lime-btn); color:var(--lime-text); border:none;" onclick="quickPartnerStatus('${b.bookingId}', 'Assigned')">✓ Accept Job</button>` : ''}
+            ${canStatus ? `<button type="button" class="btn-outline" style="background:var(--forest); color:#fff;" onclick="quickPartnerStatus('${b.bookingId}', 'Completed')">✓ Mark Completed</button>` : ''}
+            ${canChat ? `<button type="button" class="btn-outline" onclick="openStaffBookingChat('${b.bookingId}', '${partnerSession.member.name}', '${b.address}', true)">Customer Chat</button>` : ''}
           </div>
         </div>
       `).join('');
@@ -1685,6 +1831,7 @@
       }
     }
 
+    loadSavedVisualPrefs();
     setMinTodayDate();
     initBrandDropdown();
     choosePackage('NORMAL');
