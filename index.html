@@ -40,7 +40,6 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 10px;
     }
     .live-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; }
     .dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; }
@@ -60,18 +59,6 @@
       font-size: 11px;
       cursor: pointer;
     }
-    .nav-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    .nav-tab {
-      border: none;
-      border-radius: 8px;
-      padding: 8px 6px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      background: rgba(255,255,255,0.12);
-      color: #ecfdf5;
-    }
-    .nav-tab.active { background: var(--lime-btn); color: var(--lime-text); }
 
     .sheet {
       background: var(--surface);
@@ -285,16 +272,22 @@
     .chat-box {
       background: #f1f5f9; border: 1px solid var(--border);
       border-radius: 10px; padding: 10px; margin-top: 8px;
-      max-height: 180px; overflow-y: auto;
+      max-height: 200px; overflow-y: auto;
     }
-    .chat-msg { background: #fff; border-radius: 8px; padding: 7px 9px; margin-bottom: 6px; font-size: 12px; }
+    .chat-box.fullscreen-chat {
+      position: fixed; inset: 12px; z-index: 999;
+      max-height: none; height: calc(100vh - 24px);
+      background: #ffffff; box-shadow: 0 12px 32px rgba(0,0,0,0.28);
+      display: flex; flex-direction: column;
+    }
+    .chat-msg { background: #fff; border-radius: 8px; padding: 7px 9px; margin-bottom: 6px; font-size: 12px; border: 1px solid #e2e8f0; }
 
     .modal-box {
       background: #f8fafc; border: 1px solid var(--border);
       border-radius: 10px; padding: 10px; margin-top: 8px;
     }
 
-    .alert { border-radius: 10px; padding: 10px 12px; font-size: 12px; margin-top: 10px; line-height: 1.4; }
+    .alert { border-radius: 10px; padding: 10px 12px; font-size: 12px; margin-top: 10px; line-height: 1.45; }
     .alert-ok { background: var(--ok-bg); color: var(--ok-text); border: 1px solid #86efac; }
     .alert-warn { background: var(--warn-bg); color: var(--warn-text); border: 1px solid #fcd34d; }
     .alert-err { background: var(--err-bg); color: var(--err-text); border: 1px solid #fca5a5; }
@@ -308,11 +301,6 @@
         <div class="live-pill"><span class="dot"></span><span>WOW CAR CARE</span></div>
         <span class="route-pill" id="routePill">Public Link: /</span>
         <button type="button" class="reset-btn" onclick="resetDemoView()">Reset</button>
-      </div>
-      <div class="nav-tabs" id="topNavTabs">
-        <button type="button" class="nav-tab active" id="tabCustomer" onclick="switchMode('CUSTOMER')">Customer View</button>
-        <button type="button" class="nav-tab" id="tabOwner" onclick="switchMode('OWNER')">Owner (/WCCCT18F)</button>
-        <button type="button" class="nav-tab" id="tabPartner" onclick="switchMode('PARTNER')">Partner / Manager</button>
       </div>
     </div>
 
@@ -387,7 +375,6 @@
             </div>
           </div>
 
-          <!-- Shown only when Normal Wash is selected -->
           <div class="addon-box" id="normalAddonBox">
             <div class="addon-head">
               <span>Choose 1 Complimentary Add-on (Included in ₹299):</span>
@@ -395,15 +382,15 @@
             </div>
             <label class="addon-option">
               <input type="radio" name="complimentaryAddon" value="Tyre Polishing" checked style="width:auto; margin:0;" />
-              <span>Tyre Polishing (₹0 Extra)</span>
+              <span>Tyre Polishing (₹0 Extra • 0% Extra Charge)</span>
             </label>
             <label class="addon-option">
               <input type="radio" name="complimentaryAddon" value="Glass Cleaning" style="width:auto; margin:0;" />
-              <span>Glass Cleaning (₹0 Extra)</span>
+              <span>Glass Cleaning (₹0 Extra • 0% Extra Charge)</span>
             </label>
             <label class="addon-option">
               <input type="radio" name="complimentaryAddon" value="Dashboard Polishing" style="width:auto; margin:0;" />
-              <span>Dashboard Polishing (₹0 Extra)</span>
+              <span>Dashboard Polishing (₹0 Extra • 0% Extra Charge)</span>
             </label>
           </div>
 
@@ -450,12 +437,12 @@
         </form>
         <div id="cBookingOutput"></div>
 
-        <!-- Hidden until customer clicks My Bookings & Chat or submits booking -->
+        <!-- Opens when customer clicks My Bookings & Chat or submits booking -->
         <div id="customerTrackerSection" class="hidden" style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
           <div style="font-size:15px; font-weight:800; margin-bottom:8px;">My Bookings & Customer Chat</div>
           <div style="display:flex; gap:8px; margin-bottom:10px;">
-            <input type="text" id="trackInput" placeholder="Booking ID ya 10-digit Mobile" />
-            <button type="button" class="btn-outline" onclick="searchCustomerBookings()">Track</button>
+            <input type="text" id="trackInput" placeholder="Verified Mobile Number (10 digits) ya Booking ID" />
+            <button type="button" class="btn-outline" onclick="searchCustomerBookings()">Open Chat</button>
           </div>
           <div id="customerTrackerList"></div>
         </div>
@@ -467,11 +454,15 @@
           <div class="hero-banner">
             <span class="tag-chip" style="margin-bottom:6px;">/WCCCT18F</span>
             <div class="hero-title">WOW CAR CARE — Owner Login</div>
-            <div class="hero-sub">Enter Owner MPIN to access Dashboard</div>
+            <div class="hero-sub">Enter Owner MPIN & Gmail to access Dashboard</div>
           </div>
           <form id="ownerLoginForm">
             <div class="field">
-              <label>OWNER MPIN</label>
+              <label>OWNER GMAIL *</label>
+              <input type="email" id="ownerGmailInput" required placeholder="Enter registered Owner Gmail" />
+            </div>
+            <div class="field">
+              <label>OWNER MPIN *</label>
               <input type="password" id="ownerMpinInput" required placeholder="Enter Owner MPIN" />
             </div>
             <button type="submit" class="btn-primary btn-lime">UNLOCK OWNER DASHBOARD</button>
@@ -538,19 +529,23 @@
 
           <div id="ownerSubTeam" class="hidden">
             <div class="booking-card">
-              <div style="font-size:14px; font-weight:800; margin-bottom:8px;">Add Manager or Partner (Personal Link + Mobile + MPIN)</div>
+              <div style="font-size:14px; font-weight:800; margin-bottom:8px;">Add Manager or Partner (Unique Mobile + MPIN)</div>
               <form id="addTeamForm">
                 <div class="field">
                   <label>NAME *</label>
                   <input type="text" id="tmName" required placeholder="Full name" />
                 </div>
                 <div class="field">
-                  <label>MOBILE NUMBER (VERIFIED ON LINK OPEN) *</label>
+                  <label>MOBILE NUMBER (UNIQUE 10 DIGITS) *</label>
                   <input type="tel" id="tmMobile" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" />
                 </div>
                 <div class="field">
                   <label>SET MPIN (4-6 DIGITS) *</label>
                   <input type="text" id="tmMpin" required pattern="[0-9]{4,6}" maxlength="6" placeholder="Set MPIN for this member" />
+                </div>
+                <div class="field">
+                  <label>SECURITY QUESTION ANSWER (PET NAME) *</label>
+                  <input type="text" id="tmPetName" required placeholder="Pet name for MPIN recovery/change" />
                 </div>
                 <div class="field">
                   <label>ROLE *</label>
@@ -560,12 +555,13 @@
                   </select>
                 </div>
                 <div class="field">
-                  <label>PROFILE PERMISSIONS</label>
+                  <label>PROFILE PERMISSIONS (CUSTOM FOR EACH MEMBER)</label>
                   <div class="crew-row">
                     <label class="crew-check"><input type="checkbox" id="permAssign" checked /><span>Assign Crew</span></label>
                     <label class="crew-check"><input type="checkbox" id="permStatus" checked /><span>Update Status</span></label>
                     <label class="crew-check"><input type="checkbox" id="permChat" checked /><span>Customer Chat</span></label>
                     <label class="crew-check"><input type="checkbox" id="permHistory" checked /><span>Old Chat History</span></label>
+                    <label class="crew-check"><input type="checkbox" id="permDispatchAll" /><span>Full Dispatch Access</span></label>
                   </div>
                 </div>
                 <button type="submit" class="btn-primary btn-lime">CREATE PERSONAL LINK</button>
@@ -616,8 +612,8 @@
                 </div>
               </div>
               <div class="field">
-                <label>CUSTOM SOUND FILE (OPTIONAL)</label>
-                <input type="file" id="customSoundInput" accept="audio/*" onchange="handleCustomSoundUpload(event)" />
+                <label>CUSTOM AUDIO FILE (MP3 / WAV / OGG)</label>
+                <input type="file" id="customSoundInput" accept="audio/mpeg,audio/wav,audio/ogg,audio/*" onchange="handleCustomSoundUpload(event)" />
               </div>
               <div style="display:flex; gap:8px;">
                 <button type="button" class="btn-outline" onclick="playAlertSound('customer')">Test Customer Sound</button>
@@ -626,13 +622,17 @@
             </div>
 
             <div class="booking-card">
-              <div style="font-size:14px; font-weight:800; margin-bottom:8px;">Change Owner MPIN</div>
+              <div style="font-size:14px; font-weight:800; margin-bottom:8px;">Change Owner MPIN (Security Question Required)</div>
               <form id="changeOwnerPinForm">
+                <div class="field">
+                  <label>SECURITY QUESTION: WHAT IS YOUR PET NAME? *</label>
+                  <input type="text" id="ownerPetAnswer" required placeholder="Enter your pet name" />
+                </div>
                 <div class="field">
                   <label>NEW OWNER MPIN (4-6 DIGITS) *</label>
                   <input type="password" id="newOwnerMpin" required pattern="[0-9]{4,6}" maxlength="6" placeholder="New Owner MPIN" />
                 </div>
-                <button type="submit" class="btn-primary">UPDATE OWNER MPIN</button>
+                <button type="submit" class="btn-primary">VERIFY PET NAME & UPDATE MPIN</button>
               </form>
               <div id="ownerPinMsg"></div>
             </div>
@@ -661,7 +661,7 @@
         <div id="partnerInviteOnboarding" class="hidden">
           <div class="hero-banner">
             <div class="hero-title">Personal Link Verification</div>
-            <div class="hero-sub" id="inviteBannerSub">Verify your Mobile Number & MPIN to activate your personal link</div>
+            <div class="hero-sub" id="inviteBannerSub">Verify your Mobile Number & MPIN to open your portal</div>
           </div>
           <form id="activateInviteForm">
             <div class="field">
@@ -722,10 +722,27 @@
           <div class="subtabs">
             <button type="button" class="subtab active" id="pTabDispatch" onclick="switchPartnerTab('DISPATCH')">Bookings & Crew Dispatch</button>
             <button type="button" class="subtab" id="pTabInbox" onclick="switchPartnerTab('INBOX')">Assignment Inbox <span id="pInboxCount">0</span></button>
+            <button type="button" class="subtab" id="pTabSelfPin" onclick="switchPartnerTab('SELFPIN')">Change My MPIN</button>
           </div>
 
           <div class="perm-pills" id="partnerPermPills"></div>
           <div id="partnerBookingsFeed"></div>
+
+          <div id="partnerSelfPinBox" class="booking-card hidden">
+            <div style="font-size:14px; font-weight:800; margin-bottom:8px;">Change My MPIN (Security Question Required)</div>
+            <form id="selfPinForm">
+              <div class="field">
+                <label>SECURITY QUESTION: WHAT IS YOUR PET NAME? *</label>
+                <input type="text" id="selfPetAnswer" required placeholder="Enter your pet name" />
+              </div>
+              <div class="field">
+                <label>NEW MPIN (4-6 DIGITS) *</label>
+                <input type="password" id="selfNewMpin" required pattern="[0-9]{4,6}" maxlength="6" placeholder="New MPIN" />
+              </div>
+              <button type="submit" class="btn-primary btn-lime">VERIFY & CHANGE MPIN</button>
+            </form>
+            <div id="selfPinMsg"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -736,104 +753,27 @@
     const OWNER_SLUG = 'WCCCT18F';
 
     const CAR_DATA = {
-      "Force Motors": {
-        "Force Gurkha (3-Door)": 1199, "Force Gurkha (5-Door)": 1199,
-        "Force One": 1199, "Force Trax Cruiser": 1199, "Force Citiline": 1199
-      },
-      "Isuzu": {
-        "D-Max V-Cross": 999, "D-Max Hi-Lander": 999, "MU-X": 999,
-        "MU-7": 1199, "D-Max Regular Cab": 1199, "D-Max S-CAB": 1199,
-        "D-Max Single Cab": 1199, "D-Max Space Cab": 1199
-      },
-      "Tata Motors": {
-        "Indica": 999, "Indica V2": 999, "Indigo": 999, "Indigo Marina": 999,
-        "Indigo CS": 999, "Manza": 999, "Vista": 999, "Bolt": 999, "Zest": 999,
-        "Nano": 999, "Tiago": 999, "Tiago EV": 999, "Tigor": 999, "Tigor EV": 999,
-        "Altroz": 999, "Punch": 999, "Punch EV": 999, "Nexon": 999, "Nexon EV": 999,
-        "Curvv": 999, "Curvv EV": 999, "Harrier": 999, "Safari": 1199, "Sierra": 1199
-      },
-      "Honda": {
-        "City": 999, "City Hybrid e:HEV": 999, "Amaze": 999, "Jazz": 999,
-        "Brio": 999, "WR-V": 999, "Elevate": 999, "Civic": 999, "Accord": 999,
-        "CR-V": 999, "Mobilio": 999, "BR-V": 999
-      },
-      "Mahindra": {
-        "KUV100": 999, "KUV100 NXT": 999, "XUV 3X0": 999, "XUV300": 999,
-        "Quanto": 999, "Verito": 999, "Verito Vibe": 999, "e20": 999, "eVerito": 999,
-        "BE 6": 999, "XEV 9e": 999, "Bolero": 1199, "Bolero Neo": 1199,
-        "Bolero Camper": 1199, "Scorpio Classic": 1199, "Scorpio-N": 1199,
-        "XUV500": 1199, "XUV700": 1199, "Marazzo": 1199, "Thar": 1199,
-        "Thar Roxx": 1199, "Alturas G4": 1199
-      },
-      "Toyota": {
-        "Etios": 999, "Etios Liva": 999, "Glanza": 999, "Urban Cruiser": 999,
-        "Urban Cruiser Hyryder": 999, "Corolla Altis": 999, "Camry": 999,
-        "Prius": 999, "Yaris": 999, "Starlet": 999, "Taisor": 999,
-        "Innova": 1199, "Innova Crysta": 1199, "Innova Hycross": 1199,
-        "Fortuner": 1199, "Fortuner Legender": 1199, "Land Cruiser Prado": 1199,
-        "Land Cruiser 200": 1199, "Land Cruiser 300": 1199, "Hilux": 1199
-      },
-      "Kia": {
-        "Sonet": 999, "Seltos": 999, "Syros": 999, "Carens Clavis": 999,
-        "EV6": 999, "EV9": 999, "Carens": 1199, "Carnival": 1199
-      },
-      "MG Motor": {
-        "Comet EV": 999, "Astor": 999, "Hector": 999, "Hector Plus (5-Seater)": 999,
-        "ZS EV": 999, "Windsor EV": 999, "M9": 999,
-        "Hector Plus (6/7-Seater)": 1199, "Gloster": 1199
-      },
-      "Renault": {
-        "Kwid": 999, "Pulse": 999, "Scala": 999, "Fluence": 999,
-        "Lodgy (5-Seater)": 999, "Duster": 999, "Kiger": 999, "Captur": 999,
-        "Lodgy (7-Seater)": 1199, "Triber": 1199
-      },
-      "Nissan": {
-        "Magnite": 999, "Micra": 999, "Sunny": 999, "Teana": 999,
-        "Evalia (5-Seater)": 999, "Kicks": 999, "Terrano": 999, "X-Trail": 999,
-        "Evalia (7-Seater)": 1199, "Patrol": 1199
-      },
-      "Volkswagen": {
-        "Polo": 999, "Vento": 999, "Virtus": 999, "Ameo": 999, "Jetta": 999,
-        "Passat": 999, "Beetle": 999, "Taigun": 999, "Tiguan": 999,
-        "Tiguan Allspace": 999, "T-Roc": 999
-      },
-      "Skoda": {
-        "Kylaq": 999, "Kylaq Classic": 999, "Slavia": 999, "Kushaq": 999,
-        "Rapid": 999, "Laura": 999, "Octavia": 999, "Superb": 999,
-        "Fabia": 999, "Yeti": 999, "Roomster": 999, "Kodiaq": 1199
-      },
-      "Jeep": {
-        "Compass": 999, "Meridian (5-Seater)": 999, "Wrangler": 999,
-        "Wrangler Unlimited": 999, "Avenger": 999,
-        "Meridian (7-Seater)": 1199, "Grand Cherokee": 1199
-      },
-      "Citroën": {
-        "C3": 999, "ë-C3 (EV)": 999, "Basalt": 999,
-        "C3 Aircross (5-Seater)": 999, "C3 Aircross (7-Seater)": 1199
-      },
-      "Maruti Suzuki": {
-        "Maruti 800": 999, "Alto": 999, "Alto K10": 999, "S-Presso": 999,
-        "WagonR": 999, "Celerio": 999, "Zen": 999, "Zen Estilo": 999,
-        "Ritz": 999, "Swift": 999, "Swift Dzire": 999, "Dzire": 999,
-        "Baleno": 999, "Ignis": 999, "Fronx": 999, "Brezza": 999,
-        "Grand Vitara": 999, "Kizashi": 999, "Esteem": 999, "SX4": 999,
-        "A-Star": 999, "Ertiga": 1199, "XL6": 1199, "Invicto": 1199,
-        "Eeco": 1199, "Omni": 1199, "Jimny": 1199
-      },
-      "Hyundai": {
-        "Santro": 999, "Santro Xing": 999, "Eon": 999, "i10": 999,
-        "Grand i10": 999, "Grand i10 NIOS": 999, "i20": 999, "Elite i20": 999,
-        "i20 N Line": 999, "Getz": 999, "Accent": 999, "Verna": 999,
-        "Aura": 999, "Xcent": 999, "Exter": 999, "Venue": 999,
-        "Venue N Line": 999, "Creta": 999, "Creta N Line": 999,
-        "Kona Electric": 999, "Creta Electric": 999, "Ioniq 5": 999,
-        "Tucson": 999, "Elantra": 999, "Sonata": 999,
-        "Alcazar": 1199, "Stargazer": 1199, "Santa Fe": 1199
-      }
+      "Force Motors": { "Force Gurkha (3-Door)": 1199, "Force Gurkha (5-Door)": 1199, "Force One": 1199, "Force Trax Cruiser": 1199, "Force Citiline": 1199 },
+      "Isuzu": { "D-Max V-Cross": 999, "D-Max Hi-Lander": 999, "MU-X": 999, "MU-7": 1199, "D-Max Regular Cab": 1199, "D-Max S-CAB": 1199, "D-Max Single Cab": 1199, "D-Max Space Cab": 1199 },
+      "Tata Motors": { "Indica": 999, "Indica V2": 999, "Indigo": 999, "Indigo Marina": 999, "Indigo CS": 999, "Manza": 999, "Vista": 999, "Bolt": 999, "Zest": 999, "Nano": 999, "Tiago": 999, "Tiago EV": 999, "Tigor": 999, "Tigor EV": 999, "Altroz": 999, "Punch": 999, "Punch EV": 999, "Nexon": 999, "Nexon EV": 999, "Curvv": 999, "Curvv EV": 999, "Harrier": 999, "Safari": 1199, "Sierra": 1199 },
+      "Honda": { "City": 999, "City Hybrid e:HEV": 999, "Amaze": 999, "Jazz": 999, "Brio": 999, "WR-V": 999, "Elevate": 999, "Civic": 999, "Accord": 999, "CR-V": 999, "Mobilio": 999, "BR-V": 999 },
+      "Mahindra": { "KUV100": 999, "KUV100 NXT": 999, "XUV 3X0": 999, "XUV300": 999, "Quanto": 999, "Verito": 999, "Verito Vibe": 999, "e20": 999, "eVerito": 999, "BE 6": 999, "XEV 9e": 999, "Bolero": 1199, "Bolero Neo": 1199, "Bolero Camper": 1199, "Scorpio Classic": 1199, "Scorpio-N": 1199, "XUV500": 1199, "XUV700": 1199, "Marazzo": 1199, "Thar": 1199, "Thar Roxx": 1199, "Alturas G4": 1199 },
+      "Toyota": { "Etios": 999, "Etios Liva": 999, "Glanza": 999, "Urban Cruiser": 999, "Urban Cruiser Hyryder": 999, "Corolla Altis": 999, "Camry": 999, "Prius": 999, "Yaris": 999, "Starlet": 999, "Taisor": 999, "Innova": 1199, "Innova Crysta": 1199, "Innova Hycross": 1199, "Fortuner": 1199, "Fortuner Legender": 1199, "Land Cruiser Prado": 1199, "Land Cruiser 200": 1199, "Land Cruiser 300": 1199, "Hilux": 1199 },
+      "Kia": { "Sonet": 999, "Seltos": 999, "Syros": 999, "Carens Clavis": 999, "EV6": 999, "EV9": 999, "Carens": 1199, "Carnival": 1199 },
+      "MG Motor": { "Comet EV": 999, "Astor": 999, "Hector": 999, "Hector Plus (5-Seater)": 999, "ZS EV": 999, "Windsor EV": 999, "M9": 999, "Hector Plus (6/7-Seater)": 1199, "Gloster": 1199 },
+      "Renault": { "Kwid": 999, "Pulse": 999, "Scala": 999, "Fluence": 999, "Lodgy (5-Seater)": 999, "Duster": 999, "Kiger": 999, "Captur": 999, "Lodgy (7-Seater)": 1199, "Triber": 1199 },
+      "Nissan": { "Magnite": 999, "Micra": 999, "Sunny": 999, "Teana": 999, "Evalia (5-Seater)": 999, "Kicks": 999, "Terrano": 999, "X-Trail": 999, "Evalia (7-Seater)": 1199, "Patrol": 1199 },
+      "Volkswagen": { "Polo": 999, "Vento": 999, "Virtus": 999, "Ameo": 999, "Jetta": 999, "Passat": 999, "Beetle": 999, "Taigun": 999, "Tiguan": 999, "Tiguan Allspace": 999, "T-Roc": 999 },
+      "Skoda": { "Kylaq": 999, "Kylaq Classic": 999, "Slavia": 999, "Kushaq": 999, "Rapid": 999, "Laura": 999, "Octavia": 999, "Superb": 999, "Fabia": 999, "Yeti": 999, "Roomster": 999, "Kodiaq": 1199 },
+      "Jeep": { "Compass": 999, "Meridian (5-Seater)": 999, "Wrangler": 999, "Wrangler Unlimited": 999, "Avenger": 999, "Meridian (7-Seater)": 1199, "Grand Cherokee": 1199 },
+      "Citroën": { "C3": 999, "ë-C3 (EV)": 999, "Basalt": 999, "C3 Aircross (5-Seater)": 999, "C3 Aircross (7-Seater)": 1199 },
+      "Maruti Suzuki": { "Maruti 800": 999, "Alto": 999, "Alto K10": 999, "S-Presso": 999, "WagonR": 999, "Celerio": 999, "Zen": 999, "Zen Estilo": 999, "Ritz": 999, "Swift": 999, "Swift Dzire": 999, "Dzire": 999, "Baleno": 999, "Ignis": 999, "Fronx": 999, "Brezza": 999, "Grand Vitara": 999, "Kizashi": 999, "Esteem": 999, "SX4": 999, "A-Star": 999, "Ertiga": 1199, "XL6": 1199, "Invicto": 1199, "Eeco": 1199, "Omni": 1199, "Jimny": 1199 },
+      "Hyundai": { "Santro": 999, "Santro Xing": 999, "Eon": 999, "i10": 999, "Grand i10": 999, "Grand i10 NIOS": 999, "i20": 999, "Elite i20": 999, "i20 N Line": 999, "Getz": 999, "Accent": 999, "Verna": 999, "Aura": 999, "Xcent": 999, "Exter": 999, "Venue": 999, "Venue N Line": 999, "Creta": 999, "Creta N Line": 999, "Kona Electric": 999, "Creta Electric": 999, "Ioniq 5": 999, "Tucson": 999, "Elantra": 999, "Sonata": 999, "Alcazar": 1199, "Stargazer": 1199, "Santa Fe": 1199 }
     };
 
     let selectedPkg = 'NORMAL';
     let ownerMpin = '';
+    let ownerGmail = '';
     let ownerAvailOn = true;
     let ownerStatusFilter = 'All';
     let ownerBookings = [];
@@ -843,6 +783,15 @@
     let partnerBellOn = true;
     let activeInviteToken = '';
     let customAudioUrl = '';
+
+    function setMinTodayDate() {
+      const today = new Date().toISOString().split('T')[0];
+      const dInp = document.getElementById('cDate');
+      if (dInp) {
+        dInp.min = today;
+        if (!dInp.value || dInp.value < today) dInp.value = today;
+      }
+    }
 
     function playAlertSound(type) {
       if (type === 'staff' && !partnerBellOn) return;
@@ -870,7 +819,7 @@
       const reader = new FileReader();
       reader.onload = () => {
         applyBrandPhoto(reader.result);
-        document.getElementById('photoUploadMsg').innerHTML = `<div class="alert alert-ok">Logo / Profile image updated.</div>`;
+        document.getElementById('photoUploadMsg').innerHTML = `<div class="alert alert-ok">Logo / Profile photo updated.</div>`;
       };
       reader.readAsDataURL(file);
     }
@@ -970,10 +919,6 @@
       document.getElementById('viewOwner').classList.add('hidden');
       document.getElementById('viewPartner').classList.add('hidden');
 
-      document.getElementById('tabCustomer').classList.toggle('active', mode === 'CUSTOMER');
-      document.getElementById('tabOwner').classList.toggle('active', mode === 'OWNER');
-      document.getElementById('tabPartner').classList.toggle('active', mode === 'PARTNER');
-
       if (mode === 'CUSTOMER') {
         document.getElementById('viewCustomer').classList.remove('hidden');
         document.getElementById('routePill').textContent = 'Public Link: /';
@@ -988,6 +933,7 @@
 
     function resetDemoView() {
       document.getElementById('customerBookingForm').reset();
+      setMinTodayDate();
       document.getElementById('customerTrackerSection').classList.add('hidden');
       onBrandChange();
       choosePackage('NORMAL');
@@ -1002,7 +948,6 @@
 
       if (invite) {
         activeInviteToken = invite;
-        document.getElementById('topNavTabs').classList.add('hidden');
         switchMode('PARTNER');
         document.getElementById('partnerLoginBox').classList.add('hidden');
         document.getElementById('partnerInviteOnboarding').classList.remove('hidden');
@@ -1010,7 +955,6 @@
       } else if (pathU.endsWith('/' + OWNER_SLUG) || hashU.includes(OWNER_SLUG) || params.has(OWNER_SLUG)) {
         switchMode('OWNER');
       } else {
-        document.getElementById('topNavTabs').classList.add('hidden');
         switchMode('CUSTOMER');
       }
     }
@@ -1030,6 +974,20 @@
       e.preventDefault();
       const out = document.getElementById('cBookingOutput');
       const btn = document.getElementById('cSubmitBtn');
+      const water = document.getElementById('cWater').value;
+      const elec = document.getElementById('cElec').value;
+      const today = new Date().toISOString().split('T')[0];
+      const bDate = document.getElementById('cDate').value;
+
+      if (bDate < today) {
+        out.innerHTML = `<div class="alert alert-warn">कृपया आज या आने वाली तारीख चुनें ताकि आपकी बुकिंग समय पर हो सके।</div>`;
+        return;
+      }
+
+      if (water !== 'Available' || elec !== 'Available') {
+        out.innerHTML = `<div class="alert alert-warn">बेहतरीन फोम और प्रेशर वॉश के लिए कृपया <strong>पानी (Water)</strong> और <strong>बिजली (Electricity)</strong> दोनों की उपलब्धता सुनिश्चित करें। दोनों उपलब्ध होते ही हम आपकी कार की शानदार सफाई के लिए तैयार हैं!</div>`;
+        return;
+      }
 
       if (!document.getElementById('cBrand').value || !document.getElementById('cModel').value) {
         out.innerHTML = `<div class="alert alert-err">Please select Car Brand and Car Model.</div>`;
@@ -1053,20 +1011,22 @@
           serviceType: selectedPkg === 'NORMAL' ? `Normal (${addon})` : 'Premium',
           amount: amt,
           address: document.getElementById('cAddress').value.trim(),
-          bookingDate: document.getElementById('cDate').value,
+          bookingDate: bDate,
           bookingTime: document.getElementById('cTime').value,
-          waterAvailable: document.getElementById('cWater').value,
-          electricityAvailable: document.getElementById('cElec').value,
+          waterAvailable: water,
+          electricityAvailable: elec,
           paymentMethod: 'Pay on Service'
         });
 
         if (res.ok) {
           playAlertSound('customer');
+          const mob = document.getElementById('cMobile').value.trim();
           out.innerHTML = `<div class="alert alert-ok"><strong>Booking Confirmed!</strong><br/>Booking ID: <strong>${res.bookingId}</strong> • Amount: <strong>₹${res.amount}</strong></div>`;
-          document.getElementById('trackInput').value = res.bookingId;
+          document.getElementById('trackInput').value = mob;
           openCustomerTracker();
           searchCustomerBookings();
           document.getElementById('customerBookingForm').reset();
+          setMinTodayDate();
           onBrandChange();
           choosePackage('NORMAL');
         } else {
@@ -1090,7 +1050,7 @@
       const q = document.getElementById('trackInput').value.trim();
       const listEl = document.getElementById('customerTrackerList');
       if (!q) return;
-      listEl.innerHTML = `<div class="alert alert-warn">Searching...</div>`;
+      listEl.innerHTML = `<div class="alert alert-warn">Verifying & loading chat...</div>`;
       const isId = q.toUpperCase().startsWith('WCC-');
       const res = await getApi({
         action: 'trackBooking',
@@ -1102,6 +1062,11 @@
         return;
       }
       const b = res.booking;
+      const today = new Date().toISOString().split('T')[0];
+      const cancelNote = b.bookingStatus === 'Cancelled' && b.notes
+        ? `<div class="alert alert-err" style="margin-top:6px;">कारण: ${b.notes}</div>`
+        : '';
+
       listEl.innerHTML = `
         <div class="booking-card">
           <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -1114,31 +1079,30 @@
             ${b.address}
           </div>
           <a class="map-link" href="${mapsUrlForAddress(b.address)}" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+          ${cancelNote}
 
           <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;">
-            <button type="button" class="btn-outline" onclick="startRescheduleFlow('${b.bookingId}', '${b.bookingDate}', '${b.bookingTime}')">Reschedule</button>
+            <button type="button" class="btn-outline" onclick="startRescheduleFlow('${b.bookingId}', '${b.bookingDate}', '${b.bookingTime}', '${today}')">Reschedule</button>
             <button type="button" class="btn-outline" onclick="toggleAddressBox('${b.bookingId}')">Change Address</button>
             <button type="button" class="btn-danger" onclick="toggleCancelBox('${b.bookingId}')">Cancel Booking</button>
+            <button type="button" class="btn-outline" onclick="toggleChatFullscreen('custChatBox_${b.bookingId}')">Full Screen Chat</button>
           </div>
 
-          <!-- Reschedule: Calendar opens first, then Clock opens -->
           <div class="modal-box hidden" id="reschedBox_${b.bookingId}">
-            <div style="font-size:12px; font-weight:800; margin-bottom:6px;">नया दिन (Calendar) और समय (Clock) चुनें</div>
+            <div style="font-size:12px; font-weight:800; margin-bottom:6px;">पहले कैलेंडर (Date) चुनें, फिर घड़ी (Time) खुलेगी</div>
             <div class="grid-2">
-              <input type="date" id="resDate_${b.bookingId}" value="${b.bookingDate}" onchange="openClockAfterDate('${b.bookingId}')" />
+              <input type="date" id="resDate_${b.bookingId}" min="${today}" value="${b.bookingDate >= today ? b.bookingDate : today}" onchange="openClockAfterDate('${b.bookingId}')" />
               <input type="time" id="resTime_${b.bookingId}" value="${b.bookingTime}" />
             </div>
-            <button type="button" class="btn-primary btn-lime" style="margin-top:8px;" onclick="submitReschedule('${b.bookingId}')">Save New Date & Time</button>
+            <button type="button" class="btn-primary btn-lime" style="margin-top:8px;" onclick="submitReschedule('${b.bookingId}', '${today}')">Save New Date & Time</button>
           </div>
 
-          <!-- Change Address -->
           <div class="modal-box hidden" id="addrBox_${b.bookingId}">
             <div style="font-size:12px; font-weight:800; margin-bottom:6px;">नया पता (Address) दर्ज करें</div>
             <input type="text" id="newAddrInp_${b.bookingId}" value="${b.address}" />
             <button type="button" class="btn-primary" style="margin-top:8px;" onclick="submitAddressChange('${b.bookingId}')">Update Address</button>
           </div>
 
-          <!-- Cancel with Pure Hindi Reason -->
           <div class="modal-box hidden" id="cancelBox_${b.bookingId}">
             <div style="font-size:12px; font-weight:800; margin-bottom:6px;">बुकिंग रद्द करने का कारण (शुद्ध हिंदी में)</div>
             <select id="cancelReasonSel_${b.bookingId}" style="margin-bottom:6px;">
@@ -1150,21 +1114,27 @@
             <button type="button" class="btn-danger" style="width:100%; margin-top:8px;" onclick="submitCancelBooking('${b.bookingId}')">बुकिंग रद्द करें</button>
           </div>
 
-          <div style="margin-top:10px; display:flex; gap:6px;">
+          <div class="chat-box" id="custChatBox_${b.bookingId}"></div>
+          <div style="margin-top:8px; display:flex; gap:6px;">
             <input type="text" id="custChatInput_${b.bookingId}" placeholder="Message team / owner..." style="padding:7px 9px; font-size:12px;" />
             <button type="button" class="btn-outline" onclick="sendChatMsg('${b.bookingId}', 'Customer', 'custChatInput_${b.bookingId}', 'custChatBox_${b.bookingId}')">Send</button>
           </div>
-          <div class="chat-box" id="custChatBox_${b.bookingId}"></div>
         </div>
       `;
       loadChatMessages(b.bookingId, `custChatBox_${b.bookingId}`);
     }
 
-    function startRescheduleFlow(bookingId, curDate, curTime) {
+    function toggleChatFullscreen(boxId) {
+      const box = document.getElementById(boxId);
+      if (box) box.classList.toggle('fullscreen-chat');
+    }
+
+    function startRescheduleFlow(bookingId, curDate, curTime, minToday) {
       const box = document.getElementById('reschedBox_' + bookingId);
       box.classList.toggle('hidden');
       const dInp = document.getElementById('resDate_' + bookingId);
-      if (curDate) dInp.value = curDate;
+      dInp.min = minToday;
+      if (curDate && curDate >= minToday) dInp.value = curDate;
       if (curTime) document.getElementById('resTime_' + bookingId).value = curTime;
       if (!box.classList.contains('hidden')) {
         dInp.focus();
@@ -1178,10 +1148,10 @@
       if (tInp.showPicker) tInp.showPicker();
     }
 
-    async function submitReschedule(bookingId) {
+    async function submitReschedule(bookingId, minToday) {
       const bookingDate = document.getElementById('resDate_' + bookingId).value;
       const bookingTime = document.getElementById('resTime_' + bookingId).value;
-      if (!bookingDate || !bookingTime) return;
+      if (!bookingDate || bookingDate < minToday || !bookingTime) return;
       await postApi({ action: 'rescheduleBooking', bookingId, bookingDate, bookingTime });
       searchCustomerBookings();
     }
@@ -1215,6 +1185,15 @@
       if (!txt) return;
       inp.value = '';
       await postApi({ action: 'sendChat', bookingId, sender, message: txt });
+
+      if (sender === 'Customer' && /^(hi|hii|hello|hey|नमस्ते|हाय)$/i.test(txt)) {
+        await postApi({
+          action: 'sendChat',
+          bookingId,
+          sender: 'WOW CAR CARE',
+          message: 'नमस्ते! WOW CAR CARE में आपका स्वागत है। आपकी बुकिंग से जुड़ी हर मदद के लिए हम तैयार हैं।'
+        });
+      }
       loadChatMessages(bookingId, boxId);
     }
 
@@ -1234,14 +1213,16 @@
     /* ================= OWNER LOGIC ================= */
     document.getElementById('ownerLoginForm').addEventListener('submit', async e => {
       e.preventDefault();
+      const gmail = document.getElementById('ownerGmailInput').value.trim();
       const mpin = document.getElementById('ownerMpinInput').value.trim();
       const msg = document.getElementById('ownerAuthMsg');
-      const res = await postApi({ action: 'ownerLogin', mpin });
+      const res = await postApi({ action: 'ownerLogin', mpin, gmail });
       if (!res.ok) {
         msg.innerHTML = `<div class="alert alert-err">${res.error}</div>`;
         return;
       }
       ownerMpin = mpin;
+      ownerGmail = gmail;
       document.getElementById('ownerAuthBox').classList.add('hidden');
       document.getElementById('ownerDashboardBox').classList.remove('hidden');
       applyOwnerPayload(res);
@@ -1249,6 +1230,7 @@
 
     function lockOwnerSession() {
       ownerMpin = '';
+      ownerGmail = '';
       document.getElementById('ownerDashboardBox').classList.add('hidden');
       document.getElementById('ownerAuthBox').classList.remove('hidden');
       document.getElementById('ownerMpinInput').value = '';
@@ -1307,7 +1289,7 @@
       });
 
       if (!filtered.length) {
-        wrap.innerHTML = `<div class="alert alert-warn">No matching bookings.</div>`;
+        wrap.innerHTML = `<div class="alert alert-warn">No bookings yet.</div>`;
         return;
       }
 
@@ -1413,12 +1395,14 @@
       const name = document.getElementById('tmName').value.trim();
       const mobile = document.getElementById('tmMobile').value.trim();
       const mpin = document.getElementById('tmMpin').value.trim();
+      const petName = document.getElementById('tmPetName').value.trim();
       const role = document.getElementById('tmRole').value;
       const perms = [];
       if (document.getElementById('permAssign').checked) perms.push('Assign Crew');
       if (document.getElementById('permStatus').checked) perms.push('Update Booking Status');
       if (document.getElementById('permChat').checked) perms.push('Customer Chat Access');
       if (document.getElementById('permHistory').checked) perms.push('View Old Chat History');
+      if (document.getElementById('permDispatchAll').checked) perms.push('Full Dispatch Access');
 
       const box = document.getElementById('inviteLinkBox');
       const res = await postApi({
@@ -1427,6 +1411,7 @@
         name,
         mobile,
         memberMpin: mpin,
+        petName,
         role,
         permissions: perms.join(', ')
       });
@@ -1460,13 +1445,22 @@
         <div class="booking-card">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <strong>${tm.name} (${tm.role})</strong>
-            <span class="tag-chip" style="margin:0;">${tm.status}</span>
+            <button type="button" class="btn-danger" onclick="deleteTeamMember('${tm.memberId}')">Delete</button>
           </div>
           <div style="font-size:12px; color:var(--muted); margin-top:4px;">
-            Mobile: <strong>${tm.mobile}</strong> • ${tm.permissions || 'Standard Access'}
+            Mobile: <strong>${tm.mobile}</strong> • Permissions: ${tm.permissions || 'Standard'}
           </div>
         </div>
       `).join('');
+    }
+
+    async function deleteTeamMember(memberId) {
+      const res = await postApi({ action: 'deleteTeamMember', mpin: ownerMpin, memberId });
+      if (res.ok) {
+        ownerTeam = res.team || [];
+        renderOwnerTeam();
+        populateMemberPinDropdown();
+      }
     }
 
     function populateMemberPinDropdown() {
@@ -1493,13 +1487,19 @@
 
     document.getElementById('changeOwnerPinForm').addEventListener('submit', async e => {
       e.preventDefault();
+      const petAnswer = document.getElementById('ownerPetAnswer').value.trim();
       const newPin = document.getElementById('newOwnerMpin').value.trim();
       const msg = document.getElementById('ownerPinMsg');
-      const res = await postApi({ action: 'changeOwnerMpin', currentMpin: ownerMpin, newMpin: newPin });
+      const res = await postApi({
+        action: 'changeOwnerMpin',
+        currentMpin: ownerMpin,
+        petAnswer,
+        newMpin: newPin
+      });
       if (!res.ok) return msg.innerHTML = `<div class="alert alert-err">${res.error}</div>`;
       ownerMpin = newPin;
-      document.getElementById('newOwnerMpin').value = '';
-      msg.innerHTML = `<div class="alert alert-ok">Owner MPIN updated.</div>`;
+      document.getElementById('changeOwnerPinForm').reset();
+      msg.innerHTML = `<div class="alert alert-ok">Security question verified & Owner MPIN updated.</div>`;
     });
 
     document.getElementById('changeMemberPinForm').addEventListener('submit', async e => {
@@ -1597,8 +1597,28 @@
       partnerTab = tab;
       document.getElementById('pTabDispatch').classList.toggle('active', tab === 'DISPATCH');
       document.getElementById('pTabInbox').classList.toggle('active', tab === 'INBOX');
-      renderPartnerBookings();
+      document.getElementById('pTabSelfPin').classList.toggle('active', tab === 'SELFPIN');
+      document.getElementById('partnerBookingsFeed').classList.toggle('hidden', tab === 'SELFPIN');
+      document.getElementById('partnerSelfPinBox').classList.toggle('hidden', tab !== 'SELFPIN');
+      if (tab !== 'SELFPIN') renderPartnerBookings();
     }
+
+    document.getElementById('selfPinForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!partnerSession) return;
+      const petAnswer = document.getElementById('selfPetAnswer').value.trim();
+      const newMpin = document.getElementById('selfNewMpin').value.trim();
+      const msg = document.getElementById('selfPinMsg');
+      const res = await postApi({
+        action: 'selfChangeMpin',
+        memberId: partnerSession.member.memberId,
+        petAnswer,
+        newMpin
+      });
+      if (!res.ok) return msg.innerHTML = `<div class="alert alert-err">${res.error}</div>`;
+      document.getElementById('selfPinForm').reset();
+      msg.innerHTML = `<div class="alert alert-ok">Pet name verified & your MPIN is updated.</div>`;
+    });
 
     function renderPartnerBookings() {
       if (!partnerSession) return;
@@ -1638,11 +1658,11 @@
             <button type="button" class="btn-outline" onclick="toggleChatDrawer('${b.bookingId}', 'pChat_${b.bookingId}')">Customer Chat</button>
           </div>
           <div class="hidden" id="pChat_${b.bookingId}">
+            <div class="chat-box" id="pChatFeed_${b.bookingId}"></div>
             <div style="display:flex; gap:6px; margin-top:8px;">
               <input type="text" id="pChatInp_${b.bookingId}" placeholder="Send message..." style="padding:7px 9px; font-size:12px;" />
               <button type="button" class="btn-outline" onclick="sendChatMsg('${b.bookingId}', '${partnerSession.member.name}', 'pChatInp_${b.bookingId}', 'pChatFeed_${b.bookingId}')">Send</button>
             </div>
-            <div class="chat-box" id="pChatFeed_${b.bookingId}"></div>
           </div>
         </div>
       `).join('');
@@ -1665,6 +1685,7 @@
       }
     }
 
+    setMinTodayDate();
     initBrandDropdown();
     choosePackage('NORMAL');
     detectInitialRoute();
