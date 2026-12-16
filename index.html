@@ -135,6 +135,8 @@
     .perm-checks { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 10px; }
     .perm-checks label { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 0; color: var(--text); cursor: pointer; }
     .perm-checks input[type="checkbox"] { width: auto; margin-bottom: 0; }
+    .settings-group { display: flex; flex-direction: column; gap: 12px; }
+    .settings-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
   </style>
 </head>
 <body>
@@ -343,7 +345,7 @@
           </div>
         </div>
 
-        <div id="owner-sub-settings" class="hidden">
+        <div id="owner-sub-settings" class="hidden settings-group">
           <div class="card">
             <div class="card-title">Brand Logo &amp; Helpline Settings</div>
             <div class="grid-2">
@@ -365,7 +367,9 @@
                 </select>
               </div>
             </div>
-            <button class="btn" onclick="saveBrandingSettings()">Save Branding &amp; Helpline</button>
+            <div class="settings-actions">
+              <button class="btn" onclick="saveBrandingSettings()">Save Branding &amp; Helpline</button>
+            </div>
           </div>
 
           <div class="card">
@@ -375,12 +379,14 @@
               <input id="ownerPetAns" type="text" placeholder="Security Answer (Tommy)" />
               <input id="newOwnerPin" type="password" maxlength="6" placeholder="New Owner MPIN (4-6 अंक)" />
             </div>
-            <button class="btn" onclick="changeOwnerMpin()">Change Owner MPIN</button>
+            <div class="settings-actions">
+              <button class="btn" onclick="changeOwnerMpin()">Change Owner MPIN</button>
+            </div>
           </div>
 
           <div class="card">
             <div class="card-title">Sheet Sync, Backup &amp; Download Test</div>
-            <div class="row-flex">
+            <div class="settings-actions">
               <button class="btn secondary" onclick="syncAllTabs()">Sync All 8 Tabs</button>
               <button class="btn secondary" onclick="downloadBookingsCsv()">Download Bookings CSV (Test)</button>
               <button class="btn warn" onclick="testNotificationBell()">Test Notification Bell</button>
@@ -449,6 +455,7 @@
       document.getElementById('tab-customer').classList.toggle('hidden', tab !== 'customer');
       document.getElementById('tab-staff').classList.toggle('hidden', tab !== 'staff');
       document.getElementById('tab-owner').classList.toggle('hidden', tab !== 'owner');
+      applySavedBranding();
     }
 
     function switchOwnerSub(sub) {
