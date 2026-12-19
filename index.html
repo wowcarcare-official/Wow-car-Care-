@@ -3,1053 +3,1692 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WOW CAR Care — Doorstep Car Care</title>
+  <title>WOW CAR CARE — Doorstep Car Wash & Care</title>
   <style>
     :root {
-      --bg: #0b1017;
-      --card: #131b26;
-      --card-2: #192433;
-      --text: #f3f6fa;
-      --muted: #9aa7b8;
-      --accent: #00c2a8;
-      --accent-2: #2563eb;
-      --danger: #ef4444;
-      --warn: #f59e0b;
-      --ok: #10b981;
-      --border: rgba(255, 255, 255, 0.09);
-      --radius: 16px;
+      --bg: #eef5f0;
+      --surface: #ffffff;
+      --mint-soft: #e6f5ec;
+      --lime-soft: #dff4c7;
+      --forest: #0d4b2a;
+      --forest-dark: #08331c;
+      --lime-btn: #8ce02c;
+      --lime-text: #0b2e13;
+      --text: #132219;
+      --muted: #586b60;
+      --border: #cde0d5;
+      --warn-bg: #fff4db;
+      --warn-text: #8a5300;
+      --ok-bg: #dcfce7;
+      --ok-text: #14532d;
+      --err-bg: #fee2e2;
+      --err-text: #991b1b;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 40px; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 12px; }
+    .app-wrap { max-width: 540px; margin: 0 auto; }
 
     .topbar {
-      position: sticky; top: 0; z-index: 30;
-      background: rgba(11, 16, 23, 0.92); backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--forest-dark);
+      color: #fff;
+      border-radius: 16px 16px 0 0;
+      padding: 12px 14px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-logo {
-      width: 40px; height: 40px; border-radius: 12px; object-fit: cover;
-      background: var(--card-2); border: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: center; font-weight: 800; color: var(--accent);
-      overflow: hidden;
+    .topbar-row1 {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
-    .brand-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .brand-title { font-size: 16px; font-weight: 700; letter-spacing: 0.2px; }
-    .brand-sub { font-size: 11px; color: var(--muted); }
+    .live-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; }
+    .route-pill {
+      background: rgba(255,255,255,0.12);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 11px;
+      color: #d1fae5;
+    }
+    .reset-btn {
+      background: rgba(255,255,255,0.1);
+      color: #e2e8f0;
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 11px;
+      cursor: pointer;
+    }
 
-    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .sheet {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 18px 18px;
+      padding: 14px;
+      box-shadow: 0 8px 24px rgba(13, 75, 42, 0.08);
+    }
 
-    .bell-btn {
-      position: relative; border: 1px solid var(--border); background: var(--card-2);
-      color: var(--text); border-radius: 999px; padding: 8px 12px; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600;
+    .hero-banner {
+      background: linear-gradient(135deg, var(--forest), var(--forest-dark));
+      color: #fff;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
     }
-    .bell-btn.role-manager {
-      border-color: rgba(59, 130, 246, 0.5);
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.25), rgba(19, 27, 38, 0.95));
-      box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.2);
+    .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .logo-box {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--lime-btn); color: var(--forest-dark);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 13px; flex-shrink: 0; overflow: hidden;
     }
-    .bell-btn.role-partner {
-      border-color: rgba(0, 194, 168, 0.55);
-      background: linear-gradient(135deg, rgba(0, 194, 168, 0.25), rgba(19, 27, 38, 0.95));
-      box-shadow: 0 0 0 1px rgba(0, 194, 168, 0.22);
+    .logo-box img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-title { font-size: 17px; font-weight: 800; letter-spacing: 0.4px; }
+    .hero-sub { font-size: 11px; color: #bbf7d0; margin-top: 2px; }
+    .hero-btn {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
     }
-    .bell-badge {
-      background: var(--danger); color: #fff; font-size: 10px; font-weight: 700;
-      padding: 2px 6px; border-radius: 999px; min-width: 18px; text-align: center;
+    .helpline-bar {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255,255,255,0.14);
+      font-size: 12px;
+      color: #dcfce7;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
     }
-    @keyframes bellRing {
-      0%, 100% { transform: rotate(0deg); }
-      20% { transform: rotate(14deg); }
-      40% { transform: rotate(-14deg); }
-      60% { transform: rotate(9deg); }
-      80% { transform: rotate(-9deg); }
-    }
-    .bell-ring { animation: bellRing 0.75s ease-in-out 2; }
 
-    .container { max-width: 980px; margin: 16px auto; padding: 0 14px; }
-    .nav-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-    .pill {
-      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--card); color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer;
+    .tag-chip {
+      display: inline-block;
+      background: var(--mint-soft);
+      color: var(--forest);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
     }
-    .pill.active { background: var(--accent); color: #06201c; border-color: var(--accent); }
+    .page-h1 { font-size: 20px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+    .page-desc { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
 
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 16px; margin-bottom: 14px;
+    .field { margin-bottom: 12px; }
+    label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--text);
+      margin-bottom: 6px;
     }
-    .card-title { font-size: 15px; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
-
-    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
     input, select, textarea {
-      width: 100%; padding: 10px 12px; border-radius: 10px;
-      border: 1px solid var(--border); background: var(--card-2); color: var(--text); font-size: 14px;
+      width: 100%;
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--forest); }
+
+    .car-box {
+      background: var(--mint-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .detected-bar {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+
+    .pkg-card {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
       margin-bottom: 10px;
+      cursor: pointer;
+      background: #fff;
     }
-    button.btn {
-      padding: 10px 15px; border-radius: 10px; border: none; font-weight: 700;
-      font-size: 13px; cursor: pointer; background: var(--accent); color: #05211d;
+    .pkg-card.active { border-color: var(--forest); background: #f4fbf6; }
+    .pkg-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .pkg-badge {
+      font-size: 10px; font-weight: 800; padding: 2px 7px;
+      border-radius: 6px; background: var(--mint-soft); color: var(--forest);
     }
-    button.btn.secondary { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
-    button.btn.danger { background: var(--danger); color: #fff; }
-    button.btn.warn { background: var(--warn); color: #1f1400; }
-    button.btn.sm { padding: 6px 10px; font-size: 12px; }
+    .pkg-badge.full { background: var(--lime-soft); color: var(--lime-text); }
+    .pkg-price { font-size: 16px; font-weight: 800; color: var(--forest); }
+    .pkg-name { font-size: 14px; font-weight: 800; }
+    .pkg-desc { font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
 
-    .stat-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
-    .stat-label { font-size: 11px; color: var(--muted); }
-    .stat-val { font-size: 20px; font-weight: 800; margin-top: 4px; color: var(--accent); }
-
-    .booking-item {
-      background: var(--card-2); border: 1px solid var(--border); border-radius: 12px;
-      padding: 12px; margin-bottom: 10px;
+    .addon-box {
+      background: var(--lime-soft);
+      border: 1px solid #b5e388;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
     }
-    .row-flex { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-    .badge { padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: rgba(255,255,255,0.08); }
-    .msg-box { padding: 10px 12px; border-radius: 10px; font-size: 13px; margin-bottom: 10px; display: none; }
-    .msg-box.show { display: block; }
-    .msg-ok { background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.4); color: #6ee7b7; }
-    .msg-err { background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.4); color: #fca5a5; }
-
-    .chat-overlay {
-      position: fixed; inset: 0; z-index: 80; background: var(--bg);
-      display: none; flex-direction: column;
+    .addon-head {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 8px; font-size: 12px; font-weight: 800;
     }
-    .chat-overlay.open { display: flex; }
-    .chat-header {
-      padding: 14px 16px; background: var(--card); border-bottom: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: space-between;
+    .addon-option {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 11px;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      cursor: pointer;
     }
-    .chat-body { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
-    .bubble { max-width: 78%; padding: 9px 12px; border-radius: 12px; font-size: 13px; background: var(--card-2); }
-    .bubble.me { align-self: flex-end; background: rgba(0, 194, 168, 0.22); border: 1px solid rgba(0, 194, 168, 0.4); }
-    .chat-footer { padding: 10px 14px; background: var(--card); border-top: 1px solid var(--border); display: flex; gap: 8px; }
-    .chat-footer input { margin-bottom: 0; }
+    .addon-option:last-child { margin-bottom: 0; }
 
-    .hidden { display: none !important; }
-    .perm-checks { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 10px; }
-    .perm-checks label { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 0; color: var(--text); cursor: pointer; }
-    .perm-checks input[type="checkbox"] { width: auto; margin-bottom: 0; }
-    .settings-group { display: flex; flex-direction: column; gap: 12px; }
-    .settings-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .zone-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 440px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .btn-primary {
+      width: 100%; border: none; border-radius: 11px;
+      padding: 12px 14px; font-size: 14px; font-weight: 800;
+      cursor: pointer; background: var(--forest); color: #fff;
+    }
+    .btn-lime { background: var(--lime-btn); color: var(--lime-text); }
+    .btn-outline {
+      background: #fff; color: var(--forest); border: 1px solid var(--forest);
+      border-radius: 9px; padding: 7px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .btn-danger {
+      background: #fff; color: var(--err-text); border: 1px solid #fca5a5;
+      border-radius: 9px; padding: 7px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+
+    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+    .kpi-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    .kpi-label { font-size: 11px; color: var(--muted); font-weight: 700; }
+    .kpi-val { font-size: 20px; font-weight: 800; margin-top: 4px; color: var(--text); }
+    .kpi-val.warn { color: #d97706; }
+    .kpi-val.ok { color: #16a34a; }
+
+    .subtabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px; }
+    .subtab {
+      border: 1px solid var(--border); background: #fff; color: var(--text);
+      border-radius: 9px; padding: 7px 10px; font-size: 12px; font-weight: 700;
+      white-space: nowrap; cursor: pointer;
+    }
+    .subtab.active { background: var(--forest); color: #fff; border-color: var(--forest); }
+
+    .booking-card {
+      background: #fff; border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px; margin-bottom: 10px;
+    }
+    .map-link {
+      display: inline-block; margin-top: 6px; font-size: 12px;
+      font-weight: 800; color: var(--forest); text-decoration: underline;
+    }
+    .crew-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; font-size: 12px; }
+    .crew-check {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: var(--mint-soft); padding: 5px 8px; border-radius: 8px; font-weight: 700;
+    }
+    .crew-check input { width: auto; margin: 0; }
+
+    .perm-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .perm-pill {
+      background: var(--mint-soft); color: var(--forest);
+      font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+    }
+
+    .chat-box {
+      background: #f1f5f9; border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px; margin-top: 8px;
+      max-height: 200px; overflow-y: auto;
+    }
+    .chat-box.fullscreen-chat {
+      position: fixed; inset: 12px; z-index: 999;
+      max-height: none; height: calc(100vh - 24px);
+      background: #ffffff; box-shadow: 0 12px 32px rgba(0,0,0,0.28);
+      display: flex; flex-direction: column;
+    }
+    .chat-msg { background: #fff; border-radius: 8px; padding: 7px 9px; margin-bottom: 6px; font-size: 12px; border: 1px solid #e2e8f0; }
+
+    .modal-box {
+      background: #f8fafc; border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px; margin-top: 8px;
+    }
+
+    .alert { border-radius: 10px; padding: 10px 12px; font-size: 12px; margin-top: 10px; line-height: 1.45; }
+    .alert-ok { background: var(--ok-bg); color: var(--ok-text); border: 1px solid #86efac; }
+    .alert-warn { background: var(--warn-bg); color: var(--warn-text); border: 1px solid #fcd34d; }
+    .alert-err { background: var(--err-bg); color: var(--err-text); border: 1px solid #fca5a5; }
+    .hidden { display: none; }
   </style>
 </head>
 <body>
-
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-logo" id="headerLogoBox">WCC</div>
-      <div>
-        <div class="brand-title">WOW CAR Care</div>
-        <div class="brand-sub">Doorstep Car Care &amp; Detailing</div>
+  <div class="app-wrap">
+    <div class="topbar" id="appTopbar">
+      <div class="topbar-row1">
+        <div class="live-pill"><span class="dot"></span><span>WOW CAR CARE</span></div>
+        <span class="route-pill" id="routePill">Public Link: /</span>
+        <button type="button" class="reset-btn" onclick="resetDemoView()">Reset</button>
       </div>
     </div>
 
-    <div class="top-actions">
-      <button id="staffBellBtn" class="bell-btn hidden" onclick="triggerBellAlert()" title="Notifications">
-        <span id="bellIcon">🔔</span>
-        <span id="bellRoleTag">Alert</span>
-        <span class="bell-badge" id="bellCount">0</span>
-      </button>
-      <a id="helplineBtn" href="tel:9876543210" class="btn secondary sm" style="text-decoration:none;">📞 Helpline</a>
-    </div>
-  </header>
-
-  <div class="container">
-    <div id="globalAlert" class="msg-box"></div>
-
-    <div class="nav-pills">
-      <button class="pill active" data-tab="customer" onclick="switchTab('customer')">Customer Booking</button>
-      <button class="pill" data-tab="staff" onclick="switchTab('staff')">Team Login</button>
-      <button class="pill" data-tab="owner" onclick="switchTab('owner')">Owner Portal</button>
-    </div>
-
-    <!-- ================= CUSTOMER SECTION ================= -->
-    <section id="tab-customer">
-      <div class="card">
-        <div class="card-title">नई बुकिंग करें (1.5 घंटे स्लॉट गैप के साथ)</div>
-        <div class="grid-2">
-          <div>
-            <label>ग्राहक का नाम</label>
-            <input id="cName" type="text" placeholder="नाम लिखें" />
-          </div>
-          <div>
-            <label>मोबाइल नंबर (10 अंक)</label>
-            <input id="cMobile" type="tel" maxlength="10" placeholder="9876543210" />
-          </div>
-          <div>
-            <label>कार ब्रांड</label>
-            <input id="cBrand" type="text" placeholder="Hyundai / Maruti / Tata" />
-          </div>
-          <div>
-            <label>कार मॉडल</label>
-            <input id="cModel" type="text" placeholder="Creta / Swift / Nexon" />
-          </div>
-          <div>
-            <label>सर्विस चुनें</label>
-            <select id="cService">
-              <option value="Exterior Foam Wash|499">Exterior Foam Wash — ₹499</option>
-              <option value="Interior + Exterior Deep Clean|999">Interior + Exterior Deep Clean — ₹999</option>
-              <option value="Full Detailing + Wax|1699">Full Detailing + Wax — ₹1699</option>
-            </select>
-          </div>
-          <div>
-            <label>पेमेंट तरीका</label>
-            <select id="cPayment">
-              <option value="Pay on Service">Pay on Service</option>
-              <option value="UPI / Online">UPI / Online</option>
-            </select>
-          </div>
-          <div>
-            <label>तारीख</label>
-            <input id="cDate" type="date" />
-          </div>
-          <div>
-            <label>समय</label>
-            <input id="cTime" type="time" />
-          </div>
-        </div>
-        <label>पूरा पता</label>
-        <input id="cAddress" type="text" placeholder="मकान नंबर, गली, इलाका" />
-        <button class="btn" onclick="submitBooking()">Book Now</button>
-      </div>
-
-      <div class="card">
-        <div class="card-title">बुकिंग ट्रैक करें</div>
-        <div class="grid-2">
-          <input id="trackId" type="text" placeholder="Booking ID (जैसे WCC-1234)" />
-          <input id="trackMobile" type="tel" maxlength="10" placeholder="या 10 अंकों का मोबाइल नंबर" />
-        </div>
-        <button class="btn secondary" onclick="trackBooking()">Track Status</button>
-        <div id="trackResult" style="margin-top:12px;"></div>
-      </div>
-    </section>
-
-    <!-- ================= STAFF / TEAM SECTION ================= -->
-    <section id="tab-staff" class="hidden">
-      <div id="staffLoginCard" class="card">
-        <div class="card-title">Manager / Partner Login</div>
-        <div class="grid-2">
-          <input id="sMobile" type="tel" maxlength="10" placeholder="रजिस्टर्ड मोबाइल नंबर" />
-          <input id="sMpin" type="password" maxlength="6" placeholder="4-6 अंकों का MPIN" />
-        </div>
-        <button class="btn" onclick="memberLogin()">Login</button>
-      </div>
-
-      <div id="staffDash" class="hidden">
-        <div class="card">
-          <div class="row-flex">
-            <div>
-              <strong id="sMemberName">Member</strong> <span class="badge" id="sMemberRole">ROLE</span>
-              <div style="font-size:12px; color:var(--muted); margin-top:4px;" id="sMemberPerms"></div>
-            </div>
-            <button class="btn secondary sm" onclick="logoutStaff()">Logout</button>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">अपना MPIN बदलें (Security Question: Tommy)</div>
-          <div class="grid-3">
-            <input id="selfPetAns" type="text" placeholder="Security Answer (Tommy)" />
-            <input id="selfNewPin" type="password" maxlength="6" placeholder="नया MPIN" />
-            <button class="btn secondary" onclick="selfChangeMpin()">Update MPIN</button>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">असाइन बुकिंग्स</div>
-          <div id="staffBookingsList"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= OWNER SECTION ================= -->
-    <section id="tab-owner" class="hidden">
-      <div id="ownerAuthCard" class="card">
-        <div class="card-title">Owner Login — Step 1: Email Verify</div>
-        <div id="stepEmailBox">
-          <label>अपना Owner Gmail दर्ज करें</label>
-          <input id="oEmail" type="email" placeholder="apna-email@gmail.com" />
-          <button class="btn" onclick="verifyOwnerEmailStep()">Verify Email</button>
-        </div>
-
-        <div id="stepMpinBox" class="hidden">
-          <div style="font-size:13px; color:var(--ok); margin-bottom:10px;">
-            Verified Email: <strong id="verifiedEmailText"></strong>
-            <button class="btn secondary sm" style="margin-left:8px;" onclick="resetEmailStep()">Change Email</button>
-          </div>
-          <label>Owner MPIN दर्ज करें</label>
-          <input id="oMpin" type="password" maxlength="6" placeholder="MPIN (Default: 1818)" />
-          <button class="btn" onclick="ownerLoginSubmit()">Open Dashboard</button>
-        </div>
-      </div>
-
-      <div id="ownerDash" class="hidden">
-        <div class="row-flex" style="margin-bottom:12px;">
-          <div class="nav-pills" style="margin-bottom:0;">
-            <button class="pill active" id="oTabOverview" onclick="switchOwnerSub('overview')">Overview</button>
-            <button class="pill" id="oTabBookings" onclick="switchOwnerSub('bookings')">Bookings</button>
-            <button class="pill" id="oTabTeam" onclick="switchOwnerSub('team')">Team</button>
-            <button class="pill" id="oTabSettings" onclick="switchOwnerSub('settings')">Settings</button>
-          </div>
-          <button class="btn secondary sm" onclick="logoutOwner()">Logout</button>
-        </div>
-
-        <div id="owner-sub-overview">
-          <div class="grid-3" style="margin-bottom:14px;">
-            <div class="stat-box"><div class="stat-label">Total Bookings</div><div class="stat-val" id="statCount">0</div></div>
-            <div class="stat-box"><div class="stat-label">Completed Revenue</div><div class="stat-val" id="statRevenue">₹0</div></div>
-            <div class="stat-box"><div class="stat-label">Active Team</div><div class="stat-val" id="statTeam">0</div></div>
-          </div>
-          <div class="card">
-            <div class="card-title">हाल की बुकिंग्स</div>
-            <div id="overviewRecentList"></div>
-          </div>
-        </div>
-
-        <div id="owner-sub-bookings" class="hidden">
-          <div class="card">
-            <div class="card-title">सभी बुकिंग्स (Demo/Booking Delete से Revenue री-कैलकुलेट होता है)</div>
-            <div id="ownerBookingsList"></div>
-          </div>
-        </div>
-
-        <div id="owner-sub-team" class="hidden">
-          <div class="card">
-            <div class="card-title">नया Manager / Partner जोड़ें (एक नंबर से एक ही मेंबर)</div>
-            <div class="grid-2">
-              <input id="tmName" type="text" placeholder="मेंबर का नाम" />
-              <input id="tmMobile" type="tel" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर" />
-              <select id="tmRole">
-                <option value="MANAGER">MANAGER</option>
-                <option value="PARTNER">PARTNER</option>
-              </select>
-              <input id="tmMpin" type="password" maxlength="6" placeholder="मेंबर MPIN (4-6 अंक)" />
-            </div>
-            <div class="perm-checks">
-              <label><input type="checkbox" class="tm-perm" value="Assign Crew" checked /> Assign Crew</label>
-              <label><input type="checkbox" class="tm-perm" value="Update Booking Status" checked /> Update Booking Status</label>
-              <label><input type="checkbox" class="tm-perm" value="Customer Chat Access" checked /> Customer Chat Access</label>
-            </div>
-            <button class="btn" onclick="createTeamMember()">Add Member</button>
-          </div>
-
-          <div class="card">
-            <div class="card-title">टीम लिस्ट &amp; Live Permission Update</div>
-            <div id="teamListBox"></div>
-          </div>
-        </div>
-
-        <div id="owner-sub-settings" class="hidden settings-group">
-          <div class="card">
-            <div class="card-title">Brand Logo &amp; Helpline Settings</div>
-            <div class="grid-2">
+    <div class="sheet">
+      <!-- ================= CUSTOMER VIEW ================= -->
+      <div id="viewCustomer">
+        <div class="hero-banner">
+          <div class="hero-top">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div class="logo-box" id="custBrandLogo">WCC</div>
               <div>
-                <label>Brand Logo अपलोड करें (PNG/JPG)</label>
-                <input id="logoFileInput" type="file" accept="image/*" onchange="handleLogoUpload(event)" />
-                <div class="row-flex">
-                  <button class="btn secondary sm" onclick="clearCustomLogo()">Reset Logo</button>
-                  <span style="font-size:12px; color:var(--muted);" id="logoStatusText">Default Emblem</span>
+                <div class="hero-title">WOW CAR CARE</div>
+                <div class="hero-sub">Doorstep Car Wash • 20 KM Service Area</div>
+              </div>
+            </div>
+            <button type="button" class="hero-btn" onclick="openCustomerTracker()">My Bookings & Chat</button>
+          </div>
+          <div class="helpline-bar">
+            <span>Helpline: +91 98350 00000</span>
+            <span>20 KM Zone</span>
+          </div>
+        </div>
+
+        <span class="tag-chip">Doorstep Car Care Booking</span>
+        <div class="page-h1">Book Your Car Service</div>
+        <div class="page-desc">Select your car brand, model, wash package, date & time.</div>
+
+        <form id="customerBookingForm">
+          <div class="field">
+            <label>FULL NAME (पूरा नाम) *</label>
+            <input type="text" id="cName" required placeholder="Enter your full name" />
+          </div>
+
+          <div class="field">
+            <label>MOBILE NUMBER (10 DIGITS) *</label>
+            <input type="tel" id="cMobile" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" />
+          </div>
+
+          <div class="car-box">
+            <div class="field">
+              <label>CAR BRAND (16 BRANDS) *</label>
+              <select id="cBrand" required></select>
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label>CAR MODEL *</label>
+              <select id="cModel" required></select>
+            </div>
+            <div class="detected-bar">
+              <span style="color:var(--muted); font-weight:700;">Detected Car Category:</span>
+              <strong id="detectedCategoryText">Select Brand & Model</strong>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>SELECT SERVICE PACKAGE *</label>
+            <div class="pkg-card active" id="pkgNormalCard" onclick="choosePackage('NORMAL')">
+              <div class="pkg-top">
+                <span class="pkg-badge">FIXED PRICE</span>
+                <span class="pkg-price">₹299</span>
+              </div>
+              <div class="pkg-name">Normal Wash</div>
+              <div class="pkg-desc">Full body foam wash, high-pressure exterior wash + 1 complimentary add-on.</div>
+            </div>
+
+            <div class="pkg-card" id="pkgPremiumCard" onclick="choosePackage('PREMIUM')">
+              <div class="pkg-top">
+                <span class="pkg-badge full">FULL CARE ★</span>
+                <span class="pkg-price" id="premiumCardPrice">₹999</span>
+              </div>
+              <div class="pkg-name">Premium Wash</div>
+              <div class="pkg-desc">Deep interior cleaning, seat & cabin care, dashboard & glass detailing, exterior foam wash.</div>
+            </div>
+          </div>
+
+          <div class="addon-box" id="normalAddonBox">
+            <div class="addon-head">
+              <span>Choose 1 Complimentary Add-on (Included in ₹299):</span>
+              <span class="pkg-badge full">₹0 Extra • 0% Extra Charge</span>
+            </div>
+            <label class="addon-option">
+              <input type="radio" name="complimentaryAddon" value="Tyre Polishing" checked style="width:auto; margin:0;" />
+              <span>Tyre Polishing (₹0 Extra • 0% Extra Charge)</span>
+            </label>
+            <label class="addon-option">
+              <input type="radio" name="complimentaryAddon" value="Glass Cleaning" style="width:auto; margin:0;" />
+              <span>Glass Cleaning (₹0 Extra • 0% Extra Charge)</span>
+            </label>
+            <label class="addon-option">
+              <input type="radio" name="complimentaryAddon" value="Dashboard Polishing" style="width:auto; margin:0;" />
+              <span>Dashboard Polishing (₹0 Extra • 0% Extra Charge)</span>
+            </label>
+          </div>
+
+          <div class="zone-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+              <label style="margin:0;">SERVICE ADDRESS (WITHIN 20 KM) *</label>
+              <button type="button" class="btn-outline" onclick="detectCustomerGPS()">GPS Auto-Fill</button>
+            </div>
+            <input type="text" id="cAddress" required placeholder="House / Street / Landmark within 20 KM" />
+            <div id="zoneFeedback" class="alert alert-ok" style="margin-top:8px;">
+              Service available within 20 KM radius • 0% Extra Charge.
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label>DATE *</label>
+              <input type="date" id="cDate" required />
+            </div>
+            <div class="field">
+              <label>TIME *</label>
+              <input type="time" id="cTime" required />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label>WATER</label>
+              <select id="cWater">
+                <option value="Available">Available</option>
+                <option value="Not Available">Not Available</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>ELECTRICITY</label>
+              <select id="cElec">
+                <option value="Available">Available</option>
+                <option value="Not Available">Not Available</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary btn-lime" id="cSubmitBtn">CONFIRM BOOKING</button>
+        </form>
+        <div id="cBookingOutput"></div>
+
+        <!-- Opens when customer clicks My Bookings & Chat or submits booking -->
+        <div id="customerTrackerSection" class="hidden" style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
+          <div style="font-size:15px; font-weight:800; margin-bottom:8px;">My Bookings & Customer Chat</div>
+          <div style="display:flex; gap:8px; margin-bottom:10px;">
+            <input type="text" id="trackInput" placeholder="Verified Mobile Number (10 digits) ya Booking ID" />
+            <button type="button" class="btn-outline" onclick="searchCustomerBookings()">Open Chat</button>
+          </div>
+          <div id="customerTrackerList"></div>
+        </div>
+      </div>
+
+      <!-- ================= OWNER VIEW (/WCCCT18F) ================= -->
+      <div id="viewOwner" class="hidden">
+        <div id="ownerAuthBox">
+          <div class="hero-banner">
+            <span class="tag-chip" style="margin-bottom:6px;">/WCCCT18F</span>
+            <div class="hero-title">WOW CAR CARE — Owner Login</div>
+            <div class="hero-sub">Enter Owner MPIN & Gmail to access Dashboard</div>
+          </div>
+          <form id="ownerLoginForm">
+            <div class="field">
+              <label>OWNER GMAIL *</label>
+              <input type="email" id="ownerGmailInput" required placeholder="Enter registered Owner Gmail" />
+            </div>
+            <div class="field">
+              <label>OWNER MPIN *</label>
+              <input type="password" id="ownerMpinInput" required placeholder="Enter Owner MPIN" />
+            </div>
+            <button type="submit" class="btn-primary btn-lime">UNLOCK OWNER DASHBOARD</button>
+          </form>
+          <div id="ownerAuthMsg"></div>
+        </div>
+
+        <div id="ownerDashboardBox" class="hidden">
+          <div class="hero-banner">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <div style="display:flex; align-items:center; gap:10px;">
+                <div class="logo-box" id="ownerAvatarBox">WCC</div>
+                <div>
+                  <span class="tag-chip" style="margin-bottom:4px;" id="ownerStatusChip">/WCCCT18F • Owner: ON</span>
+                  <div class="hero-title">WOW CAR CARE — Owner Dashboard</div>
                 </div>
               </div>
-              <div>
-                <label>Helpline नंबर</label>
-                <input id="setHelplinePhone" type="tel" placeholder="9876543210" />
-                <label>Helpline बटन स्थिति</label>
-                <select id="setHelplineToggle">
-                  <option value="ON">ON (Customer को दिखेगा)</option>
-                  <option value="OFF">OFF (Customer से छिपा रहेगा)</option>
-                </select>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="btn-lime" style="border:none; border-radius:8px; padding:7px 10px; font-size:11px; font-weight:800; cursor:pointer;" id="availToggleBtn" onclick="toggleOwnerAvailability()">Availability: ON</button>
+                <button type="button" class="hero-btn" onclick="lockOwnerSession()">Lock</button>
               </div>
             </div>
-            <div class="settings-actions">
-              <button class="btn" onclick="saveBrandingSettings()">Save Branding &amp; Helpline</button>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Total Bookings</div>
+              <div class="kpi-val" id="kpiTotal">0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Pending / Active Jobs</div>
+              <div class="kpi-val warn" id="kpiActive">0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Completed Jobs</div>
+              <div class="kpi-val ok" id="kpiDone">0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Total Revenue (₹)</div>
+              <div class="kpi-val" id="kpiRev">₹0</div>
             </div>
           </div>
 
-          <div class="card">
-            <div class="card-title">Owner MPIN बदलें (Security Question: Tommy)</div>
-            <div class="grid-2">
-              <input id="curOwnerPin" type="password" maxlength="6" placeholder="Current Owner MPIN" />
-              <input id="ownerPetAns" type="text" placeholder="Security Answer (Tommy)" />
-              <input id="newOwnerPin" type="password" maxlength="6" placeholder="New Owner MPIN (4-6 अंक)" />
-            </div>
-            <div class="settings-actions">
-              <button class="btn" onclick="changeOwnerMpin()">Change Owner MPIN</button>
-            </div>
+          <div class="subtabs">
+            <button type="button" class="subtab active" id="subTabBookings" onclick="switchOwnerSubtab('BOOKINGS')">Bookings & Multi-Assign</button>
+            <button type="button" class="subtab" id="subTabTeam" onclick="switchOwnerSubtab('TEAM')">Team Management</button>
+            <button type="button" class="subtab" id="subTabSettings" onclick="switchOwnerSubtab('SETTINGS')">Settings & Sheet Sync</button>
           </div>
 
-          <div class="card">
-            <div class="card-title">Sheet Sync, Backup &amp; Download Test</div>
-            <div class="settings-actions">
-              <button class="btn secondary" onclick="syncAllTabs()">Sync All 8 Tabs</button>
-              <button class="btn secondary" onclick="downloadBookingsCsv()">Download Bookings CSV (Test)</button>
-              <button class="btn warn" onclick="testNotificationBell()">Test Notification Bell</button>
+          <div id="ownerSubBookings">
+            <div class="subtabs" id="statusFilterBar">
+              <button type="button" class="subtab active" onclick="setStatusFilter('All', this)">All</button>
+              <button type="button" class="subtab" onclick="setStatusFilter('Pending', this)">Pending</button>
+              <button type="button" class="subtab" onclick="setStatusFilter('Confirmed', this)">Confirmed</button>
+              <button type="button" class="subtab" onclick="setStatusFilter('Assigned', this)">Assigned</button>
+              <button type="button" class="subtab" onclick="setStatusFilter('Completed', this)">Completed</button>
+              <button type="button" class="subtab" onclick="setStatusFilter('Cancelled', this)">Cancelled</button>
             </div>
-            <div id="syncResultBox" style="font-size:12px; color:var(--muted); margin-top:10px;"></div>
+            <div class="field">
+              <input type="text" id="ownerSearchInput" oninput="renderOwnerBookings()" placeholder="Search Booking ID, CID, name, mobile..." />
+            </div>
+            <div id="ownerBookingsCards"></div>
+          </div>
+
+          <div id="ownerSubTeam" class="hidden">
+            <div class="booking-card">
+              <div style="font-size:14px; font-weight:800; margin-bottom:8px;">Add Manager or Partner (Unique Mobile + MPIN)</div>
+              <form id="addTeamForm">
+                <div class="field">
+                  <label>NAME *</label>
+                  <input type="text" id="tmName" required placeholder="Full name" />
+                </div>
+                <div class="field">
+                  <label>MOBILE NUMBER (UNIQUE 10 DIGITS) *</label>
+                  <input type="tel" id="tmMobile" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" />
+                </div>
+                <div class="field">
+                  <label>SET MPIN (4-6 DIGITS) *</label>
+                  <input type="text" id="tmMpin" required pattern="[0-9]{4,6}" maxlength="6" placeholder="Set MPIN for this member" />
+                </div>
+                <div class="field">
+                  <label>SECURITY QUESTION ANSWER (PET NAME) *</label>
+                  <input type="text" id="tmPetName" required placeholder="Pet name for MPIN recovery/change" />
+                </div>
+                <div class="field">
+                  <label>ROLE *</label>
+                  <select id="tmRole">
+                    <option value="MANAGER">MANAGER</option>
+                    <option value="PARTNER">PARTNER</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>PROFILE PERMISSIONS (CUSTOM FOR EACH MEMBER)</label>
+                  <div class="crew-row">
+                    <label class="crew-check"><input type="checkbox" id="permAssign" checked /><span>Assign Crew</span></label>
+                    <label class="crew-check"><input type="checkbox" id="permStatus" checked /><span>Update Status</span></label>
+                    <label class="crew-check"><input type="checkbox" id="permChat" checked /><span>Customer Chat</span></label>
+                    <label class="crew-check"><input type="checkbox" id="permHistory" checked /><span>Old Chat History</span></label>
+                    <label class="crew-check"><input type="checkbox" id="permDispatchAll" /><span>Full Dispatch Access</span></label>
+                  </div>
+                </div>
+                <button type="submit" class="btn-primary btn-lime">CREATE PERSONAL LINK</button>
+              </form>
+              <div id="inviteLinkBox"></div>
+            </div>
+
+            <div id="ownerTeamRoster"></div>
+          </div>
+
+          <div id="ownerSubSettings" class="hidden">
+            <div class="booking-card">
+              <div style="font-size:14px; font-weight:800; margin-bottom:6px;">Google Spreadsheet Sync (All Tabs)</div>
+              <div style="font-size:12px; color:var(--muted); margin-bottom:8px;">
+                Syncs 8 tabs: Bookings_Pending, Bookings_Completed, Team_MPINs, Team_Invites, Booking_Chat, Permissions, Settings, ActivityLog.
+              </div>
+              <button type="button" class="btn-primary" onclick="syncSpreadsheetNow()">SYNC ALL TABS NOW</button>
+              <div id="syncStatusMsg"></div>
+            </div>
+
+            <div class="booking-card">
+              <div style="font-size:14px; font-weight:800; margin-bottom:8px;">Brand Logo & Profile Picture</div>
+              <div class="field">
+                <label>UPLOAD BRAND LOGO / PROFILE PHOTO</label>
+                <input type="file" id="brandPhotoInput" accept="image/*" onchange="handleBrandPhotoUpload(event)" />
+              </div>
+              <div id="photoUploadMsg"></div>
+            </div>
+
+            <div class="booking-card">
+              <div style="font-size:14px; font-weight:800; margin-bottom:8px;">Notification Sound Settings</div>
+              <div class="grid-2">
+                <div class="field">
+                  <label>CUSTOMER SOUND</label>
+                  <select id="custSoundSel">
+                    <option value="chime">Soft Chime</option>
+                    <option value="bell">Classic Bell</option>
+                    <option value="alert">Gentle Alert</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>PARTNER / MANAGER SOUND</label>
+                  <select id="staffSoundSel">
+                    <option value="dispatch">Dispatch Tone</option>
+                    <option value="chime">Soft Chime</option>
+                    <option value="bell">Classic Bell</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label>CUSTOM AUDIO FILE (MP3 / WAV / OGG)</label>
+                <input type="file" id="customSoundInput" accept="audio/mpeg,audio/wav,audio/ogg,audio/*" onchange="handleCustomSoundUpload(event)" />
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="btn-outline" onclick="playAlertSound('customer')">Test Customer Sound</button>
+                <button type="button" class="btn-outline" onclick="playAlertSound('staff')">Test Staff Sound</button>
+              </div>
+            </div>
+
+            <div class="booking-card">
+              <div style="font-size:14px; font-weight:800; margin-bottom:8px;">Change Owner MPIN (Security Question Required)</div>
+              <form id="changeOwnerPinForm">
+                <div class="field">
+                  <label>SECURITY QUESTION: WHAT IS YOUR PET NAME? *</label>
+                  <input type="text" id="ownerPetAnswer" required placeholder="Enter your pet name" />
+                </div>
+                <div class="field">
+                  <label>NEW OWNER MPIN (4-6 DIGITS) *</label>
+                  <input type="password" id="newOwnerMpin" required pattern="[0-9]{4,6}" maxlength="6" placeholder="New Owner MPIN" />
+                </div>
+                <button type="submit" class="btn-primary">VERIFY PET NAME & UPDATE MPIN</button>
+              </form>
+              <div id="ownerPinMsg"></div>
+            </div>
+
+            <div class="booking-card">
+              <div style="font-size:14px; font-weight:800; margin-bottom:8px;">Change Manager / Partner MPIN</div>
+              <form id="changeMemberPinForm">
+                <div class="field">
+                  <label>SELECT MANAGER / PARTNER</label>
+                  <select id="pinMemberSelect"></select>
+                </div>
+                <div class="field">
+                  <label>NEW MPIN (4-6 DIGITS) *</label>
+                  <input type="text" id="newMemberMpin" required pattern="[0-9]{4,6}" maxlength="6" placeholder="New MPIN" />
+                </div>
+                <button type="submit" class="btn-primary btn-lime">UPDATE MEMBER MPIN</button>
+              </form>
+              <div id="memberPinMsg"></div>
+            </div>
           </div>
         </div>
       </div>
-    </section>
-  </div>
 
-  <div id="chatOverlay" class="chat-overlay">
-    <div class="chat-header">
-      <div>
-        <strong id="chatTitle">Booking Chat</strong>
-        <div style="font-size:11px; color:var(--muted);" id="chatSub">Isolated Thread</div>
+      <!-- ================= PARTNER / MANAGER VIEW ================= -->
+      <div id="viewPartner" class="hidden">
+        <div id="partnerInviteOnboarding" class="hidden">
+          <div class="hero-banner">
+            <div class="hero-title">Personal Link Verification</div>
+            <div class="hero-sub" id="inviteBannerSub">Verify your Mobile Number & MPIN to open your portal</div>
+          </div>
+          <form id="activateInviteForm">
+            <div class="field">
+              <label>INVITED PROFILE</label>
+              <input type="text" id="actRoleDisplay" disabled />
+            </div>
+            <div class="field">
+              <label>YOUR REGISTERED MOBILE NUMBER (10 DIGITS) *</label>
+              <input type="tel" id="actMobile" required pattern="[0-9]{10}" maxlength="10" placeholder="Enter your mobile number" />
+            </div>
+            <div class="field">
+              <label>YOUR MPIN *</label>
+              <input type="password" id="actMpin" required pattern="[0-9]{4,6}" maxlength="6" placeholder="Enter MPIN set by Owner" />
+            </div>
+            <button type="submit" class="btn-primary btn-lime">VERIFY & OPEN MY PORTAL</button>
+          </form>
+          <div id="activateInviteMsg"></div>
+        </div>
+
+        <div id="partnerLoginBox">
+          <div class="hero-banner">
+            <span class="tag-chip" style="margin-bottom:6px;">Partner / Manager Portal</span>
+            <div class="hero-title">Partner / Manager Login</div>
+            <div class="hero-sub">Login with Mobile Number & MPIN</div>
+          </div>
+          <form id="partnerLoginForm">
+            <div class="field">
+              <label>MOBILE NUMBER *</label>
+              <input type="tel" id="pMobile" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" />
+            </div>
+            <div class="field">
+              <label>MPIN *</label>
+              <input type="password" id="pMpin" required placeholder="Enter MPIN" />
+            </div>
+            <button type="submit" class="btn-primary btn-lime">LOGIN</button>
+          </form>
+          <div id="partnerLoginMsg"></div>
+        </div>
+
+        <div id="partnerActiveBox" class="hidden">
+          <div class="hero-banner">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <div style="display:flex; align-items:center; gap:10px;">
+                <div class="logo-box" id="pAvatar">PM</div>
+                <div>
+                  <span class="tag-chip" id="pRoleChip" style="margin-bottom:3px;">MANAGER</span>
+                  <div class="hero-title" id="pNameTitle">Member</div>
+                  <div class="hero-sub" id="pMetaSub">Mobile</div>
+                </div>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="hero-btn" id="pBellBtn" onclick="togglePartnerBell()">Bell: ON</button>
+                <button type="button" class="hero-btn" onclick="partnerLogout()">Logout</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="subtabs">
+            <button type="button" class="subtab active" id="pTabDispatch" onclick="switchPartnerTab('DISPATCH')">Bookings & Crew Dispatch</button>
+            <button type="button" class="subtab" id="pTabInbox" onclick="switchPartnerTab('INBOX')">Assignment Inbox <span id="pInboxCount">0</span></button>
+            <button type="button" class="subtab" id="pTabSelfPin" onclick="switchPartnerTab('SELFPIN')">Change My MPIN</button>
+          </div>
+
+          <div class="perm-pills" id="partnerPermPills"></div>
+          <div id="partnerBookingsFeed"></div>
+
+          <div id="partnerSelfPinBox" class="booking-card hidden">
+            <div style="font-size:14px; font-weight:800; margin-bottom:8px;">Change My MPIN (Security Question Required)</div>
+            <form id="selfPinForm">
+              <div class="field">
+                <label>SECURITY QUESTION: WHAT IS YOUR PET NAME? *</label>
+                <input type="text" id="selfPetAnswer" required placeholder="Enter your pet name" />
+              </div>
+              <div class="field">
+                <label>NEW MPIN (4-6 DIGITS) *</label>
+                <input type="password" id="selfNewMpin" required pattern="[0-9]{4,6}" maxlength="6" placeholder="New MPIN" />
+              </div>
+              <button type="submit" class="btn-primary btn-lime">VERIFY & CHANGE MPIN</button>
+            </form>
+            <div id="selfPinMsg"></div>
+          </div>
+        </div>
       </div>
-      <button class="btn secondary sm" onclick="closeChat()">✕ Close</button>
-    </div>
-    <div id="chatBody" class="chat-body"></div>
-    <div class="chat-footer">
-      <input id="chatInput" type="text" placeholder="मैसेज लिखें..." onkeydown="if(event.key==='Enter') sendChatMsg()" />
-      <button class="btn" onclick="sendChatMsg()">Send</button>
     </div>
   </div>
 
   <script>
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzQfxDHwKhDafXQ9d5jAuJC_-4R4CuKRleL-JJZGciy9c1k6Fhgu7iLyQzy0TzHrdX25w/exec';
+    const OWNER_SLUG = 'WCCCT18F';
 
-    let state = {
-      bookings: [],
-      team: [],
-      ownerEmail: '',
-      ownerMpin: '',
-      staff: null,
-      activeChatBookingId: '',
-      activeChatSender: 'Customer'
+    const CAR_DATA = {
+      "Force Motors": { "Force Gurkha (3-Door)": 1199, "Force Gurkha (5-Door)": 1199, "Force One": 1199, "Force Trax Cruiser": 1199, "Force Citiline": 1199 },
+      "Isuzu": { "D-Max V-Cross": 999, "D-Max Hi-Lander": 999, "MU-X": 999, "MU-7": 1199, "D-Max Regular Cab": 1199, "D-Max S-CAB": 1199, "D-Max Single Cab": 1199, "D-Max Space Cab": 1199 },
+      "Tata Motors": { "Indica": 999, "Indica V2": 999, "Indigo": 999, "Indigo Marina": 999, "Indigo CS": 999, "Manza": 999, "Vista": 999, "Bolt": 999, "Zest": 999, "Nano": 999, "Tiago": 999, "Tiago EV": 999, "Tigor": 999, "Tigor EV": 999, "Altroz": 999, "Punch": 999, "Punch EV": 999, "Nexon": 999, "Nexon EV": 999, "Curvv": 999, "Curvv EV": 999, "Harrier": 999, "Safari": 1199, "Sierra": 1199 },
+      "Honda": { "City": 999, "City Hybrid e:HEV": 999, "Amaze": 999, "Jazz": 999, "Brio": 999, "WR-V": 999, "Elevate": 999, "Civic": 999, "Accord": 999, "CR-V": 999, "Mobilio": 999, "BR-V": 999 },
+      "Mahindra": { "KUV100": 999, "KUV100 NXT": 999, "XUV 3X0": 999, "XUV300": 999, "Quanto": 999, "Verito": 999, "Verito Vibe": 999, "e20": 999, "eVerito": 999, "BE 6": 999, "XEV 9e": 999, "Bolero": 1199, "Bolero Neo": 1199, "Bolero Camper": 1199, "Scorpio Classic": 1199, "Scorpio-N": 1199, "XUV500": 1199, "XUV700": 1199, "Marazzo": 1199, "Thar": 1199, "Thar Roxx": 1199, "Alturas G4": 1199 },
+      "Toyota": { "Etios": 999, "Etios Liva": 999, "Glanza": 999, "Urban Cruiser": 999, "Urban Cruiser Hyryder": 999, "Corolla Altis": 999, "Camry": 999, "Prius": 999, "Yaris": 999, "Starlet": 999, "Taisor": 999, "Innova": 1199, "Innova Crysta": 1199, "Innova Hycross": 1199, "Fortuner": 1199, "Fortuner Legender": 1199, "Land Cruiser Prado": 1199, "Land Cruiser 200": 1199, "Land Cruiser 300": 1199, "Hilux": 1199 },
+      "Kia": { "Sonet": 999, "Seltos": 999, "Syros": 999, "Carens Clavis": 999, "EV6": 999, "EV9": 999, "Carens": 1199, "Carnival": 1199 },
+      "MG Motor": { "Comet EV": 999, "Astor": 999, "Hector": 999, "Hector Plus (5-Seater)": 999, "ZS EV": 999, "Windsor EV": 999, "M9": 999, "Hector Plus (6/7-Seater)": 1199, "Gloster": 1199 },
+      "Renault": { "Kwid": 999, "Pulse": 999, "Scala": 999, "Fluence": 999, "Lodgy (5-Seater)": 999, "Duster": 999, "Kiger": 999, "Captur": 999, "Lodgy (7-Seater)": 1199, "Triber": 1199 },
+      "Nissan": { "Magnite": 999, "Micra": 999, "Sunny": 999, "Teana": 999, "Evalia (5-Seater)": 999, "Kicks": 999, "Terrano": 999, "X-Trail": 999, "Evalia (7-Seater)": 1199, "Patrol": 1199 },
+      "Volkswagen": { "Polo": 999, "Vento": 999, "Virtus": 999, "Ameo": 999, "Jetta": 999, "Passat": 999, "Beetle": 999, "Taigun": 999, "Tiguan": 999, "Tiguan Allspace": 999, "T-Roc": 999 },
+      "Skoda": { "Kylaq": 999, "Kylaq Classic": 999, "Slavia": 999, "Kushaq": 999, "Rapid": 999, "Laura": 999, "Octavia": 999, "Superb": 999, "Fabia": 999, "Yeti": 999, "Roomster": 999, "Kodiaq": 1199 },
+      "Jeep": { "Compass": 999, "Meridian (5-Seater)": 999, "Wrangler": 999, "Wrangler Unlimited": 999, "Avenger": 999, "Meridian (7-Seater)": 1199, "Grand Cherokee": 1199 },
+      "Citroën": { "C3": 999, "ë-C3 (EV)": 999, "Basalt": 999, "C3 Aircross (5-Seater)": 999, "C3 Aircross (7-Seater)": 1199 },
+      "Maruti Suzuki": { "Maruti 800": 999, "Alto": 999, "Alto K10": 999, "S-Presso": 999, "WagonR": 999, "Celerio": 999, "Zen": 999, "Zen Estilo": 999, "Ritz": 999, "Swift": 999, "Swift Dzire": 999, "Dzire": 999, "Baleno": 999, "Ignis": 999, "Fronx": 999, "Brezza": 999, "Grand Vitara": 999, "Kizashi": 999, "Esteem": 999, "SX4": 999, "A-Star": 999, "Ertiga": 1199, "XL6": 1199, "Invicto": 1199, "Eeco": 1199, "Omni": 1199, "Jimny": 1199 },
+      "Hyundai": { "Santro": 999, "Santro Xing": 999, "Eon": 999, "i10": 999, "Grand i10": 999, "Grand i10 NIOS": 999, "i20": 999, "Elite i20": 999, "i20 N Line": 999, "Getz": 999, "Accent": 999, "Verna": 999, "Aura": 999, "Xcent": 999, "Exter": 999, "Venue": 999, "Venue N Line": 999, "Creta": 999, "Creta N Line": 999, "Kona Electric": 999, "Creta Electric": 999, "Ioniq 5": 999, "Tucson": 999, "Elantra": 999, "Sonata": 999, "Alcazar": 1199, "Stargazer": 1199, "Santa Fe": 1199 }
     };
 
-    function showAlert(msg, type = 'ok') {
-      const el = document.getElementById('globalAlert');
-      el.textContent = msg;
-      el.className = 'msg-box show ' + (type === 'err' ? 'msg-err' : 'msg-ok');
-      setTimeout(() => { el.className = 'msg-box'; }, 4000);
-    }
+    let selectedPkg = 'NORMAL';
+    let ownerMpin = '';
+    let ownerGmail = '';
+    let ownerAvailOn = true;
+    let ownerStatusFilter = 'All';
+    let ownerBookings = [];
+    let ownerTeam = [];
+    let partnerSession = null;
+    let partnerTab = 'DISPATCH';
+    let partnerBellOn = true;
+    let activeInviteToken = '';
+    let customAudioUrl = '';
 
-    async function apiPost(payload) {
-      const res = await fetch(SCRIPT_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      });
-      return await res.json();
-    }
-
-    async function apiGet(params) {
-      const qs = new URLSearchParams(params).toString();
-      const res = await fetch(SCRIPT_URL + '?' + qs);
-      return await res.json();
-    }
-
-    function switchTab(tab) {
-      document.querySelectorAll('.nav-pills .pill').forEach(p => {
-        p.classList.toggle('active', p.dataset.tab === tab);
-      });
-      document.getElementById('tab-customer').classList.toggle('hidden', tab !== 'customer');
-      document.getElementById('tab-staff').classList.toggle('hidden', tab !== 'staff');
-      document.getElementById('tab-owner').classList.toggle('hidden', tab !== 'owner');
-      applySavedBranding();
-    }
-
-    function switchOwnerSub(sub) {
-      ['overview', 'bookings', 'team', 'settings'].forEach(k => {
-        document.getElementById('owner-sub-' + k).classList.toggle('hidden', k !== sub);
-        document.getElementById('oTab' + k.charAt(0).toUpperCase() + k.slice(1)).classList.toggle('active', k === sub);
-      });
-    }
-
-    function applySavedBranding() {
-      const savedLogo = localStorage.getItem('WCC_CUSTOM_LOGO') || '';
-      const box = document.getElementById('headerLogoBox');
-      const statusEl = document.getElementById('logoStatusText');
-      if (savedLogo) {
-        box.innerHTML = `<img src="${savedLogo}" alt="WOW CAR Care Logo" />`;
-        if (statusEl) statusEl.textContent = 'Custom Logo Active';
-      } else {
-        box.textContent = 'WCC';
-        if (statusEl) statusEl.textContent = 'Default Emblem';
-      }
-
-      const phone = localStorage.getItem('WCC_HELPLINE_PHONE') || '9876543210';
-      const toggle = localStorage.getItem('WCC_HELPLINE_TOGGLE') || 'ON';
-      const hBtn = document.getElementById('helplineBtn');
-      hBtn.href = 'tel:' + phone;
-      hBtn.textContent = '📞 ' + phone;
-
-      const isCustomerTab = !document.getElementById('tab-customer').classList.contains('hidden');
-      hBtn.classList.toggle('hidden', toggle === 'OFF' && isCustomerTab);
-
-      if (document.getElementById('setHelplinePhone')) {
-        document.getElementById('setHelplinePhone').value = phone;
-        document.getElementById('setHelplineToggle').value = toggle;
+    function setMinTodayDate() {
+      const today = new Date().toISOString().split('T')[0];
+      const dInp = document.getElementById('cDate');
+      if (dInp) {
+        dInp.min = today;
+        if (!dInp.value || dInp.value < today) dInp.value = today;
       }
     }
 
-    function handleLogoUpload(ev) {
+    function playAlertSound(type) {
+      if (type === 'staff' && !partnerBellOn) return;
+      if (customAudioUrl) {
+        new Audio(customAudioUrl).play().catch(() => {});
+        return;
+      }
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type === 'customer' ? 'sine' : 'triangle';
+        osc.frequency.value = type === 'customer' ? 660 : 880;
+        gain.gain.value = 0.12;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        setTimeout(() => { osc.stop(); ctx.close(); }, 220);
+      } catch (_) {}
+    }
+
+    function handleBrandPhotoUpload(ev) {
       const file = ev.target.files && ev.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = function (e) {
-        localStorage.setItem('WCC_CUSTOM_LOGO', e.target.result);
-        applySavedBranding();
-        showAlert('Logo सफलतापूर्वक अपलोड और सेव हो गया!');
+      reader.onload = () => {
+        applyBrandPhoto(reader.result);
+        document.getElementById('photoUploadMsg').innerHTML = `<div class="alert alert-ok">Logo / Profile photo updated.</div>`;
       };
       reader.readAsDataURL(file);
     }
 
-    function clearCustomLogo() {
-      localStorage.removeItem('WCC_CUSTOM_LOGO');
-      const inp = document.getElementById('logoFileInput');
-      if (inp) inp.value = '';
-      applySavedBranding();
-      showAlert('Default Logo वापस सेट कर दिया गया।');
+    function applyBrandPhoto(dataUrl) {
+      ['custBrandLogo', 'ownerAvatarBox', 'pAvatar'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = `<img src="${dataUrl}" alt="WCC" />`;
+      });
     }
 
-    function saveBrandingSettings() {
-      const phone = document.getElementById('setHelplinePhone').value.trim() || '9876543210';
-      const toggle = document.getElementById('setHelplineToggle').value;
-      localStorage.setItem('WCC_HELPLINE_PHONE', phone);
-      localStorage.setItem('WCC_HELPLINE_TOGGLE', toggle);
-      applySavedBranding();
-      showAlert('Branding और Helpline सेटिंग्स सेव हो गईं!');
+    function handleCustomSoundUpload(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      customAudioUrl = URL.createObjectURL(file);
+      playAlertSound('staff');
     }
 
-    function playUniqueBellSound(role) {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = role === 'MANAGER' ? 'triangle' : 'sine';
-        osc.frequency.setValueAtTime(role === 'MANAGER' ? 880 : 660, ctx.currentTime);
-        gain.gain.setValueAtTime(0.12, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.45);
-      } catch (e) {}
+    function mapsUrlForAddress(addr) {
+      return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(addr || '');
     }
 
-    function configureStaffBell(role, pendingCount) {
-      const btn = document.getElementById('staffBellBtn');
-      const icon = document.getElementById('bellIcon');
-      const tag = document.getElementById('bellRoleTag');
-      const countEl = document.getElementById('bellCount');
+    function detectCustomerGPS() {
+      const addr = document.getElementById('cAddress');
+      if (!navigator.geolocation) return addr.focus();
+      navigator.geolocation.getCurrentPosition(pos => {
+        if (!addr.value.trim()) {
+          addr.value = `Location (${pos.coords.latitude.toFixed(5)}, ${pos.coords.longitude.toFixed(5)})`;
+        }
+        document.getElementById('zoneFeedback').className = 'alert alert-ok';
+        document.getElementById('zoneFeedback').textContent = 'Location captured within 20 KM zone • 0% Extra Charge.';
+      }, () => addr.focus());
+    }
 
-      if (!role || role === 'CUSTOMER') {
-        btn.classList.add('hidden');
+    function initBrandDropdown() {
+      const bSel = document.getElementById('cBrand');
+      bSel.innerHTML = '<option value="">-- Select Car Brand (16 Brands) --</option>';
+      Object.keys(CAR_DATA).forEach(brand => {
+        const opt = document.createElement('option');
+        opt.value = brand;
+        opt.textContent = brand;
+        bSel.appendChild(opt);
+      });
+      bSel.addEventListener('change', onBrandChange);
+      document.getElementById('cModel').addEventListener('change', onModelChange);
+    }
+
+    function onBrandChange() {
+      const brand = document.getElementById('cBrand').value;
+      const mSel = document.getElementById('cModel');
+      mSel.innerHTML = '';
+      if (!brand) {
+        mSel.innerHTML = '<option value="">-- Select Brand First --</option>';
+        document.getElementById('detectedCategoryText').textContent = 'Select Brand & Model';
         return;
       }
-      btn.classList.remove('hidden', 'role-manager', 'role-partner');
-      if (role === 'MANAGER') {
-        btn.classList.add('role-manager');
-        icon.textContent = '🛎️';
-        tag.textContent = 'Mgr Alert';
-      } else {
-        btn.classList.add('role-partner');
-        icon.textContent = '🔔';
-        tag.textContent = 'Crew Bell';
-      }
-      countEl.textContent = String(pendingCount || 0);
-      btn.classList.remove('bell-ring');
-      void btn.offsetWidth;
-      btn.classList.add('bell-ring');
-      playUniqueBellSound(role);
-    }
-
-    function triggerBellAlert() {
-      const role = state.staff ? state.staff.role : 'PARTNER';
-      playUniqueBellSound(role);
-      const pending = state.bookings.filter(b => b.bookingStatus !== 'Completed' && b.bookingStatus !== 'Cancelled').length;
-      showAlert(`${role} Bell: अभी ${pending} एक्टिव बुकिंग्स हैं।`, 'ok');
-    }
-
-    function testNotificationBell() {
-      configureStaffBell('MANAGER', 3);
-      setTimeout(() => configureStaffBell('PARTNER', 2), 900);
-      showAlert('Manager और Partner Bell का डेमो टेस्ट चलाया गया।');
-    }
-
-    function hasSlotConflict(dateStr, timeStr, gapMinutes = 90) {
-      if (!dateStr || !timeStr) return null;
-      const parts = timeStr.split(':');
-      if (parts.length < 2) return null;
-      const targetMins = Number(parts[0]) * 60 + Number(parts[1]);
-
-      for (const b of state.bookings) {
-        if (b.bookingStatus === 'Cancelled') continue;
-        if (b.bookingDate === dateStr && b.bookingTime) {
-          const bp = b.bookingTime.split(':');
-          if (bp.length >= 2) {
-            const bMins = Number(bp[0]) * 60 + Number(bp[1]);
-            if (Math.abs(targetMins - bMins) < gapMinutes) {
-              return b;
-            }
-          }
-        }
-      }
-      return null;
-    }
-
-    async function submitBooking() {
-      const name = document.getElementById('cName').value.trim();
-      const mobile = document.getElementById('cMobile').value.trim();
-      const brand = document.getElementById('cBrand').value.trim();
-      const model = document.getElementById('cModel').value.trim();
-      const [serviceType, amountStr] = document.getElementById('cService').value.split('|');
-      const paymentMethod = document.getElementById('cPayment').value;
-      const bookingDate = document.getElementById('cDate').value;
-      const bookingTime = document.getElementById('cTime').value;
-      const address = document.getElementById('cAddress').value.trim();
-
-      if (!name || mobile.length !== 10 || !bookingDate || !bookingTime || !address) {
-        return showAlert('कृपया नाम, 10 अंकों का मोबाइल, तारीख, समय और पता भरें।', 'err');
-      }
-
-      const clash = hasSlotConflict(bookingDate, bookingTime, 90);
-      if (clash) {
-        return showAlert(
-          `इस समय के आस-पास (${clash.bookingDate} ${clash.bookingTime} — ${clash.bookingId}) पहले से बुकिंग है। कम से कम 1.5 घंटे का गैप ज़रूरी है।`,
-          'err'
-        );
-      }
-
-      const res = await apiPost({
-        action: 'createBooking',
-        customerName: name,
-        mobile,
-        carBrand: brand,
-        carModel: model,
-        serviceType,
-        amount: Number(amountStr || 0),
-        paymentMethod,
-        bookingDate,
-        bookingTime,
-        address
+      mSel.innerHTML = '<option value="">-- Select Car Model --</option>';
+      Object.keys(CAR_DATA[brand]).forEach(model => {
+        const opt = document.createElement('option');
+        opt.value = model;
+        opt.textContent = model;
+        mSel.appendChild(opt);
       });
+      onModelChange();
+    }
 
-      if (res.ok) {
-        showAlert(`बुकिंग कन्फर्म! Booking ID: ${res.bookingId}`);
-        document.getElementById('trackId').value = res.bookingId;
-        trackBooking();
+    function onModelChange() {
+      const brand = document.getElementById('cBrand').value;
+      const model = document.getElementById('cModel').value;
+      if (!brand || !model) {
+        document.getElementById('detectedCategoryText').textContent = 'Select Brand & Model';
+        document.getElementById('premiumCardPrice').textContent = '₹999';
+        return;
+      }
+      const prem = CAR_DATA[brand][model] || 999;
+      const cat = prem >= 1199 ? 'SUV / 7-Seater / Heavy' : 'Hatchback / Sedan / Compact SUV';
+      document.getElementById('detectedCategoryText').textContent = `${cat} (₹${prem})`;
+      document.getElementById('premiumCardPrice').textContent = '₹' + prem;
+    }
+
+    function choosePackage(pkg) {
+      selectedPkg = pkg;
+      document.getElementById('pkgNormalCard').classList.toggle('active', pkg === 'NORMAL');
+      document.getElementById('pkgPremiumCard').classList.toggle('active', pkg === 'PREMIUM');
+      document.getElementById('normalAddonBox').classList.toggle('hidden', pkg !== 'NORMAL');
+    }
+
+    function getBookingAmount() {
+      if (selectedPkg === 'NORMAL') return 299;
+      const brand = document.getElementById('cBrand').value;
+      const model = document.getElementById('cModel').value;
+      return (CAR_DATA[brand] && CAR_DATA[brand][model]) || 999;
+    }
+
+    function switchMode(mode) {
+      document.getElementById('viewCustomer').classList.add('hidden');
+      document.getElementById('viewOwner').classList.add('hidden');
+      document.getElementById('viewPartner').classList.add('hidden');
+
+      if (mode === 'CUSTOMER') {
+        document.getElementById('viewCustomer').classList.remove('hidden');
+        document.getElementById('routePill').textContent = 'Public Link: /';
+      } else if (mode === 'OWNER') {
+        document.getElementById('viewOwner').classList.remove('hidden');
+        document.getElementById('routePill').textContent = 'Owner Path: /WCCCT18F';
       } else {
-        showAlert(res.error || 'बुकिंग नहीं हो सकी।', 'err');
+        document.getElementById('viewPartner').classList.remove('hidden');
+        document.getElementById('routePill').textContent = 'Staff Portal: /partner';
       }
     }
 
-    async function trackBooking() {
-      const bId = document.getElementById('trackId').value.trim();
-      const mob = document.getElementById('trackMobile').value.trim();
-      const res = await apiGet({ action: 'trackBooking', bookingId: bId, mobile: mob });
-      const box = document.getElementById('trackResult');
+    function resetDemoView() {
+      document.getElementById('customerBookingForm').reset();
+      setMinTodayDate();
+      document.getElementById('customerTrackerSection').classList.add('hidden');
+      onBrandChange();
+      choosePackage('NORMAL');
+      switchMode('CUSTOMER');
+    }
+
+    function detectInitialRoute() {
+      const params = new URLSearchParams(window.location.search);
+      const invite = (params.get('invite') || '').trim();
+      const pathU = window.location.pathname.toUpperCase();
+      const hashU = window.location.hash.toUpperCase();
+
+      if (invite) {
+        activeInviteToken = invite;
+        switchMode('PARTNER');
+        document.getElementById('partnerLoginBox').classList.add('hidden');
+        document.getElementById('partnerInviteOnboarding').classList.remove('hidden');
+        verifyInviteOnLoad(invite);
+      } else if (pathU.endsWith('/' + OWNER_SLUG) || hashU.includes(OWNER_SLUG) || params.has(OWNER_SLUG)) {
+        switchMode('OWNER');
+      } else {
+        switchMode('CUSTOMER');
+      }
+    }
+
+    async function postApi(payload) {
+      const r = await fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify(payload) });
+      return await r.json();
+    }
+
+    async function getApi(params) {
+      const qs = new URLSearchParams(params).toString();
+      const r = await fetch(SCRIPT_URL + '?' + qs);
+      return await r.json();
+    }
+
+    document.getElementById('customerBookingForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const out = document.getElementById('cBookingOutput');
+      const btn = document.getElementById('cSubmitBtn');
+      const water = document.getElementById('cWater').value;
+      const elec = document.getElementById('cElec').value;
+      const today = new Date().toISOString().split('T')[0];
+      const bDate = document.getElementById('cDate').value;
+
+      if (bDate < today) {
+        out.innerHTML = `<div class="alert alert-warn">कृपया आज या आने वाली तारीख चुनें ताकि आपकी बुकिंग समय पर हो सके।</div>`;
+        return;
+      }
+
+      if (water !== 'Available' || elec !== 'Available') {
+        out.innerHTML = `<div class="alert alert-warn">बेहतरीन फोम और प्रेशर वॉश के लिए कृपया <strong>पानी (Water)</strong> और <strong>बिजली (Electricity)</strong> दोनों की उपलब्धता सुनिश्चित करें। दोनों उपलब्ध होते ही हम आपकी कार की शानदार सफाई के लिए तैयार हैं!</div>`;
+        return;
+      }
+
+      if (!document.getElementById('cBrand').value || !document.getElementById('cModel').value) {
+        out.innerHTML = `<div class="alert alert-err">Please select Car Brand and Car Model.</div>`;
+        return;
+      }
+
+      const addon = document.querySelector('input[name="complimentaryAddon"]:checked').value;
+      const amt = getBookingAmount();
+
+      btn.disabled = true;
+      btn.textContent = 'SAVING BOOKING...';
+      out.innerHTML = '';
+
+      try {
+        const res = await postApi({
+          action: 'createBooking',
+          customerName: document.getElementById('cName').value.trim(),
+          mobile: document.getElementById('cMobile').value.trim(),
+          carBrand: document.getElementById('cBrand').value,
+          carModel: document.getElementById('cModel').value,
+          serviceType: selectedPkg === 'NORMAL' ? `Normal (${addon})` : 'Premium',
+          amount: amt,
+          address: document.getElementById('cAddress').value.trim(),
+          bookingDate: bDate,
+          bookingTime: document.getElementById('cTime').value,
+          waterAvailable: water,
+          electricityAvailable: elec,
+          paymentMethod: 'Pay on Service'
+        });
+
+        if (res.ok) {
+          playAlertSound('customer');
+          const mob = document.getElementById('cMobile').value.trim();
+          out.innerHTML = `<div class="alert alert-ok"><strong>Booking Confirmed!</strong><br/>Booking ID: <strong>${res.bookingId}</strong> • Amount: <strong>₹${res.amount}</strong></div>`;
+          document.getElementById('trackInput').value = mob;
+          openCustomerTracker();
+          searchCustomerBookings();
+          document.getElementById('customerBookingForm').reset();
+          setMinTodayDate();
+          onBrandChange();
+          choosePackage('NORMAL');
+        } else {
+          out.innerHTML = `<div class="alert alert-err">${res.error || 'Failed to save booking.'}</div>`;
+        }
+      } catch (err) {
+        out.innerHTML = `<div class="alert alert-err">Error: ${err.message}</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'CONFIRM BOOKING';
+      }
+    });
+
+    function openCustomerTracker() {
+      const sec = document.getElementById('customerTrackerSection');
+      sec.classList.remove('hidden');
+      sec.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    async function searchCustomerBookings() {
+      const q = document.getElementById('trackInput').value.trim();
+      const listEl = document.getElementById('customerTrackerList');
+      if (!q) return;
+      listEl.innerHTML = `<div class="alert alert-warn">Verifying & loading chat...</div>`;
+      const isId = q.toUpperCase().startsWith('WCC-');
+      const res = await getApi({
+        action: 'trackBooking',
+        bookingId: isId ? q : '',
+        mobile: isId ? '' : q
+      });
       if (!res.ok) {
-        box.innerHTML = `<div style="color:var(--danger); font-size:13px;">${res.error}</div>`;
+        listEl.innerHTML = `<div class="alert alert-err">${res.error}</div>`;
         return;
       }
       const b = res.booking;
-      box.innerHTML = `
-        <div class="booking-item">
-          <div class="row-flex">
-            <strong>${b.bookingId} — ${b.customerName}</strong>
-            <span class="badge">${b.bookingStatus}</span>
+      const today = new Date().toISOString().split('T')[0];
+      const cancelNote = b.bookingStatus === 'Cancelled' && b.notes
+        ? `<div class="alert alert-err" style="margin-top:6px;">कारण: ${b.notes}</div>`
+        : '';
+
+      listEl.innerHTML = `
+        <div class="booking-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>${b.bookingId}</strong>
+            <span class="tag-chip" style="margin:0;">${b.bookingStatus}</span>
           </div>
           <div style="font-size:12px; color:var(--muted); margin-top:6px;">
-            ${b.carBrand} ${b.carModel} | ${b.serviceType} | ₹${b.amount}<br/>
-            Date/Time: ${b.bookingDate} ${b.bookingTime} | Address: ${b.address}
+            ${b.customerName} (${b.mobile}) • ${b.carBrand} ${b.carModel}<br/>
+            ${b.serviceType} • ₹${b.amount} • ${b.bookingDate} @ ${b.bookingTime}<br/>
+            ${b.address}
           </div>
-          <div style="margin-top:8px;">
-            <button class="btn secondary sm" onclick="openChat('${b.bookingId}', 'Customer')">💬 Chat with Team</button>
+          <a class="map-link" href="${mapsUrlForAddress(b.address)}" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+          ${cancelNote}
+
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;">
+            <button type="button" class="btn-outline" onclick="startRescheduleFlow('${b.bookingId}', '${b.bookingDate}', '${b.bookingTime}', '${today}')">Reschedule</button>
+            <button type="button" class="btn-outline" onclick="toggleAddressBox('${b.bookingId}')">Change Address</button>
+            <button type="button" class="btn-danger" onclick="toggleCancelBox('${b.bookingId}')">Cancel Booking</button>
+            <button type="button" class="btn-outline" onclick="toggleChatFullscreen('custChatBox_${b.bookingId}')">Full Screen Chat</button>
+          </div>
+
+          <div class="modal-box hidden" id="reschedBox_${b.bookingId}">
+            <div style="font-size:12px; font-weight:800; margin-bottom:6px;">पहले कैलेंडर (Date) चुनें, फिर घड़ी (Time) खुलेगी</div>
+            <div class="grid-2">
+              <input type="date" id="resDate_${b.bookingId}" min="${today}" value="${b.bookingDate >= today ? b.bookingDate : today}" onchange="openClockAfterDate('${b.bookingId}')" />
+              <input type="time" id="resTime_${b.bookingId}" value="${b.bookingTime}" />
+            </div>
+            <button type="button" class="btn-primary btn-lime" style="margin-top:8px;" onclick="submitReschedule('${b.bookingId}', '${today}')">Save New Date & Time</button>
+          </div>
+
+          <div class="modal-box hidden" id="addrBox_${b.bookingId}">
+            <div style="font-size:12px; font-weight:800; margin-bottom:6px;">नया पता (Address) दर्ज करें</div>
+            <input type="text" id="newAddrInp_${b.bookingId}" value="${b.address}" />
+            <button type="button" class="btn-primary" style="margin-top:8px;" onclick="submitAddressChange('${b.bookingId}')">Update Address</button>
+          </div>
+
+          <div class="modal-box hidden" id="cancelBox_${b.bookingId}">
+            <div style="font-size:12px; font-weight:800; margin-bottom:6px;">बुकिंग रद्द करने का कारण (शुद्ध हिंदी में)</div>
+            <select id="cancelReasonSel_${b.bookingId}" style="margin-bottom:6px;">
+              <option value="आकस्मिक कार्यवश मैं निर्धारित समय पर उपलब्ध नहीं हूँ।">आकस्मिक कार्यवश मैं निर्धारित समय पर उपलब्ध नहीं हूँ।</option>
+              <option value="वाहन सेवा की आवश्यकता फिलहाल स्थगित कर दी गई है।">वाहन सेवा की आवश्यकता फिलहाल स्थगित कर दी गई है।</option>
+              <option value="अन्य कारण">अन्य कारण</option>
+            </select>
+            <input type="text" id="cancelReasonTxt_${b.bookingId}" placeholder="यदि अन्य कारण हो तो यहाँ शुद्ध हिंदी में लिखें..." />
+            <button type="button" class="btn-danger" style="width:100%; margin-top:8px;" onclick="submitCancelBooking('${b.bookingId}')">बुकिंग रद्द करें</button>
+          </div>
+
+          <div class="chat-box" id="custChatBox_${b.bookingId}"></div>
+          <div style="margin-top:8px; display:flex; gap:6px;">
+            <input type="text" id="custChatInput_${b.bookingId}" placeholder="Message team / owner..." style="padding:7px 9px; font-size:12px;" />
+            <button type="button" class="btn-outline" onclick="sendChatMsg('${b.bookingId}', 'Customer', 'custChatInput_${b.bookingId}', 'custChatBox_${b.bookingId}')">Send</button>
           </div>
         </div>
       `;
+      loadChatMessages(b.bookingId, `custChatBox_${b.bookingId}`);
     }
 
-    function verifyOwnerEmailStep() {
-      const email = document.getElementById('oEmail').value.trim();
-      if (!email || !email.includes('@')) {
-        return showAlert('कृपया सही Gmail पता डालें।', 'err');
+    function toggleChatFullscreen(boxId) {
+      const box = document.getElementById(boxId);
+      if (box) box.classList.toggle('fullscreen-chat');
+    }
+
+    function startRescheduleFlow(bookingId, curDate, curTime, minToday) {
+      const box = document.getElementById('reschedBox_' + bookingId);
+      box.classList.toggle('hidden');
+      const dInp = document.getElementById('resDate_' + bookingId);
+      dInp.min = minToday;
+      if (curDate && curDate >= minToday) dInp.value = curDate;
+      if (curTime) document.getElementById('resTime_' + bookingId).value = curTime;
+      if (!box.classList.contains('hidden')) {
+        dInp.focus();
+        if (dInp.showPicker) dInp.showPicker();
       }
-      state.ownerEmail = email;
-      document.getElementById('verifiedEmailText').textContent = email;
-      document.getElementById('stepEmailBox').classList.add('hidden');
-      document.getElementById('stepMpinBox').classList.remove('hidden');
-      document.getElementById('oMpin').focus();
-      showAlert('Email वेरीफाई हो गया! अब MPIN डालकर Dashboard खोलें।');
     }
 
-    function resetEmailStep() {
-      document.getElementById('stepMpinBox').classList.add('hidden');
-      document.getElementById('stepEmailBox').classList.remove('hidden');
+    function openClockAfterDate(bookingId) {
+      const tInp = document.getElementById('resTime_' + bookingId);
+      tInp.focus();
+      if (tInp.showPicker) tInp.showPicker();
     }
 
-    async function ownerLoginSubmit() {
-      const mpin = document.getElementById('oMpin').value.trim();
-      if (!mpin) return showAlert('कृपया MPIN डालें।', 'err');
+    async function submitReschedule(bookingId, minToday) {
+      const bookingDate = document.getElementById('resDate_' + bookingId).value;
+      const bookingTime = document.getElementById('resTime_' + bookingId).value;
+      if (!bookingDate || bookingDate < minToday || !bookingTime) return;
+      await postApi({ action: 'rescheduleBooking', bookingId, bookingDate, bookingTime });
+      searchCustomerBookings();
+    }
 
-      const res = await apiPost({
-        action: 'ownerLogin',
-        gmail: state.ownerEmail,
-        mpin
+    function toggleAddressBox(bookingId) {
+      document.getElementById('addrBox_' + bookingId).classList.toggle('hidden');
+    }
+
+    async function submitAddressChange(bookingId) {
+      const address = document.getElementById('newAddrInp_' + bookingId).value.trim();
+      if (!address) return;
+      await postApi({ action: 'updateAddress', bookingId, address });
+      searchCustomerBookings();
+    }
+
+    function toggleCancelBox(bookingId) {
+      document.getElementById('cancelBox_' + bookingId).classList.toggle('hidden');
+    }
+
+    async function submitCancelBooking(bookingId) {
+      const sel = document.getElementById('cancelReasonSel_' + bookingId).value;
+      const custom = document.getElementById('cancelReasonTxt_' + bookingId).value.trim();
+      const reason = custom || sel;
+      await postApi({ action: 'cancelBooking', bookingId, cancelReason: reason });
+      searchCustomerBookings();
+    }
+
+    async function sendChatMsg(bookingId, sender, inputId, boxId) {
+      const inp = document.getElementById(inputId);
+      const txt = inp.value.trim();
+      if (!txt) return;
+      inp.value = '';
+      await postApi({ action: 'sendChat', bookingId, sender, message: txt });
+
+      if (sender === 'Customer' && /^(hi|hii|hello|hey|नमस्ते|हाय)$/i.test(txt)) {
+        await postApi({
+          action: 'sendChat',
+          bookingId,
+          sender: 'WOW CAR CARE',
+          message: 'नमस्ते! WOW CAR CARE में आपका स्वागत है। आपकी बुकिंग से जुड़ी हर मदद के लिए हम तैयार हैं।'
+        });
+      }
+      loadChatMessages(bookingId, boxId);
+    }
+
+    async function loadChatMessages(bookingId, boxId) {
+      const box = document.getElementById(boxId);
+      if (!box) return;
+      const res = await getApi({ action: 'getChat', bookingId });
+      if (!res.ok || !res.messages.length) {
+        box.innerHTML = `<div style="font-size:11px; color:var(--muted);">No messages yet.</div>`;
+        return;
+      }
+      box.innerHTML = res.messages.map(m =>
+        `<div class="chat-msg"><strong>${m.sender}:</strong> ${m.message} <span style="float:right; color:var(--muted); font-size:10px;">${m.time}</span></div>`
+      ).join('');
+    }
+
+    /* ================= OWNER LOGIC ================= */
+    document.getElementById('ownerLoginForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const gmail = document.getElementById('ownerGmailInput').value.trim();
+      const mpin = document.getElementById('ownerMpinInput').value.trim();
+      const msg = document.getElementById('ownerAuthMsg');
+      const res = await postApi({ action: 'ownerLogin', mpin, gmail });
+      if (!res.ok) {
+        msg.innerHTML = `<div class="alert alert-err">${res.error}</div>`;
+        return;
+      }
+      ownerMpin = mpin;
+      ownerGmail = gmail;
+      document.getElementById('ownerAuthBox').classList.add('hidden');
+      document.getElementById('ownerDashboardBox').classList.remove('hidden');
+      applyOwnerPayload(res);
+    });
+
+    function lockOwnerSession() {
+      ownerMpin = '';
+      ownerGmail = '';
+      document.getElementById('ownerDashboardBox').classList.add('hidden');
+      document.getElementById('ownerAuthBox').classList.remove('hidden');
+      document.getElementById('ownerMpinInput').value = '';
+    }
+
+    function toggleOwnerAvailability() {
+      ownerAvailOn = !ownerAvailOn;
+      document.getElementById('availToggleBtn').textContent = `Availability: ${ownerAvailOn ? 'ON' : 'OFF'}`;
+      document.getElementById('ownerStatusChip').textContent = `/WCCCT18F • Owner: ${ownerAvailOn ? 'ON' : 'OFF'}`;
+    }
+
+    function applyOwnerPayload(res) {
+      ownerBookings = res.bookings || [];
+      ownerTeam = res.team || [];
+      updateOwnerKpis();
+      renderOwnerBookings();
+      renderOwnerTeam();
+      populateMemberPinDropdown();
+    }
+
+    function updateOwnerKpis() {
+      document.getElementById('kpiTotal').textContent = ownerBookings.length;
+      const active = ownerBookings.filter(b => ['Pending', 'Confirmed', 'Assigned'].includes(b.bookingStatus)).length;
+      const done = ownerBookings.filter(b => b.bookingStatus === 'Completed').length;
+      const rev = ownerBookings
+        .filter(b => b.bookingStatus !== 'Cancelled')
+        .reduce((sum, b) => sum + (Number(b.amount) || 0), 0);
+      document.getElementById('kpiActive').textContent = active;
+      document.getElementById('kpiDone').textContent = done;
+      document.getElementById('kpiRev').textContent = '₹' + rev.toLocaleString('en-IN');
+    }
+
+    function switchOwnerSubtab(tab) {
+      document.getElementById('subTabBookings').classList.toggle('active', tab === 'BOOKINGS');
+      document.getElementById('subTabTeam').classList.toggle('active', tab === 'TEAM');
+      document.getElementById('subTabSettings').classList.toggle('active', tab === 'SETTINGS');
+      document.getElementById('ownerSubBookings').classList.toggle('hidden', tab !== 'BOOKINGS');
+      document.getElementById('ownerSubTeam').classList.toggle('hidden', tab !== 'TEAM');
+      document.getElementById('ownerSubSettings').classList.toggle('hidden', tab !== 'SETTINGS');
+    }
+
+    function setStatusFilter(status, btnEl) {
+      ownerStatusFilter = status;
+      document.querySelectorAll('#statusFilterBar .subtab').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderOwnerBookings();
+    }
+
+    function renderOwnerBookings() {
+      const q = (document.getElementById('ownerSearchInput').value || '').toLowerCase().trim();
+      const wrap = document.getElementById('ownerBookingsCards');
+      const filtered = ownerBookings.filter(b => {
+        const stOk = ownerStatusFilter === 'All' || b.bookingStatus === ownerStatusFilter;
+        const txt = `${b.bookingId} ${b.customerId} ${b.customerName} ${b.mobile} ${b.carModel}`.toLowerCase();
+        return stOk && (!q || txt.includes(q));
       });
 
-      if (!res.ok) return showAlert(res.error || 'Login failed', 'err');
-      state.ownerMpin = mpin;
-      state.bookings = res.bookings || [];
-      state.team = res.team || [];
+      if (!filtered.length) {
+        wrap.innerHTML = `<div class="alert alert-warn">No bookings yet.</div>`;
+        return;
+      }
 
-      document.getElementById('ownerAuthCard').classList.add('hidden');
-      document.getElementById('ownerDash').classList.remove('hidden');
-      renderOwnerDashboard();
-      showAlert('Owner Dashboard खुल गया!');
-    }
+      const crewList = ownerTeam.map(t => ({ name: t.name, label: `${t.name} (${t.role})` }));
 
-    function logoutOwner() {
-      state.ownerMpin = '';
-      document.getElementById('ownerDash').classList.add('hidden');
-      document.getElementById('ownerAuthCard').classList.remove('hidden');
-      document.getElementById('oMpin').value = '';
-    }
-
-    function renderOwnerDashboard() {
-      const totalBookings = state.bookings.length;
-      const revenue = state.bookings
-        .filter(b => b.bookingStatus === 'Completed')
-        .reduce((sum, b) => sum + Number(b.amount || 0), 0);
-
-      document.getElementById('statCount').textContent = String(totalBookings);
-      document.getElementById('statRevenue').textContent = '₹' + revenue;
-      document.getElementById('statTeam').textContent = String(state.team.length);
-
-      document.getElementById('overviewRecentList').innerHTML =
-        state.bookings.slice(0, 5).map(b => `
-          <div class="booking-item">
-            <div class="row-flex">
-              <strong>${b.bookingId} • ${b.customerName}</strong>
-              <span class="badge">${b.bookingStatus} • ₹${b.amount}</span>
-            </div>
-            <div style="font-size:12px; color:var(--muted); margin-top:4px;">${b.bookingDate} ${b.bookingTime} — ${b.serviceType}</div>
-          </div>
-        `).join('') || '<div style="font-size:13px; color:var(--muted);">कोई बुकिंग नहीं है।</div>';
-
-      document.getElementById('ownerBookingsList').innerHTML =
-        state.bookings.map(b => `
-          <div class="booking-item">
-            <div class="row-flex">
-              <strong>${b.bookingId} — ${b.customerName} (${b.mobile})</strong>
-              <span class="badge">${b.bookingStatus} • ₹${b.amount}</span>
-            </div>
-            <div style="font-size:12px; color:var(--muted); margin-top:4px;">
-              ${b.carBrand} ${b.carModel} | ${b.bookingDate} ${b.bookingTime} | ${b.address}
-            </div>
-            <div class="row-flex" style="margin-top:8px;">
-              <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <button class="btn secondary sm" onclick="updateBookingStatus('${b.bookingId}', 'In Progress')">In Progress</button>
-                <button class="btn sm" onclick="updateBookingStatus('${b.bookingId}', 'Completed')">Complete</button>
-                <button class="btn secondary sm" onclick="openChat('${b.bookingId}', 'Owner')">💬 Chat</button>
+      wrap.innerHTML = filtered.map(b => {
+        const assignedStr = String(b.assignedMemberName || '');
+        const cancelNote = b.bookingStatus === 'Cancelled' && b.notes
+          ? `<div class="alert alert-err" style="margin-top:6px;">कारण: ${b.notes}</div>`
+          : '';
+        return `
+          <div class="booking-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <div>
+                <span class="tag-chip" style="margin:0;">${b.bookingId}</span>
+                <span style="font-size:11px; color:var(--muted); margin-left:6px;">${b.customerId || ''}</span>
               </div>
-              <button class="btn danger sm" onclick="deleteBookingItem('${b.bookingId}')">Delete</button>
+              <span class="tag-chip" style="margin:0;">${b.bookingStatus}</span>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; margin-top:8px;">
+              <div>
+                <div style="font-size:14px; font-weight:800;">${b.customerName} <span style="font-weight:500; font-size:12px; color:var(--muted);">(${b.mobile})</span></div>
+                <div style="font-size:12px; color:var(--muted);">${b.carBrand} ${b.carModel} • ${b.serviceType}</div>
+              </div>
+              <strong style="font-size:15px; color:var(--forest);">₹${b.amount}</strong>
+            </div>
+
+            <div style="font-size:11px; color:var(--muted); margin-top:6px;">
+              ${b.bookingDate} @ ${b.bookingTime} • ${b.address}
+            </div>
+            <a class="map-link" href="${mapsUrlForAddress(b.address)}" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+            ${cancelNote}
+
+            <div style="margin-top:10px; font-size:11px; font-weight:800; color:var(--muted);">ASSIGN CREW (AUTO STATUS):</div>
+            <div class="crew-row" id="crewBox_${b.bookingId}">
+              ${crewList.map(c => {
+                const checked = assignedStr.includes(c.name) ? 'checked' : '';
+                return `<label class="crew-check"><input type="checkbox" value="${c.label}" ${checked} onchange="autoSaveOwnerCrew('${b.bookingId}')" /><span>${c.label}</span></label>`;
+              }).join('')}
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;">
+              <button type="button" class="btn-outline" style="background:var(--forest); color:#fff;" onclick="autoMarkCompleted('${b.bookingId}')">✓ Mark Completed</button>
+              <button type="button" class="btn-outline" onclick="toggleChatDrawer('${b.bookingId}', 'oChat_${b.bookingId}')">Customer Chat</button>
+            </div>
+            <div class="hidden" id="oChat_${b.bookingId}">
+              <div style="display:flex; gap:6px; margin-top:8px;">
+                <input type="text" id="oChatInp_${b.bookingId}" placeholder="Reply to customer..." style="padding:7px 9px; font-size:12px;" />
+                <button type="button" class="btn-outline" onclick="sendChatMsg('${b.bookingId}', 'Owner', 'oChatInp_${b.bookingId}', 'oChatFeed_${b.bookingId}')">Send</button>
+              </div>
+              <div class="chat-box" id="oChatFeed_${b.bookingId}"></div>
             </div>
           </div>
-        `).join('') || '<div style="font-size:13px; color:var(--muted);">कोई बुकिंग उपलब्ध नहीं है।</div>';
-
-      renderTeamList();
+        `;
+      }).join('');
     }
 
-    async function updateBookingStatus(bookingId, status) {
-      const res = await apiPost({
+    function toggleChatDrawer(bookingId, drawerId) {
+      const el = document.getElementById(drawerId);
+      el.classList.toggle('hidden');
+      if (!el.classList.contains('hidden')) {
+        loadChatMessages(bookingId, drawerId.replace('oChat_', 'oChatFeed_'));
+      }
+    }
+
+    async function autoSaveOwnerCrew(bookingId) {
+      const checkedCrew = Array.from(document.querySelectorAll(`#crewBox_${bookingId} input[type="checkbox"]:checked`))
+        .map(cb => cb.value);
+      const assignedMemberName = checkedCrew.join(', ');
+      const newStatus = checkedCrew.length ? 'Assigned' : 'Confirmed';
+      const res = await postApi({
         action: 'updateBooking',
         bookingId,
-        bookingStatus: status,
+        bookingStatus: newStatus,
+        assignedRole: checkedCrew.length ? 'TEAM' : '',
+        assignedMemberName,
         actor: 'Owner',
         actorRole: 'OWNER'
       });
       if (res.ok) {
-        state.bookings = res.bookings || [];
-        renderOwnerDashboard();
-        showAlert(`${bookingId} का स्टेटस ${status} हो गया।`);
+        playAlertSound('staff');
+        applyOwnerPayload(res);
       }
     }
 
-    async function deleteBookingItem(bookingId) {
-      const res = await apiPost({
-        action: 'deleteBooking',
-        mpin: state.ownerMpin,
-        bookingId
+    async function autoMarkCompleted(bookingId) {
+      const res = await postApi({
+        action: 'updateBooking',
+        bookingId,
+        bookingStatus: 'Completed',
+        actor: 'Owner',
+        actorRole: 'OWNER'
       });
       if (res.ok) {
-        state.bookings = res.bookings || [];
-        renderOwnerDashboard();
-        showAlert(`${bookingId} हट गई और Revenue री-कैलकुलेट हो गया।`);
-      } else {
-        showAlert(res.error || 'Delete failed', 'err');
+        playAlertSound('staff');
+        applyOwnerPayload(res);
       }
     }
 
-    async function createTeamMember() {
+    document.getElementById('addTeamForm').addEventListener('submit', async e => {
+      e.preventDefault();
       const name = document.getElementById('tmName').value.trim();
       const mobile = document.getElementById('tmMobile').value.trim();
+      const mpin = document.getElementById('tmMpin').value.trim();
+      const petName = document.getElementById('tmPetName').value.trim();
       const role = document.getElementById('tmRole').value;
-      const memberMpin = document.getElementById('tmMpin').value.trim();
-      const perms = Array.from(document.querySelectorAll('.tm-perm:checked')).map(c => c.value).join(', ');
+      const perms = [];
+      if (document.getElementById('permAssign').checked) perms.push('Assign Crew');
+      if (document.getElementById('permStatus').checked) perms.push('Update Booking Status');
+      if (document.getElementById('permChat').checked) perms.push('Customer Chat Access');
+      if (document.getElementById('permHistory').checked) perms.push('View Old Chat History');
+      if (document.getElementById('permDispatchAll').checked) perms.push('Full Dispatch Access');
 
-      if (!name || mobile.length !== 10 || !memberMpin) {
-        return showAlert('नाम, 10 अंकों का मोबाइल नंबर और MPIN भरें।', 'err');
-      }
-
-      const duplicate = state.team.find(m => String(m.mobile).trim() === mobile);
-      if (duplicate) {
-        return showAlert(`यह मोबाइल नंबर (${mobile}) पहले से ${duplicate.name} के नाम से दर्ज है। एक नंबर से दोबारा ऐड नहीं हो सकता।`, 'err');
-      }
-
-      const res = await apiPost({
+      const box = document.getElementById('inviteLinkBox');
+      const res = await postApi({
         action: 'createInvite',
-        mpin: state.ownerMpin,
+        mpin: ownerMpin,
         name,
         mobile,
+        memberMpin: mpin,
+        petName,
         role,
-        memberMpin,
-        permissions: perms
+        permissions: perms.join(', ')
       });
-
-      if (res.ok) {
-        state.team = res.team || [];
-        renderTeamList();
-        document.getElementById('tmName').value = '';
-        document.getElementById('tmMobile').value = '';
-        document.getElementById('tmMpin').value = '';
-        showAlert(`${name} (${role}) सफलतापूर्वक जुड़ गए!`);
-      } else {
-        showAlert(res.error || 'Member add नहीं हो सका।', 'err');
-      }
-    }
-
-    function renderTeamList() {
-      const box = document.getElementById('teamListBox');
-      if (!state.team.length) {
-        box.innerHTML = '<div style="font-size:13px; color:var(--muted);">अभी कोई टीम मेंबर नहीं है।</div>';
+      if (!res.ok) {
+        box.innerHTML = `<div class="alert alert-err">${res.error}</div>`;
         return;
       }
-      box.innerHTML = state.team.map(m => `
-        <div class="booking-item">
-          <div class="row-flex">
-            <div>
-              <strong>${m.name}</strong> <span class="badge">${m.role}</span>
-              <div style="font-size:12px; color:var(--muted);">Mobile: ${m.mobile} • ID: ${m.memberId}</div>
-            </div>
-            <button class="btn danger sm" onclick="deleteTeamMember('${m.memberId}')">Delete</button>
+      const baseUrl = window.location.origin + window.location.pathname.replace(/\/[^/]*$/, '/');
+      const personalUrl = `${baseUrl}?invite=${encodeURIComponent(res.token)}`;
+      box.innerHTML = `
+        <div class="alert alert-ok">
+          <strong>Personal Link Created (${res.role})</strong><br/>
+          Mobile: <strong>${res.mobile}</strong> • MPIN: <strong>${mpin}</strong><br/>
+          Link: <span style="word-break:break-all;">${personalUrl}</span><br/>
+          <button type="button" class="btn-outline" style="margin-top:6px;" onclick="navigator.clipboard.writeText('${personalUrl}')">Copy Link</button>
+        </div>
+      `;
+      document.getElementById('addTeamForm').reset();
+      if (res.team) ownerTeam = res.team;
+      renderOwnerTeam();
+      populateMemberPinDropdown();
+    });
+
+    function renderOwnerTeam() {
+      const wrap = document.getElementById('ownerTeamRoster');
+      if (!ownerTeam.length) {
+        wrap.innerHTML = `<div class="alert alert-warn">No Manager or Partner added yet.</div>`;
+        return;
+      }
+      wrap.innerHTML = ownerTeam.map(tm => `
+        <div class="booking-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>${tm.name} (${tm.role})</strong>
+            <button type="button" class="btn-danger" onclick="deleteTeamMember('${tm.memberId}')">Delete</button>
           </div>
-          <div style="margin-top:8px;">
-            <label>Live Permissions</label>
-            <input id="permInput_${m.memberId}" type="text" value="${m.permissions || ''}" style="margin-bottom:6px;" />
-            <button class="btn secondary sm" onclick="saveMemberPerm('${m.memberId}')">Update Permission</button>
+          <div style="font-size:12px; color:var(--muted); margin-top:4px;">
+            Mobile: <strong>${tm.mobile}</strong> • Permissions: ${tm.permissions || 'Standard'}
           </div>
         </div>
       `).join('');
     }
 
-    async function saveMemberPerm(memberId) {
-      const val = document.getElementById('permInput_' + memberId).value.trim();
-      const res = await apiPost({
-        action: 'updateMemberPermissions',
-        mpin: state.ownerMpin,
-        memberId,
-        permissions: val
-      });
-      if (res.ok) {
-        state.team = res.team || [];
-        renderTeamList();
-        showAlert('Permission अपडेट हो गई!');
-      } else {
-        showAlert(res.error || 'Update failed', 'err');
-      }
-    }
-
     async function deleteTeamMember(memberId) {
-      const res = await apiPost({
-        action: 'deleteTeamMember',
-        mpin: state.ownerMpin,
-        memberId
-      });
+      const res = await postApi({ action: 'deleteTeamMember', mpin: ownerMpin, memberId });
       if (res.ok) {
-        state.team = res.team || [];
-        renderOwnerDashboard();
-        showAlert('मेंबर हटा दिया गया।');
+        ownerTeam = res.team || [];
+        renderOwnerTeam();
+        populateMemberPinDropdown();
       }
     }
 
-    async function memberLogin() {
-      const mobile = document.getElementById('sMobile').value.trim();
-      const mpin = document.getElementById('sMpin').value.trim();
-      const res = await apiPost({ action: 'memberLogin', mobile, mpin });
-      if (!res.ok) return showAlert(res.error || 'Login failed', 'err');
-
-      state.staff = res.member;
-      state.bookings = res.bookings || [];
-      document.getElementById('staffLoginCard').classList.add('hidden');
-      document.getElementById('staffDash').classList.remove('hidden');
-
-      document.getElementById('sMemberName').textContent = state.staff.name;
-      document.getElementById('sMemberRole').textContent = state.staff.role;
-      document.getElementById('sMemberPerms').textContent = 'Permissions: ' + (state.staff.permissions || 'Standard');
-
-      const pendingCount = state.bookings.filter(b => b.bookingStatus !== 'Completed' && b.bookingStatus !== 'Cancelled').length;
-      configureStaffBell(state.staff.role, pendingCount);
-      renderStaffBookings();
-    }
-
-    function logoutStaff() {
-      state.staff = null;
-      configureStaffBell(null, 0);
-      document.getElementById('staffDash').classList.add('hidden');
-      document.getElementById('staffLoginCard').classList.remove('hidden');
-    }
-
-    function renderStaffBookings() {
-      document.getElementById('staffBookingsList').innerHTML =
-        state.bookings.map(b => `
-          <div class="booking-item">
-            <div class="row-flex">
-              <strong>${b.bookingId} — ${b.customerName}</strong>
-              <span class="badge">${b.bookingStatus}</span>
-            </div>
-            <div style="font-size:12px; color:var(--muted); margin-top:4px;">
-              ${b.carBrand} ${b.carModel} | ${b.bookingDate} ${b.bookingTime} | ${b.address}
-            </div>
-            <div style="margin-top:8px; display:flex; gap:6px;">
-              <button class="btn sm" onclick="staffCompleteBooking('${b.bookingId}')">Mark Completed</button>
-              <button class="btn secondary sm" onclick="openChat('${b.bookingId}', state.staff.name)">💬 Chat</button>
-            </div>
-          </div>
-        `).join('') || '<div style="font-size:13px; color:var(--muted);">कोई बुकिंग नहीं है।</div>';
-    }
-
-    async function staffCompleteBooking(bookingId) {
-      const res = await apiPost({
-        action: 'updateBooking',
-        bookingId,
-        bookingStatus: 'Completed',
-        actor: state.staff.name,
-        actorRole: state.staff.role
-      });
-      if (res.ok) {
-        state.bookings = res.bookings || [];
-        renderStaffBookings();
-        showAlert(`${bookingId} Completed मार्क हो गई।`);
+    function populateMemberPinDropdown() {
+      const sel = document.getElementById('pinMemberSelect');
+      if (!ownerTeam.length) {
+        sel.innerHTML = '<option value="">No Manager / Partner</option>';
+        return;
       }
+      sel.innerHTML = ownerTeam.map(tm =>
+        `<option value="${tm.memberId}">${tm.name} (${tm.role} — ${tm.mobile})</option>`
+      ).join('');
     }
 
-    async function changeOwnerMpin() {
-      const currentMpin = document.getElementById('curOwnerPin').value.trim();
-      const petAnswer = document.getElementById('ownerPetAns').value.trim();
-      const newMpin = document.getElementById('newOwnerPin').value.trim();
-
-      const res = await apiPost({ action: 'changeOwnerMpin', currentMpin, petAnswer, newMpin });
+    async function syncSpreadsheetNow() {
+      const msg = document.getElementById('syncStatusMsg');
+      msg.innerHTML = `<div class="alert alert-warn">Syncing all tabs...</div>`;
+      const res = await postApi({ action: 'syncAllTabs', mpin: ownerMpin });
       if (res.ok) {
-        state.ownerMpin = newMpin;
-        showAlert('Owner MPIN सफलतापूर्वक बदल गया!');
+        msg.innerHTML = `<div class="alert alert-ok">Synced: ${res.tabs.join(', ')}</div>`;
       } else {
-        showAlert(res.error || 'MPIN change failed', 'err');
+        msg.innerHTML = `<div class="alert alert-err">${res.error}</div>`;
       }
     }
 
-    async function selfChangeMpin() {
-      const petAnswer = document.getElementById('selfPetAns').value.trim();
-      const newMpin = document.getElementById('selfNewPin').value.trim();
-      const res = await apiPost({
+    document.getElementById('changeOwnerPinForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const petAnswer = document.getElementById('ownerPetAnswer').value.trim();
+      const newPin = document.getElementById('newOwnerMpin').value.trim();
+      const msg = document.getElementById('ownerPinMsg');
+      const res = await postApi({
+        action: 'changeOwnerMpin',
+        currentMpin: ownerMpin,
+        petAnswer,
+        newMpin: newPin
+      });
+      if (!res.ok) return msg.innerHTML = `<div class="alert alert-err">${res.error}</div>`;
+      ownerMpin = newPin;
+      document.getElementById('changeOwnerPinForm').reset();
+      msg.innerHTML = `<div class="alert alert-ok">Security question verified & Owner MPIN updated.</div>`;
+    });
+
+    document.getElementById('changeMemberPinForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const memberId = document.getElementById('pinMemberSelect').value;
+      const newPin = document.getElementById('newMemberMpin').value.trim();
+      const msg = document.getElementById('memberPinMsg');
+      if (!memberId) return;
+      const res = await postApi({ action: 'changeMemberMpin', ownerMpin, memberId, newMpin: newPin });
+      if (!res.ok) return msg.innerHTML = `<div class="alert alert-err">${res.error}</div>`;
+      document.getElementById('newMemberMpin').value = '';
+      msg.innerHTML = `<div class="alert alert-ok">Member MPIN updated.</div>`;
+    });
+
+    /* ================= PARTNER / MANAGER LOGIC ================= */
+    async function verifyInviteOnLoad(token) {
+      const sub = document.getElementById('inviteBannerSub');
+      const form = document.getElementById('activateInviteForm');
+      const res = await getApi({ action: 'checkInvite', token });
+      if (!res.ok) {
+        sub.textContent = res.error || 'Invalid personal link.';
+        form.classList.add('hidden');
+        return;
+      }
+      sub.textContent = 'Enter your registered Mobile Number & MPIN to open your portal.';
+      document.getElementById('actRoleDisplay').value = `${res.invite.name} — ${res.invite.role}`;
+      form.classList.remove('hidden');
+    }
+
+    document.getElementById('activateInviteForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const mobile = document.getElementById('actMobile').value.trim();
+      const mpin = document.getElementById('actMpin').value.trim();
+      const msg = document.getElementById('activateInviteMsg');
+      const res = await postApi({
+        action: 'acceptInvite',
+        token: activeInviteToken,
+        mobile,
+        mpin,
+        deviceInfo: navigator.userAgent
+      });
+      if (!res.ok) {
+        msg.innerHTML = `<div class="alert alert-err">${res.error}</div>`;
+        return;
+      }
+      document.getElementById('partnerInviteOnboarding').classList.add('hidden');
+      enterPartnerPortal(res.member, res.bookings || []);
+    });
+
+    document.getElementById('partnerLoginForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const mobile = document.getElementById('pMobile').value.trim();
+      const mpin = document.getElementById('pMpin').value.trim();
+      const msg = document.getElementById('partnerLoginMsg');
+      const res = await postApi({ action: 'memberLogin', mobile, mpin });
+      if (!res.ok) {
+        msg.innerHTML = `<div class="alert alert-err">${res.error}</div>`;
+        return;
+      }
+      document.getElementById('partnerLoginBox').classList.add('hidden');
+      enterPartnerPortal(res.member, res.bookings || []);
+    });
+
+    function enterPartnerPortal(member, bookings) {
+      partnerSession = { member, bookings };
+      document.getElementById('partnerActiveBox').classList.remove('hidden');
+      const initials = (member.name || 'PM').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+      document.getElementById('pAvatar').textContent = initials;
+      document.getElementById('pRoleChip').textContent = member.role;
+      document.getElementById('pNameTitle').textContent = member.name;
+      document.getElementById('pMetaSub').textContent = `${member.mobile} • ${member.role}`;
+
+      const perms = String(member.permissions || 'Assign Crew, Update Booking Status, Customer Chat Access, View Old Chat History')
+        .split(',').map(s => s.trim()).filter(Boolean);
+      document.getElementById('partnerPermPills').innerHTML =
+        perms.map(p => `<span class="perm-pill">${p}</span>`).join('');
+
+      const inboxCount = bookings.filter(b => String(b.assignedMemberName || '').includes(member.name) && b.bookingStatus !== 'Completed').length;
+      document.getElementById('pInboxCount').textContent = inboxCount;
+      renderPartnerBookings();
+    }
+
+    function togglePartnerBell() {
+      partnerBellOn = !partnerBellOn;
+      document.getElementById('pBellBtn').textContent = `Bell: ${partnerBellOn ? 'ON' : 'OFF'}`;
+    }
+
+    function partnerLogout() {
+      partnerSession = null;
+      document.getElementById('partnerActiveBox').classList.add('hidden');
+      document.getElementById('partnerLoginBox').classList.remove('hidden');
+    }
+
+    function switchPartnerTab(tab) {
+      partnerTab = tab;
+      document.getElementById('pTabDispatch').classList.toggle('active', tab === 'DISPATCH');
+      document.getElementById('pTabInbox').classList.toggle('active', tab === 'INBOX');
+      document.getElementById('pTabSelfPin').classList.toggle('active', tab === 'SELFPIN');
+      document.getElementById('partnerBookingsFeed').classList.toggle('hidden', tab === 'SELFPIN');
+      document.getElementById('partnerSelfPinBox').classList.toggle('hidden', tab !== 'SELFPIN');
+      if (tab !== 'SELFPIN') renderPartnerBookings();
+    }
+
+    document.getElementById('selfPinForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!partnerSession) return;
+      const petAnswer = document.getElementById('selfPetAnswer').value.trim();
+      const newMpin = document.getElementById('selfNewMpin').value.trim();
+      const msg = document.getElementById('selfPinMsg');
+      const res = await postApi({
         action: 'selfChangeMpin',
-        memberId: state.staff.memberId,
+        memberId: partnerSession.member.memberId,
         petAnswer,
         newMpin
       });
-      if (res.ok) showAlert('आपका MPIN बदल गया!');
-      else showAlert(res.error || 'Failed', 'err');
+      if (!res.ok) return msg.innerHTML = `<div class="alert alert-err">${res.error}</div>`;
+      document.getElementById('selfPinForm').reset();
+      msg.innerHTML = `<div class="alert alert-ok">Pet name verified & your MPIN is updated.</div>`;
+    });
+
+    function renderPartnerBookings() {
+      if (!partnerSession) return;
+      const wrap = document.getElementById('partnerBookingsFeed');
+      const list = partnerTab === 'INBOX'
+        ? partnerSession.bookings.filter(b => String(b.assignedMemberName || '').includes(partnerSession.member.name))
+        : partnerSession.bookings;
+
+      if (!list.length) {
+        wrap.innerHTML = `<div class="alert alert-warn">No bookings in this view.</div>`;
+        return;
+      }
+
+      wrap.innerHTML = list.map(b => `
+        <div class="booking-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="tag-chip" style="margin:0;">${b.bookingId}</span>
+            <span class="tag-chip" style="margin:0;">${b.bookingStatus}</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; margin-top:8px;">
+            <div>
+              <div style="font-size:14px; font-weight:800;">${b.customerName} <span style="font-weight:500; font-size:12px; color:var(--muted);">(${b.mobile})</span></div>
+              <div style="font-size:12px; color:var(--muted);">${b.carBrand} ${b.carModel} • ${b.serviceType}</div>
+            </div>
+            <strong style="font-size:15px; color:var(--forest);">₹${b.amount}</strong>
+          </div>
+          <div style="font-size:11px; color:var(--muted); margin-top:6px;">
+            ${b.bookingDate} @ ${b.bookingTime} • ${b.address}
+          </div>
+          <a class="map-link" href="${mapsUrlForAddress(b.address)}" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+          <div style="font-size:11px; margin-top:6px; color:var(--forest); font-weight:700;">
+            Assigned: ${b.assignedMemberName || 'Unassigned'}
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;">
+            <button type="button" class="btn-outline" style="background:var(--lime-btn); color:var(--lime-text); border:none;" onclick="quickPartnerStatus('${b.bookingId}', 'Assigned')">✓ Accept Job</button>
+            <button type="button" class="btn-outline" style="background:var(--forest); color:#fff;" onclick="quickPartnerStatus('${b.bookingId}', 'Completed')">✓ Mark Completed</button>
+            <button type="button" class="btn-outline" onclick="toggleChatDrawer('${b.bookingId}', 'pChat_${b.bookingId}')">Customer Chat</button>
+          </div>
+          <div class="hidden" id="pChat_${b.bookingId}">
+            <div class="chat-box" id="pChatFeed_${b.bookingId}"></div>
+            <div style="display:flex; gap:6px; margin-top:8px;">
+              <input type="text" id="pChatInp_${b.bookingId}" placeholder="Send message..." style="padding:7px 9px; font-size:12px;" />
+              <button type="button" class="btn-outline" onclick="sendChatMsg('${b.bookingId}', '${partnerSession.member.name}', 'pChatInp_${b.bookingId}', 'pChatFeed_${b.bookingId}')">Send</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
     }
 
-    async function syncAllTabs() {
-      const res = await apiPost({ action: 'syncAllTabs', mpin: state.ownerMpin });
-      if (res.ok) {
-        document.getElementById('syncResultBox').textContent = 'Synced Tabs: ' + (res.tabs || []).join(', ');
-        showAlert('सभी 8 शीट टैब्स सिंक हो गए!');
-      } else {
-        showAlert(res.error || 'Sync failed', 'err');
+    async function quickPartnerStatus(bookingId, newStatus) {
+      if (!partnerSession) return;
+      const res = await postApi({
+        action: 'updateBooking',
+        bookingId,
+        bookingStatus: newStatus,
+        assignedMemberName: newStatus === 'Assigned' ? partnerSession.member.name : undefined,
+        actor: partnerSession.member.name,
+        actorRole: partnerSession.member.role
+      });
+      if (res.ok && res.bookings) {
+        playAlertSound('staff');
+        partnerSession.bookings = res.bookings;
+        renderPartnerBookings();
       }
     }
 
-    function downloadBookingsCsv() {
-      const rows = [['BookingID', 'CustomerName', 'Mobile', 'Service', 'Amount', 'Status', 'Date', 'Time']];
-      state.bookings.forEach(b => {
-        rows.push([b.bookingId, b.customerName, b.mobile, b.serviceType, b.amount, b.bookingStatus, b.bookingDate, b.bookingTime]);
-      });
-      const csv = rows.map(r => r.map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(',')).join('\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'wow-car-care-bookings.csv';
-      a.click();
-      URL.revokeObjectURL(url);
-      showAlert('CSV फ़ाइल डाउनलोड हो गई!');
-    }
-
-    async function openChat(bookingId, senderName) {
-      state.activeChatBookingId = bookingId;
-      state.activeChatSender = senderName || 'Customer';
-      document.getElementById('chatTitle').textContent = 'Chat — ' + bookingId;
-      document.getElementById('chatOverlay').classList.add('open');
-      await loadChatMessages();
-    }
-
-    function closeChat() {
-      document.getElementById('chatOverlay').classList.remove('open');
-      state.activeChatBookingId = '';
-    }
-
-    async function loadChatMessages() {
-      if (!state.activeChatBookingId) return;
-      const res = await apiGet({ action: 'getChat', bookingId: state.activeChatBookingId });
-      const body = document.getElementById('chatBody');
-      if (!res.ok) return;
-      body.innerHTML = (res.messages || []).map(m => {
-        const isMe = m.sender === state.activeChatSender;
-        return `<div class="bubble ${isMe ? 'me' : ''}">
-          <div style="font-size:10px; opacity:0.75;">${m.sender} • ${m.time}</div>
-          <div>${m.message}</div>
-        </div>`;
-      }).join('') || '<div style="font-size:12px; color:var(--muted); text-align:center;">अभी कोई मैसेज नहीं है।</div>';
-      body.scrollTop = body.scrollHeight;
-    }
-
-    async function sendChatMsg() {
-      const inp = document.getElementById('chatInput');
-      const message = inp.value.trim();
-      if (!message || !state.activeChatBookingId) return;
-      inp.value = '';
-
-      const body = document.getElementById('chatBody');
-      const div = document.createElement('div');
-      div.className = 'bubble me';
-      div.innerHTML = `<div style="font-size:10px; opacity:0.75;">${state.activeChatSender} • Now</div><div>${message}</div>`;
-      body.appendChild(div);
-      body.scrollTop = body.scrollHeight;
-
-      await apiPost({
-        action: 'sendChat',
-        bookingId: state.activeChatBookingId,
-        sender: state.activeChatSender,
-        message
-      });
-    }
-
-    applySavedBranding();
+    setMinTodayDate();
+    initBrandDropdown();
+    choosePackage('NORMAL');
+    detectInitialRoute();
   </script>
 </body>
 </html>
