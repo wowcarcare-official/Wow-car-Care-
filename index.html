@@ -109,9 +109,49 @@
     .perm-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
     .perm-pill { background: var(--mint-soft); color: var(--forest); font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; }
 
-    .chat-box { background: #f1f5f9; border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-top: 8px; min-height: 150px; max-height: 260px; overflow-y: auto; }
-    .chat-box.fullscreen-chat { position: fixed; inset: 12px; z-index: 999; max-height: none; height: calc(100vh - 24px); background: #ffffff; box-shadow: 0 12px 32px rgba(0,0,0,0.28); display: flex; flex-direction: column; }
-    .chat-msg { background: #fff; border-radius: 8px; padding: 7px 9px; margin-bottom: 6px; font-size: 12px; border: 1px solid #e2e8f0; }
+    .chat-wrap {
+      margin-top: 10px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #e9f2ec;
+      overflow: hidden;
+    }
+    .chat-head {
+      background: var(--forest-dark);
+      color: #fff;
+      padding: 9px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .chat-close-btn {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 7px;
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chat-box { padding: 10px; min-height: 180px; max-height: 290px; overflow-y: auto; }
+    .chat-msg { background: #fff; border-radius: 10px; padding: 7px 10px; margin-bottom: 6px; font-size: 12px; border: 1px solid var(--border); }
+    .chat-msg.me { background: var(--lime-soft); border-color: #b5e388; }
+    .chat-footer { display: flex; gap: 6px; padding: 8px; background: #fff; border-top: 1px solid var(--border); }
+
+    .chat-wrap.fullscreen-chat {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      margin: 0;
+      border-radius: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .chat-wrap.fullscreen-chat .chat-box { flex: 1; max-height: none; min-height: 0; }
 
     .modal-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-top: 8px; }
     .alert { border-radius: 10px; padding: 10px 12px; font-size: 12px; margin-top: 10px; line-height: 1.45; }
@@ -140,39 +180,39 @@
               <div class="logo-box" id="custBrandLogo">WCC</div>
               <div>
                 <div class="hero-title" id="heroBrandTitle">WOW CAR CARE</div>
-                <div class="hero-sub" id="heroRadiusSub">Doorstep Car Wash • 20 KM Service Area</div>
+                <div class="hero-sub" id="heroRadiusSub">🚗 Doorstep Car Wash • 20 KM Service Area</div>
               </div>
             </div>
-            <button type="button" class="hero-btn" onclick="openCustomerTracker()">My Bookings & Chat</button>
+            <button type="button" class="hero-btn" onclick="openCustomerTracker()">💬 Open Chat</button>
           </div>
           <div class="helpline-bar">
-            <span id="helplineText">Helpline: +91 98350 00000</span>
-            <span id="radiusBadgeText">20 KM Zone</span>
+            <span id="helplineText">📞 Helpline: +91 98350 00000</span>
+            <span id="radiusBadgeText">📍 20 KM Zone</span>
           </div>
         </div>
 
-        <span class="tag-chip">Doorstep Car Care Booking</span>
+        <span class="tag-chip">✨ Doorstep Car Care Booking</span>
         <div class="page-h1">Book Your Car Service</div>
         <div class="page-desc">Select your car brand, model, wash package, date & time.</div>
 
         <form id="customerBookingForm">
           <div class="field">
-            <label>FULL NAME (पूरा नाम) *</label>
+            <label>👤 FULL NAME (पूरा नाम) *</label>
             <input type="text" id="cName" required placeholder="Enter your full name" />
           </div>
 
           <div class="field">
-            <label>MOBILE NUMBER (10 DIGITS) *</label>
+            <label>📱 MOBILE NUMBER (10 DIGITS) *</label>
             <input type="tel" id="cMobile" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" />
           </div>
 
           <div class="car-box">
             <div class="field">
-              <label>CAR BRAND (16 BRANDS) *</label>
+              <label>🚗 CAR BRAND (16 BRANDS) *</label>
               <select id="cBrand" required></select>
             </div>
             <div class="field" style="margin-bottom:0;">
-              <label>CAR MODEL *</label>
+              <label>🚘 CAR MODEL *</label>
               <select id="cModel" required></select>
             </div>
             <div class="detected-bar">
@@ -182,13 +222,13 @@
           </div>
 
           <div class="field">
-            <label>SELECT SERVICE PACKAGE *</label>
+            <label>🧼 SELECT SERVICE PACKAGE *</label>
             <div class="pkg-card active" id="pkgNormalCard" onclick="choosePackage('NORMAL')">
               <div class="pkg-top">
                 <span class="pkg-badge">FIXED PRICE</span>
                 <span class="pkg-price">₹299</span>
               </div>
-              <div class="pkg-name">Normal Wash</div>
+              <div class="pkg-name">🚿 Normal Wash</div>
               <div class="pkg-desc">Full body foam wash, high-pressure exterior wash + 1 complimentary add-on.</div>
             </div>
 
@@ -197,77 +237,77 @@
                 <span class="pkg-badge full">FULL CARE ★</span>
                 <span class="pkg-price" id="premiumCardPrice">₹999</span>
               </div>
-              <div class="pkg-name">Premium Wash</div>
+              <div class="pkg-name">✨ Premium Wash</div>
               <div class="pkg-desc">Deep interior cleaning, seat & cabin care, dashboard & glass detailing, exterior foam wash.</div>
             </div>
           </div>
 
           <div class="addon-box" id="normalAddonBox">
             <div class="addon-head">
-              <span>Complimentary Add-on (₹299 में शामिल):</span>
+              <span>🎁 Complimentary Add-on (₹299 में शामिल):</span>
               <span class="pkg-badge full">₹0 Extra</span>
             </div>
             <label class="addon-option">
               <input type="radio" name="complimentaryAddon" value="Tyre Polishing" checked style="width:auto; margin:0;" />
-              <span>Tyre Polishing (₹0 Extra)</span>
+              <span>🛞 Tyre Polishing (₹0 Extra)</span>
             </label>
             <label class="addon-option">
               <input type="radio" name="complimentaryAddon" value="Glass Cleaning" style="width:auto; margin:0;" />
-              <span>Glass Cleaning (₹0 Extra)</span>
+              <span>🪟 Glass Cleaning (₹0 Extra)</span>
             </label>
             <label class="addon-option">
               <input type="radio" name="complimentaryAddon" value="Dashboard Polishing" style="width:auto; margin:0;" />
-              <span>Dashboard Polishing (₹0 Extra)</span>
+              <span>✨ Dashboard Polishing (₹0 Extra)</span>
             </label>
           </div>
 
           <div class="zone-box">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
-              <label style="margin:0;">SERVICE ADDRESS *</label>
-              <button type="button" class="btn-outline" onclick="detectCustomerGPS()">GPS Auto-Fill</button>
+              <label style="margin:0;">📍 SERVICE ADDRESS *</label>
+              <button type="button" class="btn-outline" onclick="detectCustomerGPS()">📡 GPS Auto-Fill</button>
             </div>
             <input type="text" id="cAddress" required placeholder="House / Street / Landmark" />
             <div id="zoneFeedback" class="alert alert-ok" style="margin-top:8px;">
-              Service available within <span id="zoneRadiusLabel">20</span> KM radius • 0% Extra Charge.
+              📍 Service available within <span id="zoneRadiusLabel">20</span> KM radius • 0% Extra Charge.
             </div>
           </div>
 
           <div class="grid-2">
             <div class="field">
-              <label>DATE *</label>
+              <label>📅 DATE *</label>
               <input type="date" id="cDate" required />
             </div>
             <div class="field">
-              <label>TIME *</label>
+              <label>⏰ TIME *</label>
               <input type="time" id="cTime" required />
             </div>
           </div>
 
           <div class="grid-2">
             <div class="field">
-              <label>WATER (पानी)</label>
+              <label>💧 WATER (पानी)</label>
               <div class="toggle-pair">
-                <button type="button" class="toggle-btn active-yes" id="waterYesBtn" onclick="setUtilityToggle('water','Available')">हाँ (Available)</button>
+                <button type="button" class="toggle-btn active-yes" id="waterYesBtn" onclick="setUtilityToggle('water','Available')">हाँ</button>
                 <button type="button" class="toggle-btn" id="waterNoBtn" onclick="setUtilityToggle('water','Not Available')">नहीं</button>
               </div>
               <div id="waterStatusText" style="font-size:11px; color:var(--ok-text); font-weight:700; margin-top:4px;">पानी उपलब्ध है</div>
             </div>
             <div class="field">
-              <label>ELECTRICITY (बिजली)</label>
+              <label>⚡ ELECTRICITY (बिजली)</label>
               <div class="toggle-pair">
-                <button type="button" class="toggle-btn active-yes" id="elecYesBtn" onclick="setUtilityToggle('elec','Available')">हाँ (Available)</button>
+                <button type="button" class="toggle-btn active-yes" id="elecYesBtn" onclick="setUtilityToggle('elec','Available')">हाँ</button>
                 <button type="button" class="toggle-btn" id="elecNoBtn" onclick="setUtilityToggle('elec','Not Available')">नहीं</button>
               </div>
               <div id="elecStatusText" style="font-size:11px; color:var(--ok-text); font-weight:700; margin-top:4px;">बिजली उपलब्ध है</div>
             </div>
           </div>
 
-          <button type="submit" class="btn-primary btn-lime" id="cSubmitBtn">CONFIRM BOOKING</button>
+          <button type="submit" class="btn-primary btn-lime" id="cSubmitBtn">✅ CONFIRM BOOKING</button>
         </form>
         <div id="cBookingOutput"></div>
 
         <div id="customerTrackerSection" class="hidden" style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
-          <div style="font-size:15px; font-weight:800; margin-bottom:8px;">My Bookings & Customer Chat</div>
+          <div style="font-size:15px; font-weight:800; margin-bottom:8px;">💬 My Bookings & Chat</div>
           <div style="display:flex; gap:8px; margin-bottom:10px;">
             <input type="text" id="trackInput" placeholder="Mobile Number (10 digits) या Booking ID" />
             <button type="button" class="btn-outline" onclick="searchCustomerBookings()">Open Chat</button>
@@ -280,20 +320,20 @@
       <div id="viewOwner" class="hidden">
         <div id="ownerAuthBox">
           <div class="hero-banner">
-            <span class="tag-chip" style="margin-bottom:6px;">Owner Access</span>
+            <span class="tag-chip" style="margin-bottom:6px;">🔐 Owner Access</span>
             <div class="hero-title">Owner Login</div>
             <div class="hero-sub">MPIN से Dashboard खोलें</div>
           </div>
           <form id="ownerLoginForm">
-            <div class="field">
-              <label>OWNER GMAIL (OPTIONAL / VERIFY) *</label>
+            <div class="field" id="ownerGmailFieldWrap">
+              <label>✉️ OWNER GMAIL *</label>
               <input type="email" id="ownerGmailInput" required placeholder="Registered Owner Gmail" />
             </div>
             <div class="field">
-              <label>OWNER MPIN *</label>
+              <label>🔑 OWNER MPIN *</label>
               <input type="password" id="ownerMpinInput" required placeholder="Enter Owner MPIN" />
             </div>
-            <button type="submit" class="btn-primary btn-lime">UNLOCK OWNER DASHBOARD</button>
+            <button type="submit" class="btn-primary btn-lime">🔓 UNLOCK OWNER DASHBOARD</button>
           </form>
           <div id="ownerAuthMsg"></div>
         </div>
@@ -310,7 +350,7 @@
               </div>
               <div style="display:flex; gap:6px;">
                 <button type="button" class="btn-lime" style="border:none; border-radius:8px; padding:7px 10px; font-size:11px; font-weight:800; cursor:pointer;" id="availToggleBtn" onclick="toggleOwnerAvailability()">Availability: ON</button>
-                <button type="button" class="hero-btn" onclick="lockOwnerSession()">Lock</button>
+                <button type="button" class="hero-btn" onclick="lockOwnerSession()">🔒 Lock</button>
               </div>
             </div>
           </div>
@@ -323,9 +363,9 @@
           </div>
 
           <div class="subtabs">
-            <button type="button" class="subtab active" id="subTabBookings" onclick="switchOwnerSubtab('BOOKINGS')">Bookings & Multi-Assign</button>
-            <button type="button" class="subtab" id="subTabTeam" onclick="switchOwnerSubtab('TEAM')">Team Management</button>
-            <button type="button" class="subtab" id="subTabSettings" onclick="switchOwnerSubtab('SETTINGS')">Settings</button>
+            <button type="button" class="subtab active" id="subTabBookings" onclick="switchOwnerSubtab('BOOKINGS')">📋 Bookings</button>
+            <button type="button" class="subtab" id="subTabTeam" onclick="switchOwnerSubtab('TEAM')">👥 Team</button>
+            <button type="button" class="subtab" id="subTabSettings" onclick="switchOwnerSubtab('SETTINGS')">⚙️ Settings</button>
           </div>
 
           <div id="ownerSubBookings">
@@ -338,17 +378,17 @@
               <button type="button" class="subtab" onclick="setStatusFilter('Cancelled', this)">Cancelled</button>
             </div>
             <div class="field">
-              <input type="text" id="ownerSearchInput" oninput="renderOwnerBookings()" placeholder="Search Booking ID, CID, name, mobile..." />
+              <input type="text" id="ownerSearchInput" oninput="renderOwnerBookings()" placeholder="🔍 Search Booking ID, CID, name, mobile..." />
             </div>
             <div id="ownerBookingsCards"></div>
           </div>
 
           <div id="ownerSubTeam" class="hidden">
             <div class="booking-card">
-              <div style="font-size:14px; font-weight:800; margin-bottom:8px;">Add Manager or Partner (Unique Mobile + MPIN)</div>
+              <div style="font-size:14px; font-weight:800; margin-bottom:8px;">➕ Add Manager or Partner</div>
               <form id="addTeamForm">
                 <div class="field"><label>NAME *</label><input type="text" id="tmName" required placeholder="Full name" /></div>
-                <div class="field"><label>MOBILE NUMBER (UNIQUE 10 DIGITS) *</label><input type="tel" id="tmMobile" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" /></div>
+                <div class="field"><label>MOBILE (UNIQUE 10 DIGITS) *</label><input type="tel" id="tmMobile" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" /></div>
                 <div class="field"><label>SET MPIN (4-6 DIGITS) *</label><input type="text" id="tmMpin" required pattern="[0-9]{4,6}" maxlength="6" placeholder="Set MPIN" /></div>
                 <div class="field"><label>SECURITY ANSWER (PET NAME) *</label><input type="text" id="tmPetName" required placeholder="Pet name" /></div>
                 <div class="field">
@@ -368,24 +408,29 @@
 
           <div id="ownerSubSettings" class="hidden">
             <div class="booking-card">
-              <div style="font-size:14px; font-weight:800; margin-bottom:8px;">Brand, Helpline & Service Radius</div>
+              <div style="font-size:14px; font-weight:800; margin-bottom:8px;">🏷️ Brand, Helpline & Service Radius</div>
               <div class="field"><label>BRAND NAME</label><input type="text" id="setBrandName" value="WOW CAR CARE" /></div>
               <div class="grid-2">
                 <div class="field"><label>HELPLINE NUMBER</label><input type="text" id="setHelpline" value="+91 98350 00000" /></div>
                 <div class="field"><label>RADIUS (KM)</label><input type="number" id="setRadiusKm" min="5" max="100" value="20" /></div>
               </div>
-              <button type="button" class="btn-primary btn-lime" onclick="saveBrandSettings()">SAVE BRAND SETTINGS</button>
+              <div class="field"><label>SAVED OWNER GMAIL (CHANGE IF NEEDED)</label><input type="email" id="setOwnerGmail" placeholder="owner@gmail.com" /></div>
+              <label class="crew-check" style="margin-bottom:8px;">
+                <input type="checkbox" id="setShowTestDelete" checked />
+                <span>Show "Delete Test" button on bookings</span>
+              </label>
+              <button type="button" class="btn-primary btn-lime" onclick="saveBrandSettings()">💾 SAVE BRAND SETTINGS</button>
               <div id="brandSaveMsg"></div>
             </div>
 
             <div class="booking-card">
-              <div style="font-size:14px; font-weight:800; margin-bottom:8px;">Brand Logo & DP</div>
+              <div style="font-size:14px; font-weight:800; margin-bottom:8px;">🖼️ Brand Logo & DP</div>
               <input type="file" id="brandPhotoInput" accept="image/*" onchange="handleBrandPhotoUpload(event)" />
               <div id="photoUploadMsg"></div>
             </div>
 
             <div class="booking-card">
-              <div style="font-size:14px; font-weight:800; margin-bottom:8px;">Notification Sound</div>
+              <div style="font-size:14px; font-weight:800; margin-bottom:8px;">🔔 Notification Sound</div>
               <div class="grid-2">
                 <select id="custSoundSel"><option value="chime">Soft Chime</option><option value="bell">Classic Bell</option></select>
                 <select id="staffSoundSel"><option value="dispatch">Dispatch Tone</option><option value="bell">Classic Bell</option></select>
@@ -398,13 +443,13 @@
             </div>
 
             <div class="booking-card">
-              <div style="font-size:14px; font-weight:800; margin-bottom:6px;">Google Spreadsheet Sync (8 Tabs)</div>
+              <div style="font-size:14px; font-weight:800; margin-bottom:6px;">📊 Google Spreadsheet Sync (8 Tabs)</div>
               <button type="button" class="btn-primary" onclick="syncSpreadsheetNow()">SYNC ALL TABS NOW</button>
               <div id="syncStatusMsg"></div>
             </div>
 
             <div class="booking-card">
-              <div style="font-size:14px; font-weight:800; margin-bottom:8px;">Change Owner MPIN (Pet Name Required)</div>
+              <div style="font-size:14px; font-weight:800; margin-bottom:8px;">🔑 Change Owner MPIN (Pet Name Required)</div>
               <form id="changeOwnerPinForm">
                 <div class="field"><label>PET NAME *</label><input type="text" id="ownerPetAnswer" required placeholder="Enter pet name" /></div>
                 <div class="field"><label>NEW OWNER MPIN *</label><input type="password" id="newOwnerMpin" required pattern="[0-9]{4,6}" maxlength="6" /></div>
@@ -414,7 +459,7 @@
             </div>
 
             <div class="booking-card">
-              <div style="font-size:14px; font-weight:800; margin-bottom:8px;">Change Member MPIN</div>
+              <div style="font-size:14px; font-weight:800; margin-bottom:8px;">👥 Change Member MPIN</div>
               <form id="changeMemberPinForm">
                 <div class="field"><label>MEMBER</label><select id="pinMemberSelect"></select></div>
                 <div class="field"><label>NEW MPIN *</label><input type="text" id="newMemberMpin" required pattern="[0-9]{4,6}" maxlength="6" /></div>
@@ -540,6 +585,7 @@
     let partnerBellOn = true;
     let activeInviteToken = '';
     let customAudioUrl = '';
+    let activeFullscreenChatId = '';
 
     function normMobile(m) { return String(m || '').replace(/\D/g, '').slice(-10); }
 
@@ -555,17 +601,28 @@
       const phone = localStorage.getItem('WCC_HELPLINE') || '+91 98350 00000';
       const km = localStorage.getItem('WCC_RADIUS_KM') || '20';
       const logo = localStorage.getItem('WCC_BRAND_LOGO') || '';
+      const savedMail = localStorage.getItem('WCC_OWNER_GMAIL') || '';
+      const showDel = localStorage.getItem('WCC_SHOW_TEST_DEL') !== 'false';
 
       document.getElementById('topbarBrandName').textContent = bName;
       document.getElementById('heroBrandTitle').textContent = bName;
-      document.getElementById('heroRadiusSub').textContent = `Doorstep Car Wash • ${km} KM Service Area`;
-      document.getElementById('helplineText').textContent = `Helpline: ${phone}`;
-      document.getElementById('radiusBadgeText').textContent = `${km} KM Zone`;
+      document.getElementById('heroRadiusSub').textContent = `🚗 Doorstep Car Wash • ${km} KM Service Area`;
+      document.getElementById('helplineText').textContent = `📞 Helpline: ${phone}`;
+      document.getElementById('radiusBadgeText').textContent = `📍 ${km} KM Zone`;
       document.getElementById('zoneRadiusLabel').textContent = km;
 
       document.getElementById('setBrandName').value = bName;
       document.getElementById('setHelpline').value = phone;
       document.getElementById('setRadiusKm').value = km;
+      document.getElementById('setOwnerGmail').value = savedMail;
+      document.getElementById('setShowTestDelete').checked = showDel;
+
+      const gInp = document.getElementById('ownerGmailInput');
+      if (savedMail) {
+        gInp.value = savedMail;
+        gInp.required = false;
+        document.getElementById('ownerGmailFieldWrap').classList.add('hidden');
+      }
       if (logo) applyBrandPhoto(logo);
     }
 
@@ -573,11 +630,18 @@
       const bName = (document.getElementById('setBrandName').value || 'WOW CAR CARE').trim();
       const phone = (document.getElementById('setHelpline').value || '+91 98350 00000').trim();
       const km = String(Math.max(5, Number(document.getElementById('setRadiusKm').value || 20)));
+      const mail = (document.getElementById('setOwnerGmail').value || '').trim();
+      const showDel = document.getElementById('setShowTestDelete').checked;
+
       localStorage.setItem('WCC_BRAND_NAME', bName);
       localStorage.setItem('WCC_HELPLINE', phone);
       localStorage.setItem('WCC_RADIUS_KM', km);
+      localStorage.setItem('WCC_SHOW_TEST_DEL', String(showDel));
+      if (mail) localStorage.setItem('WCC_OWNER_GMAIL', mail);
+
       applyBrandSettingsFromStorage();
-      document.getElementById('brandSaveMsg').innerHTML = `<div class="alert alert-ok">Brand settings saved.</div>`;
+      renderOwnerBookings();
+      document.getElementById('brandSaveMsg').innerHTML = `<div class="alert alert-ok">✅ Brand settings saved.</div>`;
     }
 
     function setUtilityToggle(kind, val) {
@@ -623,15 +687,14 @@
       reader.onload = () => {
         localStorage.setItem('WCC_BRAND_LOGO', reader.result);
         applyBrandPhoto(reader.result);
-        document.getElementById('photoUploadMsg').innerHTML = `<div class="alert alert-ok">Logo applied & saved.</div>`;
+        document.getElementById('photoUploadMsg').innerHTML = `<div class="alert alert-ok">✅ Logo applied & saved.</div>`;
       };
       reader.readAsDataURL(file);
     }
 
     function applyBrandPhoto(dataUrl) {
-      ['custBrandLogo', 'ownerAvatarBox', 'pAvatar'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.innerHTML = `<img src="${dataUrl}" alt="WCC" />`;
+      document.querySelectorAll('#custBrandLogo, #ownerAvatarBox, #pAvatar').forEach(el => {
+        if (el) el.innerHTML = `<img src="${dataUrl}" alt="WCC" style="width:100%;height:100%;object-fit:cover;" />`;
       });
     }
 
@@ -661,7 +724,7 @@
       navigator.geolocation.getCurrentPosition(pos => {
         if (!addr.value.trim()) addr.value = `Location (${pos.coords.latitude.toFixed(5)}, ${pos.coords.longitude.toFixed(5)})`;
         document.getElementById('zoneFeedback').className = 'alert alert-ok';
-        document.getElementById('zoneFeedback').textContent = `Location captured within ${localStorage.getItem('WCC_RADIUS_KM') || 20} KM zone • 0% Extra Charge.`;
+        document.getElementById('zoneFeedback').textContent = `📍 Location captured within ${localStorage.getItem('WCC_RADIUS_KM') || 20} KM zone • 0% Extra Charge.`;
       }, () => addr.focus());
     }
 
@@ -743,6 +806,12 @@
         switchMode('OWNER');
       } else {
         switchMode('CUSTOMER');
+        const lastTrack = localStorage.getItem('WCC_LAST_TRACK') || '';
+        if (lastTrack) {
+          document.getElementById('trackInput').value = lastTrack;
+          document.getElementById('customerTrackerSection').classList.remove('hidden');
+          searchCustomerBookings();
+        }
       }
     }
 
@@ -783,15 +852,16 @@
         });
         if (res.ok) {
           playAlertSound('customer');
-          out.innerHTML = `<div class="alert alert-ok"><strong>Booking Confirmed!</strong> ID: <strong>${res.bookingId}</strong> • ₹${res.amount}</div>`;
-          document.getElementById('trackInput').value = mob;
+          localStorage.setItem('WCC_LAST_TRACK', res.bookingId || mob);
+          out.innerHTML = `<div class="alert alert-ok">✅ <strong>Booking Confirmed!</strong> ID: <strong>${res.bookingId}</strong> • ₹${res.amount}</div>`;
+          document.getElementById('trackInput').value = res.bookingId || mob;
           openCustomerTracker(); searchCustomerBookings();
           document.getElementById('customerBookingForm').reset();
           setMinTodayDate(); setUtilityToggle('water', 'Available'); setUtilityToggle('elec', 'Available');
           onBrandChange(); choosePackage('NORMAL');
         } else { out.innerHTML = `<div class="alert alert-err">${res.error || 'Failed to save booking.'}</div>`; }
       } catch (err) { out.innerHTML = `<div class="alert alert-err">Error: ${err.message}</div>`; }
-      finally { btn.disabled = false; btn.textContent = 'CONFIRM BOOKING'; }
+      finally { btn.disabled = false; btn.textContent = '✅ CONFIRM BOOKING'; }
     });
 
     function openCustomerTracker() { const sec = document.getElementById('customerTrackerSection'); sec.classList.remove('hidden'); sec.scrollIntoView({ behavior: 'smooth' }); }
@@ -800,23 +870,29 @@
       const q = document.getElementById('trackInput').value.trim();
       const listEl = document.getElementById('customerTrackerList');
       if (!q) return;
+      localStorage.setItem('WCC_LAST_TRACK', q);
       listEl.innerHTML = `<div class="alert alert-warn">Loading...</div>`;
       const isId = q.toUpperCase().startsWith('WCC-');
       const res = await getApi({ action: 'trackBooking', bookingId: isId ? q : '', mobile: isId ? '' : normMobile(q) });
       if (!res.ok) { listEl.innerHTML = `<div class="alert alert-err">${res.error}</div>`; return; }
       const b = res.booking;
+      if (b.bookingStatus === 'Completed') {
+        localStorage.removeItem('WCC_LAST_TRACK');
+        listEl.innerHTML = `<div class="alert alert-ok">✅ यह बुकिंग (<strong>${b.bookingId}</strong>) Complete हो चुकी है। नई सर्विस के लिए ऊपर से नई बुकिंग करें।</div>`;
+        return;
+      }
       const today = new Date().toISOString().split('T')[0];
 
       listEl.innerHTML = `
         <div class="booking-card">
           <div style="display:flex; justify-content:space-between; align-items:center;"><strong>${b.bookingId}</strong><span class="tag-chip" style="margin:0;">${b.bookingStatus}</span></div>
-          <div style="font-size:12px; color:var(--muted); margin-top:6px;">${b.customerName} (${b.mobile}) • ${b.carBrand} ${b.carModel}<br/>${b.serviceType} • ₹${b.amount} • ${b.bookingDate} @ ${b.bookingTime}<br/>${b.address}</div>
-          <a class="map-link" href="${mapsUrlForAddress(b.address)}" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+          <div style="font-size:12px; color:var(--muted); margin-top:6px;">👤 ${b.customerName} • 📱 ${b.mobile}<br/>🚗 ${b.carBrand} ${b.carModel} • ${b.serviceType} • ₹${b.amount}<br/>📅 ${b.bookingDate} @ ⏰ ${b.bookingTime}<br/>📍 ${b.address}</div>
+          <a class="map-link" href="${mapsUrlForAddress(b.address)}" target="_blank" rel="noopener">🗺️ Open in Google Maps ↗</a>
           <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;">
-            <button type="button" class="btn-outline" onclick="toggleBox('reschedBox_${b.bookingId}')">Reschedule</button>
-            <button type="button" class="btn-outline" onclick="toggleBox('addrBox_${b.bookingId}')">Change Address</button>
-            <button type="button" class="btn-danger" onclick="toggleBox('cancelBox_${b.bookingId}')">Cancel</button>
-            <button type="button" class="btn-outline" onclick="toggleChatFullscreen('custChatBox_${b.bookingId}')">Full Screen Chat</button>
+            <button type="button" class="btn-outline" onclick="toggleBox('reschedBox_${b.bookingId}')">📅 Reschedule</button>
+            <button type="button" class="btn-outline" onclick="toggleBox('addrBox_${b.bookingId}')">📍 Change Address</button>
+            <button type="button" class="btn-danger" onclick="toggleBox('cancelBox_${b.bookingId}')">❌ Cancel</button>
+            <button type="button" class="btn-outline" onclick="openChatFullscreen('custChatWrap_${b.bookingId}')">⛶ Full Screen Chat</button>
           </div>
           <div class="modal-box hidden" id="reschedBox_${b.bookingId}">
             <div class="grid-2"><input type="date" id="resDate_${b.bookingId}" min="${today}" value="${b.bookingDate >= today ? b.bookingDate : today}" /><input type="time" id="resTime_${b.bookingId}" value="${b.bookingTime}" /></div>
@@ -835,17 +911,41 @@
             <input type="text" id="cancelReasonTxt_${b.bookingId}" placeholder="अन्य कारण यहाँ लिखें..." />
             <button type="button" class="btn-danger" style="width:100%; margin-top:8px;" onclick="submitCancelBooking('${b.bookingId}')">बुकिंग रद्द करें</button>
           </div>
-          <div class="chat-box" id="custChatBox_${b.bookingId}"></div>
-          <div style="margin-top:8px; display:flex; gap:6px;">
-            <input type="text" id="custChatInput_${b.bookingId}" placeholder="Message team / owner..." style="padding:7px 9px; font-size:12px;" />
-            <button type="button" class="btn-outline" onclick="sendChatMsg('${b.bookingId}','Customer','custChatInput_${b.bookingId}','custChatBox_${b.bookingId}')">Send</button>
+
+          <div class="chat-wrap" id="custChatWrap_${b.bookingId}">
+            <div class="chat-head">
+              <span>💬 Chat • ${b.bookingId}</span>
+              <button type="button" class="chat-close-btn" onclick="closeChatFullscreen('custChatWrap_${b.bookingId}')">✕ Close</button>
+            </div>
+            <div class="chat-box" id="custChatBox_${b.bookingId}"></div>
+            <div class="chat-footer">
+              <input type="text" id="custChatInput_${b.bookingId}" placeholder="Message team / owner..." style="padding:8px 10px; font-size:13px;" />
+              <button type="button" class="btn-outline" onclick="sendChatMsg('${b.bookingId}','Customer','custChatInput_${b.bookingId}','custChatBox_${b.bookingId}')">Send</button>
+            </div>
           </div>
         </div>`;
       loadChatMessages(b.bookingId, `custChatBox_${b.bookingId}`);
     }
 
     function toggleBox(id) { const el = document.getElementById(id); if (el) el.classList.toggle('hidden'); }
-    function toggleChatFullscreen(boxId) { const box = document.getElementById(boxId); if (box) box.classList.toggle('fullscreen-chat'); }
+
+    function openChatFullscreen(wrapId) {
+      const wrap = document.getElementById(wrapId);
+      if (!wrap) return;
+      wrap.classList.add('fullscreen-chat');
+      activeFullscreenChatId = wrapId;
+      history.pushState({ wccChat: wrapId }, '');
+    }
+
+    function closeChatFullscreen(wrapId) {
+      const wrap = document.getElementById(wrapId || activeFullscreenChatId);
+      if (wrap) wrap.classList.remove('fullscreen-chat');
+      activeFullscreenChatId = '';
+    }
+
+    window.addEventListener('popstate', () => {
+      if (activeFullscreenChatId) closeChatFullscreen(activeFullscreenChatId);
+    });
 
     async function submitReschedule(bookingId, minToday) {
       const bookingDate = document.getElementById('resDate_' + bookingId).value;
@@ -894,22 +994,24 @@
       const box = document.getElementById(boxId);
       if (!box) return;
       const res = await getApi({ action: 'getChat', bookingId });
-      if (!res.ok || !res.messages.length) { box.innerHTML = `<div style="font-size:11px; color:var(--muted);">No messages yet.</div>`; return; }
-      box.innerHTML = res.messages.map(m => `<div class="chat-msg"><strong>${m.sender}:</strong> ${m.message} <span style="float:right; color:var(--muted); font-size:10px;">${m.time}</span></div>`).join('');
+      if (!res.ok || !res.messages.length) { box.innerHTML = `<div style="font-size:11px; color:var(--muted);">अभी कोई मैसेज नहीं है। नीचे से मैसेज भेजें।</div>`; return; }
+      box.innerHTML = res.messages.map(m => `<div class="chat-msg ${m.sender === 'Customer' ? 'me' : ''}"><strong>${m.sender}:</strong> ${m.message} <span style="float:right; color:var(--muted); font-size:10px;">${m.time}</span></div>`).join('');
       box.scrollTop = box.scrollHeight;
     }
 
     /* ================= OWNER LOGIC ================= */
     document.getElementById('ownerLoginForm').addEventListener('submit', async e => {
       e.preventDefault();
-      const gmail = document.getElementById('ownerGmailInput').value.trim();
+      const gmail = (document.getElementById('ownerGmailInput').value || localStorage.getItem('WCC_OWNER_GMAIL') || '').trim();
       const mpin = document.getElementById('ownerMpinInput').value.trim();
       const msg = document.getElementById('ownerAuthMsg');
       const res = await postApi({ action: 'ownerLogin', mpin, gmail });
       if (!res.ok) { msg.innerHTML = `<div class="alert alert-err">${res.error}</div>`; return; }
+      if (gmail) localStorage.setItem('WCC_OWNER_GMAIL', gmail);
       ownerMpin = mpin; ownerGmail = gmail;
       document.getElementById('ownerAuthBox').classList.add('hidden');
       document.getElementById('ownerDashboardBox').classList.remove('hidden');
+      applyBrandSettingsFromStorage();
       applyOwnerPayload(res);
     });
 
@@ -946,6 +1048,7 @@
     function renderOwnerBookings() {
       const q = (document.getElementById('ownerSearchInput').value || '').toLowerCase().trim();
       const wrap = document.getElementById('ownerBookingsCards');
+      const showTestDel = localStorage.getItem('WCC_SHOW_TEST_DEL') !== 'false';
       const filtered = ownerBookings.filter(b => (ownerStatusFilter === 'All' || b.bookingStatus === ownerStatusFilter) && (!q || `${b.bookingId} ${b.customerName} ${b.mobile} ${b.carModel}`.toLowerCase().includes(q)));
       if (!filtered.length) { wrap.innerHTML = `<div class="alert alert-warn">No bookings yet.</div>`; return; }
       const crewList = ownerTeam.map(t => ({ name: t.name, label: `${t.name} (${t.role})` }));
@@ -954,19 +1057,19 @@
         <div class="booking-card">
           <div style="display:flex; justify-content:space-between; align-items:center;"><strong>${b.bookingId}</strong><span class="tag-chip" style="margin:0;">${b.bookingStatus}</span></div>
           <div style="display:flex; justify-content:space-between; margin-top:8px;">
-            <div><div style="font-size:14px; font-weight:800;">${b.customerName} <span style="font-weight:500; font-size:12px; color:var(--muted);">(${b.mobile})</span></div><div style="font-size:12px; color:var(--muted);">${b.carBrand} ${b.carModel} • ${b.serviceType}</div></div>
+            <div><div style="font-size:14px; font-weight:800;">👤 ${b.customerName} <span style="font-weight:500; font-size:12px; color:var(--muted);">📱 (${b.mobile})</span></div><div style="font-size:12px; color:var(--muted);">🚗 ${b.carBrand} ${b.carModel} • ${b.serviceType}</div></div>
             <strong style="font-size:15px; color:var(--forest);">₹${b.amount}</strong>
           </div>
-          <div style="font-size:11px; color:var(--muted); margin-top:6px;">${b.bookingDate} @ ${b.bookingTime} • ${b.address}</div>
-          <a class="map-link" href="${mapsUrlForAddress(b.address)}" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+          <div style="font-size:11px; color:var(--muted); margin-top:6px;">📅 ${b.bookingDate} @ ⏰ ${b.bookingTime} • 📍 ${b.address}</div>
+          <a class="map-link" href="${mapsUrlForAddress(b.address)}" target="_blank" rel="noopener">🗺️ Open in Google Maps ↗</a>
           <div style="margin-top:10px; font-size:11px; font-weight:800; color:var(--muted);">ASSIGN CREW:</div>
           <div class="crew-row" id="crewBox_${b.bookingId}">
             ${crewList.map(c => `<label class="crew-check"><input type="checkbox" value="${c.label}" ${String(b.assignedMemberName || '').includes(c.name) ? 'checked' : ''} onchange="autoSaveOwnerCrew('${b.bookingId}')" /><span>${c.label}</span></label>`).join('')}
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;">
             <button type="button" class="btn-outline" style="background:var(--forest); color:#fff;" onclick="autoMarkCompleted('${b.bookingId}')">✓ Completed</button>
-            <button type="button" class="btn-outline" onclick="toggleChatDrawer('${b.bookingId}','oChat_${b.bookingId}')">Chat</button>
-            <button type="button" class="btn-danger" onclick="deleteTestBooking('${b.bookingId}')">Delete Test</button>
+            <button type="button" class="btn-outline" onclick="toggleChatDrawer('${b.bookingId}','oChat_${b.bookingId}')">💬 Chat</button>
+            ${showTestDel ? `<button type="button" class="btn-danger" onclick="deleteTestBooking('${b.bookingId}')">🗑️ Delete Test</button>` : ''}
           </div>
           <div class="hidden" id="oChat_${b.bookingId}">
             <div style="display:flex; gap:6px; margin-top:8px;"><input type="text" id="oChatInp_${b.bookingId}" placeholder="Reply..." style="padding:7px 9px; font-size:12px;" /><button type="button" class="btn-outline" onclick="sendChatMsg('${b.bookingId}','Owner','oChatInp_${b.bookingId}','oChatFeed_${b.bookingId}')">Send</button></div>
@@ -1018,32 +1121,41 @@
         const dp = localStorage.getItem('WCC_DP_' + tm.memberId);
         const curPerms = String(tm.permissions || '').split(',').map(s => s.trim());
         const isConfirming = pendingDeleteId === tm.memberId;
+        const permBoxId = `editPermBox_${tm.memberId}`;
         return `
           <div class="booking-card">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
               <div style="display:flex; align-items:center; gap:8px;">
                 <div class="logo-box" style="width:36px; height:36px;">${dp ? `<img src="${dp}" />` : (tm.name || 'TM').slice(0,2).toUpperCase()}</div>
-                <div><strong>${tm.name}</strong> <span class="tag-chip" style="margin:0;">${tm.role}</span><div style="font-size:11px; color:var(--muted);">${tm.mobile}</div></div>
+                <div><strong>${tm.name}</strong> <span class="tag-chip" style="margin:0;">${tm.role}</span><div style="font-size:11px; color:var(--muted);">📱 ${tm.mobile}</div></div>
               </div>
-              <button type="button" class="btn-danger" onclick="handleDoubleDelete('${tm.memberId}')">${isConfirming ? 'Confirm Delete?' : 'Delete'}</button>
+              <button type="button" class="btn-danger" onclick="handleDoubleDelete('${tm.memberId}')">${isConfirming ? 'Confirm Delete?' : '🗑️ Delete'}</button>
             </div>
-            <div class="grid-2" style="margin-top:8px;">
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;">
+              <button type="button" class="btn-outline" onclick="toggleBox('${permBoxId}')">🔐 Permissions</button>
+              <button type="button" class="btn-outline" onclick="toggleBox('renameBox_${tm.memberId}')">✏️ Rename</button>
+              <label class="btn-outline" style="cursor:pointer;">🖼️ DP <input type="file" accept="image/*" style="display:none;" onchange="handleMemberDpUpload('${tm.memberId}',event)" /></label>
+            </div>
+            <div class="modal-box hidden" id="renameBox_${tm.memberId}">
               <input type="text" id="renameInp_${tm.memberId}" value="${tm.name}" placeholder="Rename member" />
-              <label class="btn-outline" style="text-align:center; cursor:pointer;">Change DP <input type="file" accept="image/*" style="display:none;" onchange="handleMemberDpUpload('${tm.memberId}',event)" /></label>
+              <button type="button" class="btn-outline" style="margin-top:6px;" onclick="saveMemberEdits('${tm.memberId}')">Save Name</button>
             </div>
-            <div class="perm-grid" id="editPermBox_${tm.memberId}">
-              ${ALL_PERMISSIONS.map(p => `<label class="crew-check"><input type="checkbox" value="${p}" ${curPerms.includes(p) ? 'checked' : ''} /><span>${p}</span></label>`).join('')}
+            <div class="modal-box hidden" id="${permBoxId}">
+              <div class="perm-grid" id="editPermGrid_${tm.memberId}">
+                ${ALL_PERMISSIONS.map(p => `<label class="crew-check"><input type="checkbox" value="${p}" ${curPerms.includes(p) ? 'checked' : ''} /><span>${p}</span></label>`).join('')}
+              </div>
+              <button type="button" class="btn-outline" onclick="saveMemberEdits('${tm.memberId}')">Save Permissions</button>
             </div>
-            <button type="button" class="btn-outline" onclick="saveMemberEdits('${tm.memberId}')">Save Name & Permissions</button>
           </div>`;
       }).join('');
     }
 
     async function saveMemberEdits(memberId) {
-      const name = document.getElementById('renameInp_' + memberId).value.trim();
-      const permissions = Array.from(document.querySelectorAll(`#editPermBox_${memberId} input:checked`)).map(c => c.value).join(', ');
+      const nameInp = document.getElementById('renameInp_' + memberId);
+      const name = nameInp ? nameInp.value.trim() : '';
+      const permissions = Array.from(document.querySelectorAll(`#editPermGrid_${memberId} input:checked`)).map(c => c.value).join(', ');
       const res = await postApi({ action: 'updateTeamMember', mpin: ownerMpin, memberId, name, permissions });
-      if (res.ok) { ownerTeam = res.team || []; renderOwnerTeam(); alert('Updated!'); }
+      if (res.ok) { ownerTeam = res.team || []; renderOwnerTeam(); alert('✅ Updated!'); }
     }
 
     async function handleDoubleDelete(memberId) {
@@ -1062,7 +1174,7 @@
       const msg = document.getElementById('syncStatusMsg');
       msg.innerHTML = `<div class="alert alert-warn">Syncing...</div>`;
       const res = await postApi({ action: 'syncAllTabs', mpin: ownerMpin });
-      msg.innerHTML = res.ok ? `<div class="alert alert-ok">Synced: ${res.tabs.join(', ')}</div>` : `<div class="alert alert-err">${res.error}</div>`;
+      msg.innerHTML = res.ok ? `<div class="alert alert-ok">✅ Synced: ${res.tabs.join(', ')}</div>` : `<div class="alert alert-err">${res.error}</div>`;
     }
 
     document.getElementById('changeOwnerPinForm').addEventListener('submit', async e => {
@@ -1072,14 +1184,14 @@
       if (!res.ok) return msg.innerHTML = `<div class="alert alert-err">${res.error}</div>`;
       ownerMpin = document.getElementById('newOwnerMpin').value.trim();
       document.getElementById('changeOwnerPinForm').reset();
-      msg.innerHTML = `<div class="alert alert-ok">Owner MPIN updated.</div>`;
+      msg.innerHTML = `<div class="alert alert-ok">✅ Owner MPIN updated.</div>`;
     });
 
     document.getElementById('changeMemberPinForm').addEventListener('submit', async e => {
       e.preventDefault();
       const res = await postApi({ action: 'changeMemberMpin', ownerMpin, memberId: document.getElementById('pinMemberSelect').value, newMpin: document.getElementById('newMemberMpin').value.trim() });
       const msg = document.getElementById('memberPinMsg');
-      msg.innerHTML = res.ok ? `<div class="alert alert-ok">Member MPIN updated.</div>` : `<div class="alert alert-err">${res.error}</div>`;
+      msg.innerHTML = res.ok ? `<div class="alert alert-ok">✅ Member MPIN updated.</div>` : `<div class="alert alert-err">${res.error}</div>`;
     });
 
     /* ================= PARTNER / MANAGER LOGIC ================= */
@@ -1135,7 +1247,7 @@
     document.getElementById('selfPinForm').addEventListener('submit', async e => {
       e.preventDefault();
       const res = await postApi({ action: 'selfChangeMpin', memberId: partnerSession.member.memberId, petAnswer: document.getElementById('selfPetAnswer').value.trim(), newMpin: document.getElementById('selfNewMpin').value.trim() });
-      document.getElementById('selfPinMsg').innerHTML = res.ok ? `<div class="alert alert-ok">MPIN updated.</div>` : `<div class="alert alert-err">${res.error}</div>`;
+      document.getElementById('selfPinMsg').innerHTML = res.ok ? `<div class="alert alert-ok">✅ MPIN updated.</div>` : `<div class="alert alert-err">${res.error}</div>`;
     });
 
     function renderPartnerBookings() {
@@ -1145,11 +1257,11 @@
       wrap.innerHTML = list.length ? list.map(b => `
         <div class="booking-card">
           <div style="display:flex; justify-content:space-between;"><strong>${b.bookingId}</strong><span class="tag-chip" style="margin:0;">${b.bookingStatus}</span></div>
-          <div style="font-size:12px; color:var(--muted); margin-top:6px;">${b.customerName} (${b.mobile}) • ${b.carBrand} ${b.carModel} • ₹${b.amount}<br/>${b.bookingDate} @ ${b.bookingTime} • ${b.address}</div>
+          <div style="font-size:12px; color:var(--muted); margin-top:6px;">👤 ${b.customerName} • 📱 ${b.mobile} • 🚗 ${b.carBrand} ${b.carModel} • ₹${b.amount}<br/>📅 ${b.bookingDate} @ ⏰ ${b.bookingTime} • 📍 ${b.address}</div>
           <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;">
             <button type="button" class="btn-outline" style="background:var(--lime-btn); color:var(--lime-text); border:none;" onclick="quickPartnerStatus('${b.bookingId}','Assigned')">✓ Accept</button>
             <button type="button" class="btn-outline" style="background:var(--forest); color:#fff;" onclick="quickPartnerStatus('${b.bookingId}','Completed')">✓ Completed</button>
-            <button type="button" class="btn-outline" onclick="toggleChatDrawer('${b.bookingId}','pChat_${b.bookingId}')">Chat</button>
+            <button type="button" class="btn-outline" onclick="toggleChatDrawer('${b.bookingId}','pChat_${b.bookingId}')">💬 Chat</button>
           </div>
           <div class="hidden" id="pChat_${b.bookingId}"><div class="chat-box" id="pChatFeed_${b.bookingId}"></div><div style="display:flex; gap:6px; margin-top:8px;"><input type="text" id="pChatInp_${b.bookingId}" placeholder="Send message..." style="padding:7px 9px; font-size:12px;" /><button type="button" class="btn-outline" onclick="sendChatMsg('${b.bookingId}','${partnerSession.member.name}','pChatInp_${b.bookingId}','pChatFeed_${b.bookingId}')">Send</button></div></div>
         </div>`).join('') : `<div class="alert alert-warn">No bookings in this view.</div>`;
